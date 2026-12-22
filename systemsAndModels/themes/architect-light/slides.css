@@ -66,9 +66,13 @@
   text-align: left;
 }
 
-.reveal .slides section {
+.reveal .slides section:not(.stack) {
   padding: 24px 32px;
   box-sizing: border-box;
+}
+
+.reveal .slides > section.stack {
+  padding: 0;
 }
 
 /* Title slide — centered hero layout */

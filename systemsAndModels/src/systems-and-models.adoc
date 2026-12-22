@@ -1,12 +1,12 @@
-= Systems and Models
+= Qu'est-ce qu'un modèle ?
 Collonville Thomas
 Version 0.1.0, 22/12/2026
 :sectnums:
 :toc:
-:toclevels: 4
+:toclevels: 3
 :toc-title: Plan
-:description: Presentation sur les systemes et les modeles
-:keywords: Systems, Models, Architecture, Modeling
+:description: Qu'est-ce qu'un modèle ? — Le Réel, L'Abstraction, L'Inception, Le Tout, La Fin
+:keywords: Systems, Models, Systemics, Abstraction, Metamodel, Ontology, Megamodel
 :imagesdir: ./img
 :icons: font
 
@@ -21,36 +21,23 @@ ifeval::["{backend}"=="revealjs"]
 endif::[]
 
 [quote, George E. P. Box]
-All models are wrong, but some are useful.
+Tous les modèles sont faux, mais certains sont utiles.
 
-== Sommaire
+// --- Introduction ---
+include::slides/_01-intro-sujet.adoc[]
 
-* Introduction
-* Qu'est-ce qu'un système ?
-* Qu'est-ce qu'un modèle ?
-* Conclusion
+// --- 1. Le Réel ---
+include::slides/_10-le-reel.adoc[]
 
-== Introduction
+// --- 2. L'Abstraction ---
+include::slides/_20-labstraction.adoc[]
 
-* Contexte et objectifs de la présentation
-* Pourquoi modéliser un système ?
+// --- 3. L'Inception ---
+include::slides/_30-linception.adoc[]
 
-== Qu'est-ce qu'un système ?
+// --- 4. Le Tout ---
+include::slides/_40-le-tout.adoc[]
 
-* Un ensemble d'éléments en interaction
-* Une frontière, des entrées, des sorties et un environnement
+// --- 5. La Fin ---
+include::slides/_50-la-fin.adoc[]
 
-=== Propriétés clés
-
-* Émergence
-* Complexité
-* Boucles de rétroaction
-
-== Qu'est-ce qu'un modèle ?
-
-* Une abstraction simplifiée d'un système pour un objectif donné
-* Un compromis entre fidélité et lisibilité
-
-== Conclusion
-
-* Questions ?

@@ -81,9 +81,13 @@
   text-align: left;
 }
 
-.reveal .slides section {
+.reveal .slides section:not(.stack) {
   padding: 28px 40px;
   box-sizing: border-box;
+}
+
+.reveal .slides > section.stack {
+  padding: 0;
 }
 
 /* Title slide — centered clean canvas with subtle geometric watermark */
@@ -216,6 +220,93 @@
   font-weight: 800;
 }
 
+/* Sommaire slide — faithful to Zenika template p.11 (two-column + 01..05 bold titles) */
+.reveal .slides section#_sommaire,
+.reveal .slides section.zen-sommaire {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 56px;
+}
+
+.reveal .slides section#_sommaire > h2,
+.reveal .slides section.zen-sommaire > h2 {
+  flex: 0 0 38%;
+  margin: 0;
+  font-size: 1.55em;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.reveal .slides section#_sommaire > h2:has(img),
+.reveal .slides section.zen-sommaire > h2:has(img) {
+  flex: 0 0 42%;
+  display: block;
+}
+
+.reveal .slides section#_sommaire > h2:has(img)::before,
+.reveal .slides section.zen-sommaire > h2:has(img)::before {
+  display: none;
+}
+
+.reveal .slides section#_sommaire > h2 img,
+.reveal .slides section.zen-sommaire > h2 img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+  margin: 0;
+  border-radius: 10px;
+  border: 1px solid var(--zen-border);
+  box-shadow: var(--zen-card-shadow);
+}
+
+.reveal .slides section#_sommaire > .slide-content,
+.reveal .slides section.zen-sommaire > .slide-content {
+  flex: 1 1 auto;
+}
+
+.reveal .slides section#_sommaire ol,
+.reveal .slides section.zen-sommaire ol {
+  list-style: none;
+  counter-reset: zen-toc;
+  margin: 0;
+  padding: 0;
+}
+
+.reveal .slides section#_sommaire ol > li,
+.reveal .slides section.zen-sommaire ol > li {
+  counter-increment: zen-toc;
+  display: flex;
+  align-items: baseline;
+  gap: 0.55em;
+  margin-bottom: 0.85em;
+  padding-bottom: 0.55em;
+  border-bottom: 1px solid var(--zen-border);
+  font-family: var(--r-heading-font);
+  font-size: 1.28em;
+  font-weight: 800;
+  color: var(--zen-heading);
+  line-height: 1.25;
+}
+
+.reveal .slides section#_sommaire ol > li:last-child,
+.reveal .slides section.zen-sommaire ol > li:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.reveal .slides section#_sommaire ol > li::before,
+.reveal .slides section.zen-sommaire ol > li::before {
+  content: "0" counter(zen-toc) ".";
+  flex: 0 0 auto;
+  color: var(--zen-red);
+  font-weight: 800;
+}
+
 /* Quotes — Zenika white rounded card with soft shadow & crimson gradient bar */
 .reveal .quoteblock {
   margin: 24px 0;
@@ -345,6 +436,10 @@
 
 .reveal .slides section[class*="zen-section"] h2::before {
   background: rgba(255, 255, 255, 0.9);
+}
+
+.reveal .slides section[class*="zen-section"]:not(:has(.slide-content > :not(aside.notes))) > h2 {
+  margin-bottom: 0;
 }
 
 /* Controls, progress bar & slide number */

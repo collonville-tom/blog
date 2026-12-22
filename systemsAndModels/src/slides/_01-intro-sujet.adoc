@@ -1,0 +1,31 @@
+ifdef::presentation[]
+:!sectnums:
+[#_sommaire.zen-sommaire]
+== image:magritte-pipe.jpg[La Trahison des images — René Magritte]
+
+. Le Réel
+. L'Abstraction
+. L'Inception
+. Le Tout
+. La Fin
+
+[.notes]
+--
+Fil conducteur (éléments éventuellement à dire à l'oral, non affichés) :
+
+* *Le Réel* : La systemique
+* *L'Abstraction* : Le besoin d'abstraire
+* *L'Inception* : Le modele est un systeme comme un autre.
+* *Le Tout* : Tout est modele
+* *La Fin* : Synthèse des concepts et ouverture sur le metier d'architecte.
+--
+:sectnums:
+endif::[]
+
+ifdef::article[]
+:!sectnums:
+== Introduction
+
+_Introduction globale du sujet : pourquoi partir du réel et des systèmes pour comprendre ce qu'est un modèle (à compléter)._
+:sectnums:
+endif::[]

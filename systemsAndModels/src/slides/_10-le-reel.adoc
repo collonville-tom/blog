@@ -1,0 +1,73 @@
+[.zen-section]
+== Le Réel
+
+[.notes]
+--
+Dans cette section on doit faire le constat d'un monde reel complexe et varié.
+
+*Accroche & transition depuis le code vers le réel (`draft/_01-accroche.adoc`)*
+
+* _Visuel envisagé_ : titre en grand avec en fond un diptyque opposant du code source ultra-dense et _La Trahison des images_ de Magritte (« Ceci n'est pas une pipe »).
+* _Accroche_ : en tant que développeurs et architectes, nous manipulons des modèles tous les jours — diagrammes UML, schémas de bases de données, structures JSON, et jusqu'au code source lui-même. Comme chez Magritte, aucune de ces représentations n'est la réalité qu'elle désigne.
+* _Question de départ_ : « Que fait-on réellement quand on modélise ? » Pour y répondre, il faut d'abord observer ce que l'on cherche à représenter : le réel, autrement dit des *systèmes*.
+
+*Angle de la section (`draft/_03-partie1-reel-systeme.adoc`)*
+
+* _Titre draft_ : « Le Réel, le Système et la Complexité » — comprendre ce que l'on cherche à modéliser avant de parler de modèles.
+
+*Penser en « Système » — Donella Meadows (`draft/_04-penser-en-systeme.adoc`, `draft/_11-systemes-systemique.adoc`, `draft/note`)*
+
+* _Définition_ : un système n'est pas une simple somme de parties indépendantes ; c'est un ensemble cohérent d'éléments interconnectés organisé pour accomplir une fonction ou un but, composé de 3 dimensions :
+** *Éléments* : les composants identifiables (les « boîtes »).
+** *Interconnexions* : les relations, flux d'information ou règles qui relient ces éléments.
+** *Fonction / But* : la finalité qui oriente l'ensemble.
+* _Propriété clé (TIP)_ : changer les éléments laisse le système survivre (ex. les cellules de notre corps qui se renouvellent). Changer les *interconnexions* ou le *but* change profondément sa nature.
+* _Propriétés émergentes & complexité_ : un système complexe comporte des propriétés locales différentes des propriétés globales. En informatique, cela arrive très vite (cf. explosion combinatoire, types de structures qui rendent les problèmes insolubles à résoudre ; ref. image `!27933.png`).
+* _Typologie des systèmes_ : reprendre la décomposition en types de systèmes citée par *Jean-Marie Favre*.
+* _Exemple décalé_ : une équipe de football, la célèbre *baignoire de Meadows* (un stock d'eau régulé par un flux entrant au robinet et un flux sortant par la bonde), et l'*exemple du robinet politique* à construire sur la base de la modélisation de Meadows.
+* _Exemple Dev_ : une architecture microservices — les services pris isolément (éléments) importent moins que les *API / Events* (interconnexions) et le *SLA / Business Value* (but).
+* _Visuel envisagé_ : schéma simple à la Donella Meadows — des Éléments (boîtes) reliés par des Interconnexions (flèches/flux), pointant vers une Fonction / un But (étoile).
+
+*Typologie des systèmes selon Jean-Marie Favre (`Towards a Basic Theory to Model MDE`, 2004 ; `Episode I: Fidus Papyrus & Solarus`, Dagstuhl 2005)*
+
+* *Le « Système » comme concept primitif universel* : avant même de parler de modèle, tout objet d'étude est un *Système* (_System Under Study — SUS_).
+* *Décomposition en 3 types de systèmes (JM Favre)* :
+** *Systèmes physiques* : entités tangibles du monde réel (ex. le système solaire _Solarus_, un chien _Fido_, du matériel, un bâtiment).
+** *Systèmes numériques (digital systems)* : artefacts logiciels ou informatiques vivant dans un espace technologique (programmes, code source, bases de données, documents numériques, environnements d'exécution).
+** *Systèmes abstraits* : concepts, schémas mentaux, structures mathématiques, spécifications conceptuelles ou ontologies existant dans l'esprit humain.
+* *Allégorie du Solarus (Episode I)* : le _Solarus_ incarne le système réel/physique observé, qui existe indépendamment des représentations qu'on en construit.
+
+*Automates, schémas-blocs, automatique et systèmes dynamiques (`draft/_12-automatique-feedback.adoc`, `draft/note`)*
+
+* Commencer par la systémique, reprendre les propriétés des systèmes dynamiques (voir travaux de Jean-Marc) et étendre à l'*automatique* et à l'étude des systèmes dynamiques :
+** Automates et schémas-blocs (entrées, sorties).
+** Principes d'automatique : boucles de rétroaction (feedback / régulation), stabilité et comportement dynamique des systèmes.
+** Pattern *State*, modélisation des comportements et des features : les langages sont des automates à états, et l'on peut vérifier des comportements avec des automates ou les superviser.
+* _Références (Disruptive Design / Medium)_ :
+** https://medium.com/disruptive-design/tools-for-systems-thinkers-the-6-fundamental-concepts-of-systems-thinking-379cdac3dc6a
+** https://medium.com/disruptive-design/tools-for-systems-thinkers-getting-into-systems-dynamics-and-bathtubs-1f961f7c4073
+** https://medium.com/disruptive-design/tools-for-systems-thinkers-systems-mapping-2db5cf30ab3a
+
+*Apports de Donella Meadows (`Thinking in Systems`, 2008), pensée systémique (Leyla Acaroglu) & Wicked Problems*
+
+* *Anatomie dynamique des systèmes (Meadows)* :
+** *Stocks* (mémoire du système : ce qui s'accumule ou se vide) et *Flux* (_flows_ entrants/sortants : rythmes de changement).
+** *Boucles de rétroaction (Feedback Loops)* : *équilibrantes / négatives* (stabilisent vers une cible, ex. thermostat) vs *renforçantes / positives* (amplifient de façon exponentielle, effet boule de neige).
+** *Délais (Delays)* : décalages temporels entre action et effet — source majeure d'oscillations et de sur-corrections.
+* *3 propriétés des systèmes sains (Meadows)* : *Résilience* (absorber les chocs et rebondir), *Auto-organisation* (faire émerger de nouvelles structures), *Hiérarchie* (sous-systèmes imbriqués réduisant la charge d'information).
+* *Pièges systémiques récurrents (System Traps — Meadows, ch. 5)* :
+** _Résistance aux politiques (Policy Resistance)_ : acteurs tirant en sens opposés, neutralisant les efforts.
+** _Tragédie des communs_ : intérêt individuel rationnel conduisant à la ruine d'une ressource partagée.
+** _Dérive vers la médiocrité (Drift to Low Performance)_ : normalisation progressive d'objectifs à la baisse.
+** _Escalade_ (course aux armements), _Succès au gagnant_ (monopole), _Contournement des règles (Rule Beating)_, _Poursuite du mauvais objectif (Seeking the Wrong Goal)_.
+** _Déplacement du fardeau / Addiction (Shifting the Burden)_ : recourir à un correctif symptomatique court terme qui affaiblit la capacité du système à se réparer sur le fond.
+* *Les 6 concepts fondamentaux de la pensée systémique (Leyla Acaroglu — Disruptive Design)* : *Interconnexion* (sortir de la pensée linéaire), *Synthèse* (regarder le tout, par opposition à l'analyse réductionniste), *Émergence* (comportements imprévisibles nés des interactions), *Boucles de rétroaction*, *Causalité non linéaire* (cause et effet séparés dans le temps et l'espace), *Cartographie systémique (Systems Mapping)*.
+* *Problèmes pernicieux (Wicked Problems — Rittel & Webber)* : problèmes complexes et mouvants sans formulation unique ni réponse « vraie/fausse », seulement des solutions « meilleures ou pires » — typiques des SI complexes.
+
+*Pistes tirées du blog Models&Code (`collonvillethomas.wordpress.com`)*
+
+* *UML : Diagramme d'activité et d'états* : complémentarité entre flux de processus (diagramme d'activité) et états stables d'un système face aux événements/interactions (diagramme d'états / machines à états finis) — pont concret vers les automates et les systèmes dynamiques.
+* *Complexité organisationnelle & loi de Conway* : la structure d'un SI reflète les interconnexions humaines et organisationnelles qui le produisent.
+* *Modèle TCC (analyse fonctionnelle — grille SECCA)* : le comportement humain lui-même fonctionne comme un système dynamique à *boucles de rétroaction* (`Situation -> Émotions -> Cognitions -> Comportements -> Conséquences`), où les conséquences renforcent ou maintiennent les réactions (écho psychologique aux boucles renforçantes de Meadows).
+* *Les tableurs comme systèmes logiciels complexes (Felienne Hermans, thèse TU Delft)* : souvent méprisés par les devs, les classeurs Excel sont en réalité des *systèmes critiques à part entière* — complexes, durables, truffés de dépendances cachées et de _code smells_.
+--
