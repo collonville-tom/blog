@@ -1,0 +1,56 @@
+= Systems and Models
+Collonville Thomas
+Version 0.1.0, 22/12/2026
+:sectnums:
+:toc:
+:toclevels: 4
+:toc-title: Plan
+:description: Presentation sur les systemes et les modeles
+:keywords: Systems, Models, Architecture, Modeling
+:imagesdir: ./img
+:icons: font
+
+ifeval::["{backend}"=="html5"]
+:article:
+endif::[]
+ifeval::["{backend}"=="pdf"]
+:article:
+endif::[]
+ifeval::["{backend}"=="revealjs"]
+:presentation:
+endif::[]
+
+[quote, George E. P. Box]
+All models are wrong, but some are useful.
+
+== Sommaire
+
+* Introduction
+* Qu'est-ce qu'un système ?
+* Qu'est-ce qu'un modèle ?
+* Conclusion
+
+== Introduction
+
+* Contexte et objectifs de la présentation
+* Pourquoi modéliser un système ?
+
+== Qu'est-ce qu'un système ?
+
+* Un ensemble d'éléments en interaction
+* Une frontière, des entrées, des sorties et un environnement
+
+=== Propriétés clés
+
+* Émergence
+* Complexité
+* Boucles de rétroaction
+
+== Qu'est-ce qu'un modèle ?
+
+* Une abstraction simplifiée d'un système pour un objectif donné
+* Un compromis entre fidélité et lisibilité
+
+== Conclusion
+
+* Questions ?

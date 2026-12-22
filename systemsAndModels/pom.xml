@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.tc.asciidoctor</groupId>
+  <artifactId>tc-systems-and-models</artifactId>
+  <version>0.1.0</version>
+  <packaging>pom</packaging>
+  <name>${project.artifactId}-${project.version}</name>
+  <description>Presentation Systems and Models</description>
+  <parent>
+    <groupId>org.tc.parent</groupId>
+    <artifactId>tc-asciidoctor-html-parent</artifactId>
+    <version>0.11.0-SNAPSHOT</version>
+  </parent>
+
+  <properties>
+    <!-- Thème par défaut commun aux 3 formats (architect-light | blueprint-dark | zen) -->
+    <tc.theme>zen</tc.theme>
+
+    <!-- Surcharges indépendantes par format (héritent de tc.theme par défaut) -->
+    <tc.theme.slides>${tc.theme}</tc.theme.slides>
+    <tc.theme.site>${tc.theme}</tc.theme.site>
+    <tc.theme.pdf>${tc.theme}</tc.theme.pdf>
+
+    <!-- Emplacement des thèmes (local ici ; pointera vers ${project.build.directory}/themes via le parent) -->
+    <tc.themes.dir>${project.basedir}/themes</tc.themes.dir>
+    <tc.theme.slides.dir>${tc.themes.dir}/${tc.theme.slides}</tc.theme.slides.dir>
+    <tc.theme.site.dir>${tc.themes.dir}/${tc.theme.site}</tc.theme.site.dir>
+    <tc.theme.pdf.dir>${tc.themes.dir}/${tc.theme.pdf}</tc.theme.pdf.dir>
+  </properties>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>io.github.download-maven-plugin</groupId>
+        <artifactId>download-maven-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.asciidoctor</groupId>
+        <artifactId>asciidoctor-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>generate-pdf-doc</id>
+            <configuration>
+              <attributes>
+                <pdf-themesdir>${tc.theme.pdf.dir}</pdf-themesdir>
+                <pdf-theme>pdf-theme.yml</pdf-theme>
+              </attributes>
+            </configuration>
+          </execution>
+          <execution>
+            <id>generate-slides</id>
+            <configuration>
+              <resources>
+                <resource>
+                  <directory>${asciidoctor.source.directory}</directory>
+                  <includes>
+                    <include>img/**</include>
+                  </includes>
+                </resource>
+                <resource>
+                  <directory>${tc.theme.slides.dir}</directory>
+                  <targetPath>theme</targetPath>
+                  <includes>
+                    <include>slides.css</include>
+                    <include>assets/**</include>
+                  </includes>
+                </resource>
+              </resources>
+              <attributes>
+                <customcss>theme/slides.css</customcss>
+              </attributes>
+            </configuration>
+          </execution>
+          <execution>
+            <id>generate-site</id>
+            <configuration>
+              <attributes>
+                <stylesdir>${tc.theme.site.dir}</stylesdir>
+                <stylesheet>site.css</stylesheet>
+              </attributes>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -1,0 +1,148 @@
+# ==========================================================================
+# Theme: blueprint-dark — PDF (Asciidoctor PDF)
+# Print-conscious technical spec / blueprint aesthetic:
+# deep navy headers & tables + cyan/amber accents on crisp readable paper.
+# ==========================================================================
+extends: default-with-font-fallbacks
+
+page:
+  size: A4
+  margin: [20mm, 18mm, 22mm, 18mm]
+  background-color: #ffffff
+
+base:
+  font-color: #0f172a
+  font-size: 10
+  line-height-length: 15
+  line-height: $base-line-height-length / $base-font-size
+  border-color: #cbd5e1
+  border-radius: 3
+
+link:
+  font-color: #0284c7
+
+heading:
+  font-color: #0b1120
+  font-style: bold
+  line-height: 1.18
+  margin-top: 16
+  margin-bottom: 7
+  h1-font-size: 23
+  h2-font-size: 15
+  h2-font-color: #0b1120
+  h2-border-bottom-width: 1.5
+  h2-border-bottom-color: #0284c7
+  h2-padding-bottom: 3
+  h3-font-size: 12.5
+  h3-font-color: #0284c7
+  h4-font-size: 10.5
+
+header:
+  height: 13mm
+  background-color: #0b1120
+  font-size: 8.5
+  font-color: #e2e8f0
+  vertical-align: middle
+  padding: [0, 10, 0, 10]
+  recto:
+    left:
+      content: '**{doctitle}**'
+    right:
+      content: '{section-or-chapter-title}'
+  verso:
+    left:
+      content: '{section-or-chapter-title}'
+    right:
+      content: '**{doctitle}**'
+
+footer:
+  height: 13mm
+  font-size: 8
+  font-color: #475569
+  border-color: #0284c7
+  border-width: 0.75
+  vertical-align: top
+  padding: [5, 0, 0, 0]
+  recto:
+    left:
+      content: 'SPEC // {author} | v{revnumber}'
+    right:
+      content: '[{page-number} / {page-count}]'
+  verso:
+    left:
+      content: '[{page-number} / {page-count}]'
+    right:
+      content: 'SPEC // {author} | v{revnumber}'
+
+title-page:
+  background-color: #0b1120
+  align: left
+  title:
+    top: 32%
+    font-size: 28
+    font-color: #f8fafc
+    font-style: bold
+  subtitle:
+    font-size: 14
+    font-color: #38bdf8
+    margin-top: 8
+  authors:
+    margin-top: 26
+    font-size: 12
+    font-color: #38bdf8
+  revision:
+    margin-top: 6
+    font-size: 10
+    font-color: #94a3b8
+
+toc:
+  title-font-color: #0284c7
+  font-size: 9.5
+  line-height: 1.4
+  dot-leader:
+    font-color: #94a3b8
+
+list:
+  indent: 16
+  item-spacing: 4
+  marker-font-color: #0284c7
+
+quote:
+  background-color: #f0f9ff
+  border-left-width: 3.5
+  border-color: #d97706
+  padding: [9, 13, 9, 13]
+  font-color: #0f172a
+  font-style: italic
+  cite-font-color: #b45309
+  cite-font-size: 9
+  cite-font-style: bold
+
+codespan:
+  font-color: #0369a1
+  background-color: #f0f9ff
+  border-radius: 2
+
+code:
+  background-color: #0f172a
+  font-color: #e2e8f0
+  border-color: #0284c7
+  border-width: 0.75
+  border-radius: 3
+  font-size: 8.5
+  padding: [8, 10, 8, 10]
+
+table:
+  border-color: #94a3b8
+  head-background-color: #0b1120
+  head-font-color: #38bdf8
+  head-font-style: bold
+  body-stripe-background-color: #f8fafc
+  cell-padding: [6, 8, 6, 8]
+
+admonition:
+  background-color: #f0f9ff
+  border-color: #0284c7
+  border-width: [0.5, 0.5, 0.5, 3]
+  label-font-color: #0284c7
+  padding: [8, 12, 8, 12]
