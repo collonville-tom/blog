@@ -1,0 +1,14 @@
+@startuml
+
+OffreCommercialeCatalogue <- Client : < consulte
+OffreCommercialeCatalogue --> "*" Service : propose >
+
+Service --> ServiceDescription
+
+Operation -- Client : < realise
+Client - "*" Compte : possede >
+Client --> "*" Service : gere >
+
+Compte "2" <-- Operation   
+Operation <|-- Virement
+@enduml

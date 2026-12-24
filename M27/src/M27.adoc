@@ -1,0 +1,229 @@
+= M27
+:sectnums:
+:toc:
+:toclevels: 4
+:toc-title: Plan
+:description: M27 conception
+:keywords: M27, architecture
+:imagesdir: ./img
+:source-highlighter: rouge
+:icons: font
+:nofooter:
+
+ifeval::["{backend}"=="html5"]
+:article:
+endif::[]
+ifeval::["{backend}"=="pdf"]
+:article:
+endif::[]
+ifeval::["{backend}"=="revealjs"]
+:presentation:
+endif::[]
+
+
+ifdef::article[]
+== Features actuelles:
+
+* Site institutionnel 
+
+* espace souscription des produits (dans l'espace client?)
+* espace client
+** gestion compte bancaire (sans cond de revenus)
+** virements instantanées
+** moyens de paiement (cheque et CB) admnistrable depuis le site (espace client?)
+
+== Evolutions
+
+* nouveau produits via partenaires
+** Assurances Vies
+** Gestion Titres 
+* interface marketing pour l'edition de page (non associé au dev)
+
+== Tech actuel:
+
+* Actif passif
+* Front javascript
+* Back for front JEE (JSP/Servlet Tomcat)
+* Back Progiciel Bancaire / interface MQSeries 
+
+== Elements techniques et contraintes:
+
+* integration technique partenaire via marque blanche ou API
+* integration solution mobile
+* volumetrie x10 -> 100 utilisateurs simu a 1000 utilisateur simu
+
+== Acteurs:
+
+* CEO
+* CIO
+* Responsable technique
+* equipe de dev : plan de formation et reorganisation
+
+== Questions:
+
+* Existe t il un espace d'administration pour teleoperateur afin de permettre au client une gestion par téléphone de leur compte et le suivi client  ?
+* Le schéma de l'architecture actuelle met en évidence un lien avec des partenaires externes (via CFT/SSO) non évoqué dans la description et normalement prévu seulement dans le processus de refonte du produit (evolution marketing), du coup:
+** Quels sont les rôles et services offerts par ces partenaires dans le cadre du système actuel, (s'ils existent effectivement) ? et dans quel mesure ceux-ci doivent être reconduits dans le projet de refonte (en l'état ou ré-adapté techniquement)?
+** Quel est le ou les Use case couvert par le composant "SSO Partenaires" ? Permet-il au client de s'authentifier via un profil existant chez un partenaire? ou à l'inverse de s'authentifier chez le partenaire via un profil local au SI (et du coup pourquoi le nom de SSO Partenaires)?
+* Les systèmes de compensation bancaire sont ils géré directement par le progiciel (CORE, SEPA) ou sont ils justement assimilés comme "Partenaires" ? Au même titre, le registre FICOBA est il géré manuellement? ou justement via le flux CFT vers partenaires?
+* Quels sont les types de données et la politique de conservation (et pérennité) de la base de données du progiciel ?
+* Quels sont les types de données stockées dans la base Site Web ?
+
+== TODO
+
+Definir roadmap
+Definir UC et UC evol
+Definir archi 
+
+endif::[]
+
+ifdef::presentation[]
+
+== Sommaire
+
+* Recontextualisation
+** Existant
+** Histoires utilisateur
+** Problématique M27
+* Evolution 
+** Focus sur la valeur et le coeur applicatif
+** Architecture decouplée
+** Possibilités de déploiement
+** Evolutions d'equipe
+
+==  Contexte
+
+* Société M27
+* Site bancaire en ligne
+
+=== Existant
+
+image:M27-general-base.png[]
+
+== Cas d'utilisation et histoires utilisateurs
+
+=== Acceder au site M27 et s'authentifier
+
+image:M27-UC-auth-base.png[]
+
+=== M27 Services
+
+image:M27-UC-service-base.png[]
+
+=== Problematique M27
+
+* Renovation site
+* S'inscrire dans les technologies du monde actuel
+** Mobile 
+** Cloud
+* Proposer de nouveaux cas d'usages Client
+* Faciliter l'apport de nouveaux contenus 
+
+== Evolutions M27
+
+=== Acceder au site M27 et s'authentifier
+
+image:M27-UC-auth-evol.png[]
+
+=== M27 Services
+
+image:M27-UC-service-evol.png[]
+
+=== M27 Commerce
+
+image:M27-UC-commerce-evol.png[]
+
+=== Langage du domaine
+
+image:M27-domains.png[]
+
+== Shema general d'architecture
+
+=== Existant Rappel
+
+image:M27-general-base.png[]
+
+=== Nouvelle topologie
+
+image:M27-general-evol.png[]
+
+== Vue logique
+
+image:M27-vue-logique.png[]
+
+== Vue processus
+
+* 2 sous-domaines
+** ServiceRegistry: Gestion des services (definition par les Ops et souscription par les clients)
+** AccountMgmt: Gestion de compte et utilisation des services en coherence avec les API Partenaires
+* Aspect transactionnels: Pattern Saga 
+* Todo: affiner les sequences d'echanges
+
+== Vue composants
+
+image:M27-vue-composant.png[]
+
+== Vue deploiement
+
+* OnPremise: 
+** VMs:
+*** Scalabilité limite
+*** Eccart technique faible avec l'existant
+*** Gestion de l'infrastructure
+** Cluster Kubernetes:
+*** Scalabilité 
+*** Maitrise et administration complexe
+*** Gestion de l'infrastructure
+
+=== Vue deploiement
+
+* Cloud:
+** VMs:
+*** Scalabilité
+*** Gestion de l'infra limité et scriptable (IaC)
+*** Patch management
+*** Cout potentiellement plus elevé mais pilotable
+** Cluster Kubernetes:
+*** Scalabilité 
+*** Pas d'administration cluster
+*** Simplicité de gestion
+
+=== Vue deploiement
+
+image:M27-vue-deployment.png[width=1000,height=600]
+
+== Developpement
+
+=== Philosophie
+
+* Culture DevOp
+** Flux de monitoring et audit 
+** IaC
+** CI/CD
+** Demarche Agile
+
+=== Equipe
+
+* PO: CEO (Amelie)
+* ScrumMaster: TechLead (Kang)
+* Equipe à diviser en 2 ou 3
+** AcountMgmt et front (+ flux MQSeries)
+** ServiceRegistry et front (+ flux Partenaires)
+** DevOps Transverse
+* Prevoir formations
+
+=== Stack
+
+* Front: Angular
+* Microservice: Spring-boot, Quarkus
+* BDD: PostgreSQL
+* Middleware: RabbbitMQ
+
+
+endif::[]
+
+
+
+
+
+

@@ -34,10 +34,6 @@
   <build>
     <plugins>
       <plugin>
-        <groupId>io.github.download-maven-plugin</groupId>
-        <artifactId>download-maven-plugin</artifactId>
-      </plugin>
-      <plugin>
         <groupId>org.asciidoctor</groupId>
         <artifactId>asciidoctor-maven-plugin</artifactId>
         <configuration>
@@ -73,6 +69,7 @@
                 </resource>
               </resources>
               <attributes>
+                <revealjsdir>https://cdn.jsdelivr.net/npm/reveal.js@${revealjs.version}</revealjsdir>
                 <customcss>theme/slides.css</customcss>
               </attributes>
             </configuration>

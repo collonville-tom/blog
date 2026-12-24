@@ -1,0 +1,435 @@
+/* ==========================================================================
+   Theme: zen — Site (Asciidoctor HTML5 standalone stylesheet)
+   Coherent with Zen brand guidelines:
+   - Nunito Bold headings (#000000), Open Sans body (#1E1E1E)
+   - Clean white cards with soft shadows, crimson-to-magenta gradient accents
+   - Semantic highlight palette (#EE2238, #F4C042, #2196F3, #A188EF, #02EA84)
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+
+:root {
+  --zen-bg: #fafbfc;
+  --zen-surface: #ffffff;
+  --zen-surface-subtle: #f8fafc;
+  --zen-heading: #000000;
+  --zen-ink: #1e1e1e;
+  --zen-muted: #5f6368;
+  --zen-red: #ee2238;
+  --zen-magenta: #b31852;
+  --zen-rose-soft: #fff1f3;
+  --zen-gradient: linear-gradient(135deg, #b31852 0%, #ee2238 100%);
+  --zen-gradient-blue: linear-gradient(90deg, #2196f3 0%, #38bdf8 100%);
+  --zen-yellow: #f4c042;
+  --zen-blue: #2196f3;
+  --zen-purple: #a188ef;
+  --zen-green: #02ea84;
+  --zen-neutral: #cfd8dc;
+  --zen-border: #e8ecef;
+  --zen-card-shadow: 0 6px 24px rgba(0, 0, 0, 0.055);
+  --zen-code-bg: #1e1e1e;
+  --zen-code-ink: #f8fafc;
+  --zen-font-heading: "Nunito", "Avenir Next", "Segoe UI", -apple-system, sans-serif;
+  --zen-font-body: "Open Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --zen-font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --zen-measure: 880px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--zen-bg);
+  color: var(--zen-ink);
+  font-family: var(--zen-font-body);
+  font-size: 1.03rem;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  display: block;
+  height: 5px;
+  background: var(--zen-gradient);
+}
+
+#header, #content, #footnotes, #footer {
+  width: 100%;
+  max-width: var(--zen-measure);
+  margin: 0 auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+/* Header block */
+#header {
+  padding-top: 3rem;
+  padding-bottom: 1.5rem;
+}
+
+#header > h1:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: 0 0 0.75rem;
+  font-family: var(--zen-font-heading);
+  font-size: clamp(2.1rem, 4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--zen-heading);
+}
+
+#header > h1:first-child::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.52em;
+  height: 0.52em;
+  border-radius: 50%;
+  background: var(--zen-gradient);
+}
+
+#header .details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.25rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--zen-border);
+  font-size: 0.9rem;
+  color: var(--zen-muted);
+}
+
+#header .details br {
+  display: none;
+}
+
+#header .details .author {
+  font-weight: 600;
+  color: var(--zen-ink);
+}
+
+#header .details #revnumber {
+  display: inline-block;
+  padding: 0.12rem 0.68rem;
+  background: var(--zen-rose-soft);
+  color: var(--zen-red);
+  border-radius: 999px;
+  font-family: var(--zen-font-heading);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+/* Table of contents — Zen white rounded card */
+#toc {
+  margin-top: 1.75rem;
+  padding: 1.35rem 1.6rem;
+  background: var(--zen-surface);
+  border: 1px solid var(--zen-border);
+  border-radius: 12px;
+  box-shadow: var(--zen-card-shadow);
+}
+
+#toc #toctitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--zen-font-heading);
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--zen-heading);
+  margin-bottom: 0.8rem;
+}
+
+#toc #toctitle::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--zen-gradient);
+}
+
+#toc ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+#toc ul ul {
+  padding-left: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+#toc li {
+  margin: 0.32rem 0;
+  font-size: 0.95rem;
+}
+
+#toc a {
+  color: var(--zen-ink);
+  text-decoration: none;
+}
+
+#toc a:hover {
+  color: var(--zen-red);
+  text-decoration: underline;
+}
+
+/* Main content card */
+#content {
+  background: var(--zen-surface);
+  border: 1px solid var(--zen-border);
+  border-radius: 14px;
+  padding-top: 2.25rem;
+  padding-bottom: 2.75rem;
+  margin-top: 1.25rem;
+  box-shadow: var(--zen-card-shadow);
+}
+
+/* Headings */
+h2, h3, h4, h5, h6 {
+  font-family: var(--zen-font-heading);
+  color: var(--zen-heading);
+  font-weight: 700;
+  line-height: 1.24;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+}
+
+.sect1:first-of-type > h2:first-child {
+  margin-top: 0.85rem;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 1.62rem;
+  font-weight: 800;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--zen-border);
+}
+
+h2::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.46em;
+  height: 0.46em;
+  border-radius: 50%;
+  background: var(--zen-gradient);
+}
+
+h3 {
+  font-size: 1.26rem;
+  color: var(--zen-magenta);
+}
+
+h4 {
+  font-size: 1.06rem;
+}
+
+p {
+  margin: 0 0 1.15rem;
+}
+
+a {
+  color: var(--zen-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--zen-magenta);
+}
+
+/* Lists — signature Zen red dots */
+ul, ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.5rem;
+}
+
+li {
+  margin-bottom: 0.45rem;
+}
+
+li > p {
+  margin-bottom: 0.35rem;
+}
+
+ul > li::marker {
+  color: var(--zen-red);
+}
+
+ol > li::marker {
+  color: var(--zen-red);
+  font-family: var(--zen-font-heading);
+  font-weight: 800;
+}
+
+/* Quotes — white Zen card with crimson accent */
+.quoteblock {
+  margin: 1.75rem 0;
+  padding: 1.3rem 1.55rem;
+  background: var(--zen-surface);
+  border: 1px solid var(--zen-border);
+  border-left: 4px solid var(--zen-red);
+  border-radius: 12px;
+  box-shadow: var(--zen-card-shadow);
+}
+
+.quoteblock blockquote {
+  margin: 0;
+  font-size: 1.08rem;
+  font-style: italic;
+  color: var(--zen-ink);
+}
+
+.quoteblock blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.quoteblock .attribution {
+  margin-top: 0.65rem;
+  font-family: var(--zen-font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--zen-red);
+  text-align: right;
+}
+
+/* Code */
+:not(pre) > code {
+  font-family: var(--zen-font-mono);
+  font-size: 0.87em;
+  padding: 0.14em 0.42em;
+  background: var(--zen-rose-soft);
+  color: var(--zen-magenta);
+  border-radius: 5px;
+}
+
+.listingblock pre,
+.literalblock pre {
+  margin: 1.25rem 0;
+  padding: 1.15rem 1.35rem;
+  background: var(--zen-code-bg);
+  color: var(--zen-code-ink);
+  border-radius: 12px;
+  overflow-x: auto;
+  font-family: var(--zen-font-mono);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.listingblock .title,
+.imageblock .title,
+.tableblock .title {
+  font-family: var(--zen-font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--zen-muted);
+  margin-bottom: 0.45rem;
+}
+
+/* Tables — Zen template blue gradient header */
+table.tableblock {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.94rem;
+  border: 1px solid var(--zen-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--zen-card-shadow);
+}
+
+table.tableblock th,
+table.tableblock td {
+  padding: 0.72rem 0.95rem;
+  text-align: left;
+  border-bottom: 1px solid var(--zen-border);
+}
+
+table.tableblock thead th {
+  background: var(--zen-gradient-blue);
+  color: #ffffff;
+  font-family: var(--zen-font-heading);
+  font-weight: 700;
+  border-bottom: none;
+}
+
+table.tableblock tbody tr:nth-child(even) {
+  background: var(--zen-surface-subtle);
+}
+
+/* Admonitions — Zen card + official 5-color semantic palette */
+.admonitionblock {
+  margin: 1.5rem 0;
+}
+
+.admonitionblock > table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--zen-surface);
+  border: 1px solid var(--zen-border);
+  border-left: 4px solid var(--zen-blue);
+  border-radius: 12px;
+  box-shadow: var(--zen-card-shadow);
+}
+
+.admonitionblock.tip > table { border-left-color: var(--zen-green); }
+.admonitionblock.important > table { border-left-color: var(--zen-purple); }
+.admonitionblock.warning > table { border-left-color: var(--zen-yellow); }
+.admonitionblock.caution > table { border-left-color: var(--zen-red); }
+
+.admonitionblock td.icon {
+  padding: 1rem 0.85rem 1rem 1.15rem;
+  font-family: var(--zen-font-heading);
+  font-weight: 800;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--zen-heading);
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.admonitionblock td.content {
+  padding: 1rem 1.25rem 1rem 0.25rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+#footer {
+  padding-top: 1.75rem;
+  padding-bottom: 3rem;
+  font-size: 0.84rem;
+  color: var(--zen-muted);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  #header, #content, #footnotes, #footer {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+  }
+  #content {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+}

@@ -1,0 +1,288 @@
+/* ==========================================================================
+   Theme: architect-light — Slides (Reveal.js 5.x overlay)
+   Editorial light theme tuned for projection, hierarchy, and quick scanning.
+   ========================================================================== */
+
+:root {
+  /* Palette tokens */
+  --tc-bg: #fafbfd;
+  --tc-surface: #ffffff;
+  --tc-surface-muted: #f1f5f9;
+  --tc-ink: #1e293b;
+  --tc-ink-strong: #0f172a;
+  --tc-ink-muted: #64748b;
+  --tc-accent: #4338ca;
+  --tc-accent-soft: #eef2ff;
+  --tc-accent-secondary: #b45309;
+  --tc-border: #e2e8f0;
+  --tc-code-bg: #0f172a;
+  --tc-code-ink: #e2e8f0;
+
+  /* Reveal.js 5.x native variable overrides */
+  --r-background-color: var(--tc-bg);
+  --r-main-font: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --r-main-font-size: 34px;
+  --r-main-color: var(--tc-ink);
+  --r-block-margin: 22px;
+  --r-heading-margin: 0 0 28px 0;
+  --r-heading-font: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --r-heading-color: var(--tc-ink-strong);
+  --r-heading-line-height: 1.15;
+  --r-heading-letter-spacing: -0.025em;
+  --r-heading-text-transform: none;
+  --r-heading-text-shadow: none;
+  --r-heading-font-weight: 700;
+  --r-heading1-size: 2.15em;
+  --r-heading2-size: 1.45em;
+  --r-heading3-size: 1.15em;
+  --r-heading4-size: 1em;
+  --r-code-font: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --r-link-color: var(--tc-accent);
+  --r-link-color-dark: #312e81;
+  --r-link-color-hover: #6366f1;
+  --r-selection-background-color: var(--tc-accent);
+  --r-selection-color: #ffffff;
+}
+
+/* Subtle top architectural bar across the viewport */
+.reveal-viewport {
+  background: radial-gradient(circle at 92% 8%, rgba(67, 56, 202, 0.05), transparent 42%),
+              var(--tc-bg);
+}
+
+.reveal-viewport::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--tc-accent) 0%, #6366f1 65%, var(--tc-accent-secondary) 100%);
+  z-index: 30;
+}
+
+/* Left-aligned slides for effortless audience scanning */
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  padding: 24px 32px;
+  box-sizing: border-box;
+}
+
+/* Title slide — centered hero layout */
+.reveal .slides section.title {
+  text-align: center;
+}
+
+.reveal .slides section.title h1 {
+  color: var(--tc-ink-strong);
+  margin-bottom: 0.45em;
+  padding-bottom: 0.35em;
+  position: relative;
+}
+
+.reveal .slides section.title h1::after {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 5px;
+  margin: 0.45em auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--tc-accent), var(--tc-accent-secondary));
+}
+
+.reveal .slides section.title .author {
+  color: var(--tc-ink-muted);
+  font-size: 0.72em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.reveal .slides section.title .quoteblock {
+  text-align: left;
+  max-width: 82%;
+  margin: 34px auto;
+}
+
+/* Section headings with clean accent bar */
+.reveal h2 {
+  position: relative;
+  padding-bottom: 14px;
+  margin-bottom: 32px;
+  border-bottom: 2px solid var(--tc-border);
+}
+
+.reveal h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 72px;
+  height: 3px;
+  background: var(--tc-accent);
+  border-radius: 2px;
+}
+
+.reveal h3 {
+  color: var(--tc-accent);
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+/* Lists — structured bullets with clear breathing room */
+.reveal ul {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.reveal ul > li {
+  position: relative;
+  padding-left: 1.25em;
+  margin-bottom: 0.55em;
+  line-height: 1.4;
+}
+
+.reveal li > p {
+  margin: 0;
+}
+
+.reveal ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.15em;
+  top: 0.58em;
+  width: 0.36em;
+  height: 0.36em;
+  border-radius: 2px;
+  background: var(--tc-accent);
+}
+
+.reveal ol {
+  margin-left: 1.2em;
+}
+
+.reveal ol > li {
+  margin-bottom: 0.5em;
+  line-height: 1.4;
+}
+
+.reveal ol > li::marker {
+  color: var(--tc-accent);
+  font-weight: 700;
+}
+
+/* Quotes — focal callout cards */
+.reveal .quoteblock {
+  margin: 28px 0;
+  padding: 26px 32px;
+  background: var(--tc-surface);
+  border: 1px solid var(--tc-border);
+  border-left: 6px solid var(--tc-accent);
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 10px 24px -16px rgba(15, 23, 42, 0.2);
+}
+
+.reveal .quoteblock blockquote {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.08em;
+  font-style: italic;
+  color: var(--tc-ink-strong);
+  line-height: 1.45;
+}
+
+.reveal .quoteblock .attribution {
+  margin-top: 14px;
+  text-align: right;
+  font-size: 0.65em;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--tc-accent-secondary);
+}
+
+/* Code blocks & inline code */
+.reveal :not(pre) > code {
+  font-size: 0.84em;
+  padding: 0.1em 0.38em;
+  background: var(--tc-accent-soft);
+  color: var(--tc-accent);
+  border-radius: 6px;
+}
+
+.reveal pre {
+  width: 100%;
+  box-shadow: 0 14px 30px -18px rgba(15, 23, 42, 0.45);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+}
+
+.reveal pre code {
+  background: var(--tc-code-bg);
+  color: var(--tc-code-ink);
+  padding: 20px 24px;
+  font-size: 0.65em;
+  line-height: 1.5;
+}
+
+/* Tables */
+.reveal table.tableblock {
+  width: 100%;
+  font-size: 0.78em;
+  background: var(--tc-surface);
+  border: 1px solid var(--tc-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.reveal table.tableblock thead th {
+  background: var(--tc-accent-soft);
+  color: var(--tc-ink-strong);
+  font-weight: 700;
+  border-bottom: 2px solid var(--tc-accent);
+}
+
+.reveal table.tableblock tbody tr:nth-child(even) {
+  background: var(--tc-surface-muted);
+}
+
+/* Admonitions */
+.reveal .admonitionblock {
+  margin: 20px 0;
+  padding: 16px 22px;
+  background: var(--tc-surface);
+  border: 1px solid var(--tc-border);
+  border-left: 5px solid var(--tc-accent);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.85em;
+}
+
+.reveal .admonitionblock.warning,
+.reveal .admonitionblock.caution {
+  border-left-color: var(--tc-accent-secondary);
+}
+
+/* Controls & progress bar */
+.reveal .progress {
+  height: 4px;
+  color: var(--tc-accent);
+}
+
+.reveal .controls {
+  color: var(--tc-accent);
+}
+
+.reveal .slide-number {
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--tc-ink-muted);
+  border: 1px solid var(--tc-border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-weight: 600;
+}

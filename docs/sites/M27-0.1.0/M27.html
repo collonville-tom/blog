@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Asciidoctor 2.0.26">
+<meta name="description" content="M27 conception">
+<meta name="keywords" content="M27, architecture">
+<title>M27</title>
+<style>
+/* ==========================================================================
+   Theme: architect-light — Site (Asciidoctor HTML5 standalone stylesheet)
+   Editorial light theme tuned for comfortable long-form reading.
+   ========================================================================== */
+
+:root {
+  --tc-bg: #f8fafc;
+  --tc-surface: #ffffff;
+  --tc-surface-muted: #f1f5f9;
+  --tc-ink: #1e293b;
+  --tc-ink-strong: #0f172a;
+  --tc-ink-muted: #64748b;
+  --tc-accent: #4338ca;
+  --tc-accent-hover: #312e81;
+  --tc-accent-soft: #eef2ff;
+  --tc-accent-secondary: #b45309;
+  --tc-border: #e2e8f0;
+  --tc-code-bg: #0f172a;
+  --tc-code-ink: #e2e8f0;
+  --tc-font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --tc-font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --tc-measure: 860px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--tc-bg);
+  color: var(--tc-ink);
+  font-family: var(--tc-font-sans);
+  font-size: 1.05rem;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, var(--tc-accent) 0%, #6366f1 65%, var(--tc-accent-secondary) 100%);
+}
+
+/* Main document container */
+#header, #content, #footnotes, #footer {
+  width: 100%;
+  max-width: var(--tc-measure);
+  margin: 0 auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+/* Header block */
+#header {
+  padding-top: 3.2rem;
+  padding-bottom: 1.5rem;
+}
+
+#header > h1:first-child {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.1rem, 4vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--tc-ink-strong);
+}
+
+#header .details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--tc-border);
+  font-size: 0.9rem;
+  color: var(--tc-ink-muted);
+}
+
+#header .details br {
+  display: none;
+}
+
+#header .details .author {
+  font-weight: 600;
+  color: var(--tc-ink);
+}
+
+#header .details #revnumber {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  background: var(--tc-accent-soft);
+  color: var(--tc-accent);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+/* Table of contents card */
+#toc {
+  margin-top: 1.75rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--tc-surface);
+  border: 1px solid var(--tc-border);
+  border-left: 4px solid var(--tc-accent);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px -16px rgba(15, 23, 42, 0.2);
+}
+
+#toc #toctitle {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tc-accent);
+  margin-bottom: 0.75rem;
+}
+
+#toc ul {
+  list-style: none;
+  margin: 0;
+  padding-left: 0;
+}
+
+#toc ul ul {
+  padding-left: 1.2rem;
+  margin-top: 0.25rem;
+}
+
+#toc li {
+  margin: 0.3rem 0;
+  font-size: 0.94rem;
+}
+
+#toc a {
+  color: var(--tc-ink);
+  text-decoration: none;
+}
+
+#toc a:hover {
+  color: var(--tc-accent);
+  text-decoration: underline;
+}
+
+/* Main content paper card */
+#content {
+  background: var(--tc-surface);
+  border: 1px solid var(--tc-border);
+  border-radius: 14px;
+  padding-top: 2.25rem;
+  padding-bottom: 2.75rem;
+  margin-top: 1.25rem;
+  box-shadow: 0 12px 32px -24px rgba(15, 23, 42, 0.22);
+}
+
+/* Typography & headings */
+h2, h3, h4, h5, h6 {
+  color: var(--tc-ink-strong);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+}
+
+.sect1:first-of-type > h2:first-child {
+  margin-top: 1rem;
+}
+
+h2 {
+  font-size: 1.65rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--tc-border);
+}
+
+h3 {
+  font-size: 1.28rem;
+  color: var(--tc-accent);
+}
+
+h4 {
+  font-size: 1.08rem;
+}
+
+p {
+  margin: 0 0 1.15rem;
+}
+
+a {
+  color: var(--tc-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--tc-accent-hover);
+}
+
+/* Lists */
+ul, ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.5rem;
+}
+
+li {
+  margin-bottom: 0.45rem;
+}
+
+li > p {
+  margin-bottom: 0.35rem;
+}
+
+ul > li::marker {
+  color: var(--tc-accent);
+}
+
+ol > li::marker {
+  color: var(--tc-accent);
+  font-weight: 600;
+}
+
+/* Quotes */
+.quoteblock {
+  margin: 1.75rem 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--tc-accent-soft);
+  border-left: 4px solid var(--tc-accent);
+  border-radius: 0 10px 10px 0;
+}
+
+.quoteblock blockquote {
+  margin: 0;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--tc-ink-strong);
+}
+
+.quoteblock blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.quoteblock .attribution {
+  margin-top: 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--tc-accent-secondary);
+  text-align: right;
+}
+
+/* Code */
+:not(pre) > code {
+  font-family: var(--tc-font-mono);
+  font-size: 0.88em;
+  padding: 0.14em 0.42em;
+  background: var(--tc-surface-muted);
+  color: var(--tc-accent);
+  border: 1px solid var(--tc-border);
+  border-radius: 5px;
+}
+
+.listingblock pre,
+.literalblock pre {
+  margin: 1.25rem 0;
+  padding: 1.15rem 1.35rem;
+  background: var(--tc-code-bg);
+  color: var(--tc-code-ink);
+  border-radius: 10px;
+  overflow-x: auto;
+  font-family: var(--tc-font-mono);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.listingblock .title,
+.imageblock .title,
+.tableblock .title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--tc-ink-muted);
+  margin-bottom: 0.4rem;
+}
+
+/* Tables */
+table.tableblock {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.94rem;
+  border: 1px solid var(--tc-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+table.tableblock th,
+table.tableblock td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--tc-border);
+}
+
+table.tableblock thead th {
+  background: var(--tc-accent-soft);
+  color: var(--tc-ink-strong);
+  font-weight: 700;
+}
+
+table.tableblock tbody tr:nth-child(even) {
+  background: var(--tc-surface-muted);
+}
+
+/* Admonitions */
+.admonitionblock {
+  margin: 1.5rem 0;
+}
+
+.admonitionblock > table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--tc-surface-muted);
+  border: 1px solid var(--tc-border);
+  border-left: 4px solid var(--tc-accent);
+  border-radius: 0 10px 10px 0;
+}
+
+.admonitionblock.tip > table { border-left-color: #059669; }
+.admonitionblock.warning > table,
+.admonitionblock.caution > table { border-left-color: var(--tc-accent-secondary); }
+.admonitionblock.important > table { border-left-color: #dc2626; }
+
+.admonitionblock td.icon {
+  padding: 1rem 0.85rem 1rem 1.15rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tc-accent);
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.admonitionblock td.content {
+  padding: 1rem 1.25rem 1rem 0.25rem;
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Footer */
+#footer {
+  padding-top: 1.75rem;
+  padding-bottom: 3rem;
+  font-size: 0.84rem;
+  color: var(--tc-ink-muted);
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  #header, #content, #footnotes, #footer {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+  }
+  #content {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body class="article">
+<div id="header">
+<h1>M27</h1>
+<div id="toc" class="toc">
+<div id="toctitle">Plan</div>
+<ul class="sectlevel1">
+<li><a href="#_features_actuelles">1. Features actuelles:</a></li>
+<li><a href="#_evolutions">2. Evolutions</a></li>
+<li><a href="#_tech_actuel">3. Tech actuel:</a></li>
+<li><a href="#_elements_techniques_et_contraintes">4. Elements techniques et contraintes:</a></li>
+<li><a href="#_acteurs">5. Acteurs:</a></li>
+<li><a href="#_questions">6. Questions:</a></li>
+<li><a href="#_todo">7. TODO</a></li>
+</ul>
+</div>
+</div>
+<div id="content">
+<div class="sect1">
+<h2 id="_features_actuelles">1. Features actuelles:</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Site institutionnel</p>
+</li>
+<li>
+<p>espace souscription des produits (dans l&#8217;espace client?)</p>
+</li>
+<li>
+<p>espace client</p>
+<div class="ulist">
+<ul>
+<li>
+<p>gestion compte bancaire (sans cond de revenus)</p>
+</li>
+<li>
+<p>virements instantanées</p>
+</li>
+<li>
+<p>moyens de paiement (cheque et CB) admnistrable depuis le site (espace client?)</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_evolutions">2. Evolutions</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>nouveau produits via partenaires</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Assurances Vies</p>
+</li>
+<li>
+<p>Gestion Titres</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>interface marketing pour l&#8217;edition de page (non associé au dev)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_tech_actuel">3. Tech actuel:</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Actif passif</p>
+</li>
+<li>
+<p>Front javascript</p>
+</li>
+<li>
+<p>Back for front JEE (JSP/Servlet Tomcat)</p>
+</li>
+<li>
+<p>Back Progiciel Bancaire / interface MQSeries</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_elements_techniques_et_contraintes">4. Elements techniques et contraintes:</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>integration technique partenaire via marque blanche ou API</p>
+</li>
+<li>
+<p>integration solution mobile</p>
+</li>
+<li>
+<p>volumetrie x10 &#8594; 100 utilisateurs simu a 1000 utilisateur simu</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_acteurs">5. Acteurs:</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>CEO</p>
+</li>
+<li>
+<p>CIO</p>
+</li>
+<li>
+<p>Responsable technique</p>
+</li>
+<li>
+<p>equipe de dev : plan de formation et reorganisation</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_questions">6. Questions:</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Existe t il un espace d&#8217;administration pour teleoperateur afin de permettre au client une gestion par téléphone de leur compte et le suivi client  ?</p>
+</li>
+<li>
+<p>Le schéma de l&#8217;architecture actuelle met en évidence un lien avec des partenaires externes (via CFT/SSO) non évoqué dans la description et normalement prévu seulement dans le processus de refonte du produit (evolution marketing), du coup:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Quels sont les rôles et services offerts par ces partenaires dans le cadre du système actuel, (s&#8217;ils existent effectivement) ? et dans quel mesure ceux-ci doivent être reconduits dans le projet de refonte (en l&#8217;état ou ré-adapté techniquement)?</p>
+</li>
+<li>
+<p>Quel est le ou les Use case couvert par le composant "SSO Partenaires" ? Permet-il au client de s&#8217;authentifier via un profil existant chez un partenaire? ou à l&#8217;inverse de s&#8217;authentifier chez le partenaire via un profil local au SI (et du coup pourquoi le nom de SSO Partenaires)?</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Les systèmes de compensation bancaire sont ils géré directement par le progiciel (CORE, SEPA) ou sont ils justement assimilés comme "Partenaires" ? Au même titre, le registre FICOBA est il géré manuellement? ou justement via le flux CFT vers partenaires?</p>
+</li>
+<li>
+<p>Quels sont les types de données et la politique de conservation (et pérennité) de la base de données du progiciel ?</p>
+</li>
+<li>
+<p>Quels sont les types de données stockées dans la base Site Web ?</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_todo">7. TODO</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Definir roadmap
+Definir UC et UC evol
+Definir archi</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

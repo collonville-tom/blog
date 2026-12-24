@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+actor Client as client
+
+package "Site M27" {
+  usecase "Acceder a mon espace personnel" as amep
+  usecase "Acceder via site web" as avsw
+  usecase "Acceder via app mobile" as avm
+  usecase "S'authentifier" as auth
+  usecase "Se deconnecter" as logout
+}
+
+amep <|-- avsw
+amep <|-- avm
+
+client -- amep
+client -- logout
+amep .> auth : include
+logout .> amep : include
+
+@enduml

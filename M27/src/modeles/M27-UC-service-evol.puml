@@ -1,0 +1,43 @@
+@startuml
+left to right direction
+actor Client as client
+
+package "Site M27" as pack {
+  usecase "Gerer mon compte" as gererCompte
+  usecase "Consulter mon compte" as consulterCompte
+  usecase "Effectuer un virement" as virement
+  usecase "Gerer mes services" as serviceG
+  usecase "Souscrire à un service" as serviceS
+  usecase "Utiliser un service" as serviceUse
+  usecase "Cloturer un service" as serviceCloture
+
+  usecase "Demander une CB" as demCB
+  usecase "Demander un Chequier" as demCheq
+  usecase "Souscrire une assurance vie" as assvie
+  usecase "Souscrire a la gestion de titres " as gestTitre
+}
+
+client -- gererCompte
+client -- virement
+client -- serviceG
+client -- consulterCompte
+
+serviceG ..> serviceUse : include
+serviceG ..> serviceS : include
+serviceG ..> serviceCloture : include
+
+serviceS <|-- demCB   
+serviceS <|-- demCheq
+serviceS <|-- assvie   
+serviceS <|-- gestTitre
+
+note "En gardant la richesse des fonctionnalités historiques" as N1
+gererCompte . N1
+virement . N1
+consulterCompte . N1
+
+note "Semantique a definir selon le service souscrit" as N2
+serviceUse .. N2
+serviceCloture .. N2
+
+@enduml

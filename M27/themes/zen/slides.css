@@ -1,0 +1,367 @@
+/* ==========================================================================
+   Theme: zen — Slides (Reveal.js 5.x overlay)
+   Inspired by the Zen brand guidelines:
+   - Typography: Nunito Bold (headings/cards) & Open Sans (body)
+   - Palette: #FFFFFF canvas, #000000 headings, #1E1E1E body,
+     signature gradient #B31852 -> #EE2238, secondary highlights
+     (#F4C042, #2196F3, #A188EF, #02EA84), neutral #CFD8DC.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap");
+
+:root {
+  /* Zen palette tokens */
+  --zen-bg: #ffffff;
+  --zen-surface: #ffffff;
+  --zen-surface-subtle: #f8fafc;
+  --zen-heading: #000000;
+  --zen-ink: #1e1e1e;
+  --zen-muted: #5f6368;
+  --zen-red: #ee2238;
+  --zen-magenta: #b31852;
+  --zen-gradient: linear-gradient(135deg, #b31852 0%, #ee2238 100%);
+  --zen-gradient-yellow: linear-gradient(135deg, #eb7d6e 0%, #f4c042 100%);
+  --zen-gradient-blue: linear-gradient(135deg, #2196f3 0%, #38bdf8 100%);
+  --zen-gradient-purple: linear-gradient(135deg, #7e7ae6 0%, #a188ef 100%);
+  --zen-gradient-green: linear-gradient(135deg, #00d4b4 0%, #02ea84 100%);
+  --zen-yellow: #f4c042;
+  --zen-blue: #2196f3;
+  --zen-purple: #a188ef;
+  --zen-green: #02ea84;
+  --zen-neutral: #cfd8dc;
+  --zen-border: #e8ecef;
+  --zen-card-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+  --zen-code-bg: #1e1e1e;
+  --zen-code-ink: #f8fafc;
+
+  /* Reveal.js 5.x native variable overrides */
+  --r-background-color: var(--zen-bg);
+  --r-main-font: "Open Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --r-main-font-size: 32px;
+  --r-main-color: var(--zen-ink);
+  --r-block-margin: 20px;
+  --r-heading-margin: 0 0 24px 0;
+  --r-heading-font: "Nunito", "Avenir Next", "Segoe UI", -apple-system, sans-serif;
+  --r-heading-color: var(--zen-heading);
+  --r-heading-line-height: 1.18;
+  --r-heading-letter-spacing: -0.015em;
+  --r-heading-text-transform: none;
+  --r-heading-text-shadow: none;
+  --r-heading-font-weight: 700;
+  --r-heading1-size: 2.1em;
+  --r-heading2-size: 1.45em;
+  --r-heading3-size: 1.12em;
+  --r-heading4-size: 0.98em;
+  --r-code-font: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --r-link-color: var(--zen-red);
+  --r-link-color-dark: var(--zen-magenta);
+  --r-link-color-hover: var(--zen-magenta);
+  --r-selection-background-color: var(--zen-red);
+  --r-selection-color: #ffffff;
+}
+
+.reveal-viewport {
+  background-color: var(--zen-bg);
+}
+
+/* Top thin Zen gradient accent bar */
+.reveal-viewport::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--zen-gradient);
+  z-index: 30;
+}
+
+/* Clean airy left-aligned layout matching the Zen slide grid */
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  padding: 28px 40px;
+  box-sizing: border-box;
+}
+
+/* Title slide — centered clean canvas with subtle geometric watermark */
+.reveal .slides section.title {
+  text-align: center;
+  background-image:
+    radial-gradient(rgba(207, 216, 220, 0.35) 1.5px, transparent 1.5px);
+  background-size: 36px 36px;
+}
+
+.reveal .slides section.title h1 {
+  color: var(--zen-heading);
+  font-weight: 800;
+  margin-bottom: 0.35em;
+}
+
+.reveal .slides section.title h1::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 0.55em;
+  border-radius: 50%;
+  background: var(--zen-gradient);
+  box-shadow: 0 10px 24px -8px rgba(238, 34, 56, 0.45);
+}
+
+.reveal .slides section.title h1::after {
+  content: "";
+  display: block;
+  width: 84px;
+  height: 4px;
+  margin: 0.45em auto 0;
+  border-radius: 999px;
+  background: var(--zen-gradient);
+}
+
+.reveal .slides section.title .byline,
+.reveal .slides section.title .author {
+  color: var(--zen-ink);
+  font-family: var(--r-main-font);
+  font-size: 0.7em;
+  font-weight: 600;
+}
+
+.reveal .slides section.title .quoteblock {
+  text-align: left;
+  max-width: 80%;
+  margin: 30px auto;
+}
+
+/* Content slide heading — signature gradient dot + bold black Nunito title */
+.reveal h2 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+  color: var(--zen-heading);
+  font-weight: 800;
+  margin-bottom: 30px;
+}
+
+.reveal h2::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.46em;
+  height: 0.46em;
+  border-radius: 50%;
+  background: var(--zen-gradient);
+}
+
+.reveal h3 {
+  color: var(--zen-heading);
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+/* Links — Zen crimson underline */
+.reveal a {
+  color: var(--zen-red);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.reveal a:hover {
+  color: var(--zen-magenta);
+}
+
+/* Lists — signature red circular dots & bold red numbering */
+.reveal ul {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.reveal ul > li {
+  position: relative;
+  padding-left: 1.15em;
+  margin-bottom: 0.52em;
+  line-height: 1.45;
+}
+
+.reveal li > p {
+  margin: 0;
+}
+
+.reveal ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.18em;
+  top: 0.56em;
+  width: 0.28em;
+  height: 0.28em;
+  border-radius: 50%;
+  background: var(--zen-red);
+}
+
+.reveal ol {
+  margin-left: 1.25em;
+}
+
+.reveal ol > li {
+  margin-bottom: 0.52em;
+  line-height: 1.45;
+}
+
+.reveal ol > li::marker {
+  color: var(--zen-red);
+  font-family: var(--r-heading-font);
+  font-weight: 800;
+}
+
+/* Quotes — Zen white rounded card with soft shadow & crimson gradient bar */
+.reveal .quoteblock {
+  margin: 24px 0;
+  padding: 24px 30px;
+  background: var(--zen-surface);
+  border: 1px solid var(--zen-border);
+  border-left: 5px solid var(--zen-red);
+  border-radius: 12px;
+  box-shadow: var(--zen-card-shadow);
+}
+
+.reveal .quoteblock blockquote {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.04em;
+  font-style: italic;
+  color: var(--zen-ink);
+  line-height: 1.45;
+}
+
+.reveal .quoteblock .attribution {
+  margin-top: 12px;
+  text-align: right;
+  font-family: var(--r-heading-font);
+  font-size: 0.65em;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--zen-red);
+}
+
+/* Code blocks & inline code */
+.reveal :not(pre) > code {
+  font-size: 0.84em;
+  padding: 0.08em 0.38em;
+  background: #fff1f3;
+  color: var(--zen-magenta);
+  border-radius: 6px;
+}
+
+.reveal pre {
+  width: 100%;
+  box-shadow: var(--zen-card-shadow);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--zen-border);
+}
+
+.reveal pre code {
+  background: var(--zen-code-bg);
+  color: var(--zen-code-ink);
+  padding: 18px 22px;
+  font-size: 0.65em;
+  line-height: 1.5;
+}
+
+/* Tables — Zen gradient blue header matching the official template */
+.reveal table.tableblock {
+  width: 100%;
+  font-size: 0.76em;
+  background: var(--zen-surface);
+  border: 1px solid var(--zen-border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--zen-card-shadow);
+}
+
+.reveal table.tableblock thead th {
+  background: var(--zen-gradient-blue);
+  color: #ffffff;
+  font-family: var(--r-heading-font);
+  font-weight: 700;
+  border: none;
+}
+
+.reveal table.tableblock td {
+  border-color: var(--zen-border);
+  color: var(--zen-ink);
+}
+
+.reveal table.tableblock tbody tr:nth-child(even) {
+  background: var(--zen-surface-subtle);
+}
+
+/* Admonitions — clean Zen cards using the 5 official highlight colors */
+.reveal .admonitionblock {
+  margin: 20px 0;
+  padding: 16px 22px;
+  background: var(--zen-surface);
+  border: 1px solid var(--zen-border);
+  border-left: 5px solid var(--zen-blue);
+  border-radius: 12px;
+  box-shadow: var(--zen-card-shadow);
+  font-size: 0.84em;
+}
+
+.reveal .admonitionblock.tip { border-left-color: var(--zen-green); }
+.reveal .admonitionblock.important { border-left-color: var(--zen-purple); }
+.reveal .admonitionblock.warning { border-left-color: var(--zen-yellow); }
+.reveal .admonitionblock.caution { border-left-color: var(--zen-red); }
+
+/* Optional full-bleed chapter divider slide roles (e.g. [.zen-section]) */
+.reveal .slides section.zen-section,
+.reveal .slides section.zen-section-yellow,
+.reveal .slides section.zen-section-blue,
+.reveal .slides section.zen-section-purple,
+.reveal .slides section.zen-section-green {
+  border-radius: 16px;
+  padding: 56px 52px;
+  color: #ffffff;
+}
+
+.reveal .slides section.zen-section { background: var(--zen-gradient); }
+.reveal .slides section.zen-section-yellow { background: var(--zen-gradient-yellow); }
+.reveal .slides section.zen-section-blue { background: var(--zen-gradient-blue); }
+.reveal .slides section.zen-section-purple { background: var(--zen-gradient-purple); }
+.reveal .slides section.zen-section-green { background: var(--zen-gradient-green); }
+
+.reveal .slides section[class*="zen-section"] h2,
+.reveal .slides section[class*="zen-section"] h3,
+.reveal .slides section[class*="zen-section"] p,
+.reveal .slides section[class*="zen-section"] li {
+  color: #ffffff;
+}
+
+.reveal .slides section[class*="zen-section"] h2::before {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Controls, progress bar & slide number */
+.reveal .progress {
+  height: 4px;
+  color: var(--zen-red);
+  background: rgba(207, 216, 220, 0.45);
+}
+
+.reveal .controls {
+  color: var(--zen-red);
+}
+
+.reveal .slide-number {
+  background: transparent;
+  color: var(--zen-ink);
+  font-family: var(--r-heading-font);
+  font-size: 16px;
+  font-weight: 700;
+}

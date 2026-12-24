@@ -1,0 +1,300 @@
+/* ==========================================================================
+   Theme: blueprint-dark — Slides (Reveal.js 5.x overlay)
+   High-contrast dark engineering blueprint theme for talks & conferences.
+   ========================================================================== */
+
+:root {
+  /* Palette tokens */
+  --tc-bg: #0b1120;
+  --tc-surface: #111c33;
+  --tc-surface-elevated: #172542;
+  --tc-ink: #e2e8f0;
+  --tc-ink-strong: #f8fafc;
+  --tc-ink-muted: #94a3b8;
+  --tc-accent: #38bdf8;
+  --tc-accent-soft: rgba(56, 189, 248, 0.14);
+  --tc-accent-secondary: #f59e0b;
+  --tc-border: rgba(148, 163, 184, 0.22);
+  --tc-border-accent: rgba(56, 189, 248, 0.4);
+  --tc-code-bg: #060b16;
+  --tc-code-ink: #e2e8f0;
+
+  /* Reveal.js 5.x native variable overrides */
+  --r-background-color: var(--tc-bg);
+  --r-main-font: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --r-main-font-size: 34px;
+  --r-main-color: var(--tc-ink);
+  --r-block-margin: 22px;
+  --r-heading-margin: 0 0 28px 0;
+  --r-heading-font: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --r-heading-color: var(--tc-ink-strong);
+  --r-heading-line-height: 1.15;
+  --r-heading-letter-spacing: -0.02em;
+  --r-heading-text-transform: none;
+  --r-heading-text-shadow: none;
+  --r-heading-font-weight: 700;
+  --r-heading1-size: 2.15em;
+  --r-heading2-size: 1.45em;
+  --r-heading3-size: 1.15em;
+  --r-heading4-size: 1em;
+  --r-code-font: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --r-link-color: var(--tc-accent);
+  --r-link-color-dark: #0284c7;
+  --r-link-color-hover: #7dd3fc;
+  --r-selection-background-color: var(--tc-accent);
+  --r-selection-color: #0b1120;
+}
+
+/* Subtle blueprint grid backdrop */
+.reveal-viewport {
+  background-color: var(--tc-bg);
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.12), transparent 40%),
+    linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+.reveal-viewport::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--tc-accent) 0%, #818cf8 60%, var(--tc-accent-secondary) 100%);
+  z-index: 30;
+}
+
+/* Left-aligned slides for crisp technical presentation */
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  padding: 24px 32px;
+  box-sizing: border-box;
+}
+
+/* Title slide — centered dark hero */
+.reveal .slides section.title {
+  text-align: center;
+}
+
+.reveal .slides section.title h1 {
+  color: var(--tc-ink-strong);
+  margin-bottom: 0.45em;
+}
+
+.reveal .slides section.title h1::after {
+  content: "";
+  display: block;
+  width: 110px;
+  height: 4px;
+  margin: 0.45em auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--tc-accent), var(--tc-accent-secondary));
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+}
+
+.reveal .slides section.title .author {
+  color: var(--tc-accent);
+  font-family: var(--r-code-font);
+  font-size: 0.65em;
+  letter-spacing: 0.05em;
+}
+
+.reveal .slides section.title .quoteblock {
+  text-align: left;
+  max-width: 82%;
+  margin: 34px auto;
+}
+
+/* Headings */
+.reveal h2 {
+  position: relative;
+  padding-bottom: 14px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--tc-border);
+}
+
+.reveal h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 84px;
+  height: 3px;
+  background: var(--tc-accent);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+}
+
+.reveal h3 {
+  color: var(--tc-accent);
+  font-weight: 600;
+  margin-bottom: 22px;
+}
+
+/* Lists — cyan engineering markers */
+.reveal ul {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.reveal ul > li {
+  position: relative;
+  padding-left: 1.3em;
+  margin-bottom: 0.55em;
+  line-height: 1.42;
+}
+
+.reveal li > p {
+  margin: 0;
+}
+
+.reveal ul > li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--tc-accent);
+  font-weight: 700;
+}
+
+.reveal ol {
+  margin-left: 1.2em;
+}
+
+.reveal ol > li {
+  margin-bottom: 0.5em;
+  line-height: 1.42;
+}
+
+.reveal ol > li::marker {
+  color: var(--tc-accent);
+  font-family: var(--r-code-font);
+  font-weight: 700;
+}
+
+/* Quotes — luminous amber/cyan card */
+.reveal .quoteblock {
+  margin: 28px 0;
+  padding: 26px 32px;
+  background: var(--tc-surface);
+  border: 1px solid var(--tc-border-accent);
+  border-left: 5px solid var(--tc-accent-secondary);
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 16px 36px -20px rgba(0, 0, 0, 0.7);
+}
+
+.reveal .quoteblock blockquote {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.08em;
+  font-style: italic;
+  color: var(--tc-ink-strong);
+  line-height: 1.45;
+}
+
+.reveal .quoteblock .attribution {
+  margin-top: 14px;
+  text-align: right;
+  font-family: var(--r-code-font);
+  font-size: 0.62em;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--tc-accent-secondary);
+}
+
+/* Code blocks & inline code */
+.reveal :not(pre) > code {
+  font-size: 0.84em;
+  padding: 0.1em 0.4em;
+  background: var(--tc-accent-soft);
+  color: var(--tc-accent);
+  border: 1px solid var(--tc-border-accent);
+  border-radius: 6px;
+}
+
+.reveal pre {
+  width: 100%;
+  box-shadow: 0 18px 36px -20px rgba(0, 0, 0, 0.85);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--tc-border-accent);
+}
+
+.reveal pre code {
+  background: var(--tc-code-bg);
+  color: var(--tc-code-ink);
+  padding: 20px 24px;
+  font-size: 0.65em;
+  line-height: 1.5;
+}
+
+/* Tables */
+.reveal table.tableblock {
+  width: 100%;
+  font-size: 0.78em;
+  background: var(--tc-surface);
+  border: 1px solid var(--tc-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.reveal table.tableblock th,
+.reveal table.tableblock td {
+  border-color: var(--tc-border);
+}
+
+.reveal table.tableblock thead th {
+  background: var(--tc-surface-elevated);
+  color: var(--tc-accent);
+  font-weight: 700;
+  border-bottom: 2px solid var(--tc-accent);
+}
+
+.reveal table.tableblock tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* Admonitions */
+.reveal .admonitionblock {
+  margin: 20px 0;
+  padding: 16px 22px;
+  background: var(--tc-surface);
+  border: 1px solid var(--tc-border);
+  border-left: 5px solid var(--tc-accent);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.85em;
+}
+
+.reveal .admonitionblock.warning,
+.reveal .admonitionblock.caution {
+  border-left-color: var(--tc-accent-secondary);
+}
+
+/* Controls & progress bar */
+.reveal .progress {
+  height: 4px;
+  color: var(--tc-accent);
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.reveal .controls {
+  color: var(--tc-accent);
+}
+
+.reveal .slide-number {
+  background: var(--tc-surface);
+  color: var(--tc-accent);
+  border: 1px solid var(--tc-border-accent);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: var(--r-code-font);
+  font-weight: 600;
+}

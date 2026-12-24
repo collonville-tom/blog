@@ -1,0 +1,30 @@
+@startuml
+left to right direction
+actor Client as client
+
+package "Site M27" as pack {
+  usecase "Gerer mon compte" as gererCompte
+  usecase "Consulter mon compte" as consulterCompte
+  usecase "Effectuer un virement" as virement
+  usecase "Faire virement inter-banque" as virementInter
+  usecase "Faire virement interne" as virementInterne
+  usecase "Demander un moyen de paiement" as demPay
+  usecase "Demander une CB" as demCB
+  usecase "Demander un Chequier" as demCheq
+  usecase "Revoquer une CB" as revoqCB
+  usecase "Faire opposition sur une CB" as opposition
+  usecase "Invalider une CB perimée" as cbPerim
+}
+
+client -- gererCompte
+client -- virement
+client -- demPay
+client -- consulterCompte
+client -- opposition
+virement <|-- virementInter   
+virement <|-- virementInterne 
+demPay <|-- demCB   
+demPay <|-- demCheq
+opposition ..> revoqCB : include
+cbPerim ..> revoqCB : include
+@enduml

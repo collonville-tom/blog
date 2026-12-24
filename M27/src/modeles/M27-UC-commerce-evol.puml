@@ -1,0 +1,33 @@
+@startuml
+left to right direction
+actor Commercial as commercial
+actor Dev as dev
+actor Ops as ops
+
+dev -|> ops
+ops <|- commercial
+
+package "Site M27" as pack {
+  usecase "Gerer les types service" as gererService
+  usecase "S'authentifier" as auth
+  usecase "Declarer un nouveau type de service" as serviceAjout
+  usecase "Retirer un type de service" as serviceCloture
+  usecase "Decrire le service" as serviceDesc
+  usecase "Specifier fonctionnellement le service" as serviceDescF
+  usecase "Specifier techniquement le service" as serviceDescT
+}
+
+ops -- gererService
+ops -- auth
+
+serviceDescF -|> serviceDesc
+serviceDescT --|> serviceDesc
+
+
+gererService .> auth : include
+gererService ..> serviceAjout : include
+serviceAjout ..> serviceDesc : include
+gererService ..> serviceCloture : include
+
+
+@enduml
