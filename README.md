@@ -1,4 +1,4 @@
-# tc-blog
+# blog
 
 Dépôt regroupant les codes sources, notebooks Jupyter, diagrammes, démonstrations techniques, présentations et articles publiés ou associés au blog :
 
@@ -21,6 +21,7 @@ Les présentations (slides Reveal.js — `docs/slides/`) :
 * https://collonville-tom.github.io/blog/slides/tc-raid-article-0.1.0/raid.html
 * https://collonville-tom.github.io/blog/slides/tc-samhain-article-0.1.0/samhain.html
 * https://collonville-tom.github.io/blog/slides/tc-clean-code-0.1.0/clean-code.html
+* https://collonville-tom.github.io/blog/slides/M27-0.1.0/M27.html
 
 Versions articles (sous-sites HTML — `docs/sites/`) :
 
@@ -32,6 +33,7 @@ Versions articles (sous-sites HTML — `docs/sites/`) :
 * https://collonville-tom.github.io/blog/sites/tc-docker-swarm-article-0.1.0/docker-swarm.html
 * https://collonville-tom.github.io/blog/sites/tc-networking-adressage-article-0.1.0/networking-adressage.html
 * https://collonville-tom.github.io/blog/sites/tc-Network-VM-IaC-article-0.1.0/Network-VM-IaC.html
+* https://collonville-tom.github.io/blog/sites/M27-0.1.0/M27.html
 
 ---
 
@@ -48,6 +50,7 @@ Sources Asciidoctor construites via Maven (`org.tc.parent:tc-asciidoctor-html-pa
 | [Asciidoctor](./Asciidoctor) | Article et présentation d'introduction à Asciidoc(tor) (`v0.2.0`) | Asciidoctor, Maven |
 | [cleancode](./cleancode) | Présentation sur le Clean Code avec feuille de style dédiée (`v0.1.0`) | Asciidoctor, Reveal.js, CSS, Maven |
 | [docker-swarm](./docker-swarm) | Article sur l'orchestration avec Docker Swarm (`v0.1.0`) | Asciidoctor, Maven |
+| [M27](./M27) | Conception et présentation d'architecture bancaire M27 (`v0.1.0`), diagrammes PlantUML, 3 thèmes (`architect-light`, `blueprint-dark`, `zen`) et Reveal.js via CDN | Asciidoctor (Slides, Site HTML, PDF), PlantUML, Maven |
 | [network-vm-iac](./network-vm-iac) | Article sur le réseau, les VM et l'IaC avec Vagrant (`v0.1.0`) | Asciidoctor, Maven |
 | [networking-adressage](./networking-adressage) | Article sur l'adressage réseau (`v0.1.0`) | Asciidoctor, Maven |
 | [OSGI](./OSGI) | Ébauche d'article / présentation du framework OSGi (`0.1.0-SNAPSHOT`) | Asciidoctor, Maven |
@@ -147,7 +150,7 @@ Montages, schémas électroniques et sketches microcontrôleurs.
 Chaque dossier étant indépendant, les prérequis dépendent du projet exploré :
 
 * **Notebooks Jupyter (`IA-*`, `Python-*`, `Math-*`, `Decision Tree`, `random-forest`, `Mnist`, `FizzBuzz`, `simpson`)** : ouvrir avec `jupyter notebook` ou `jupyter lab` dans un environnement Python équipé de `numpy`, `pandas`, `matplotlib`, `scikit-learn` (et `rx` pour `FizzBuzz`).
-* **Articles & présentations Asciidoctor (`Asciidoctor`, `cleancode`, `docker-swarm`, `QueFaireAvecUnNeurone`, `raid`, `samhain`, `systemsAndModels`, etc.)** : construits avec Maven via le POM parent `org.tc.parent:tc-asciidoctor-html-parent` (par exemple `mvn clean process-resources` dans le dossier cible ; certains anciens modules précisent une compatibilité Java 8 dans leur `pom.xml`, et `systemsAndModels` supporte les propriétés `-Dtc.theme=architect-light|blueprint-dark|zen`). Les sorties publiées sont copiées dans `docs/slides/` et `docs/sites/`.
+* **Articles & présentations Asciidoctor (`Asciidoctor`, `cleancode`, `docker-swarm`, `M27`, `QueFaireAvecUnNeurone`, `raid`, `samhain`, `systemsAndModels`, etc.)** : construits avec Maven via le POM parent `org.tc.parent:tc-asciidoctor-html-parent` (par exemple `mvn clean process-resources` dans le dossier cible ; certains anciens modules précisent une compatibilité Java 8 dans leur `pom.xml`, et `M27` ainsi que `systemsAndModels` utilisent Reveal.js via CDN jsDelivr et supportent `-Dtc.theme=architect-light|blueprint-dark|zen`). Les sorties publiées sont copiées dans `docs/slides/` et `docs/sites/`.
 * **Projets conteneurisés (`index-spark`, `spring-batch-clustering`, `spring-boot-rabbitmq`, `ReSTAndDocker`, `IpTables`, `ldap`, `tc-meta-py`)** : se placer dans le dossier correspondant et lancer `docker compose up` (ou consulter les scripts `.sh` et manifestes `k8s/` fournis).
 * **Projets Java / Maven (`Java16`, `Java17`, `faut-il-adopter-lombok`, `SGBD-Liquibase`, `tc-project-info-extractor-maven-plugin`)** : compilation et tests via `mvn test` / `mvn package`.
 * **Diagrammes (`OAuth2-C4`, `datadog`)** : fichiers `.puml` à rendre avec PlantUML (avec support des includes C4-PlantUML).
