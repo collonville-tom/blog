@@ -3,76 +3,92 @@
 
 [.notes]
 --
-*Angle de la section (`draft/_11-partie4-metamodeles-pyramide.adoc`)*
+*Objectif de la section* : montrer qu'un modèle est lui-même un système que l'on peut modéliser (« Métamodèles, Polysémie et la Pyramide ») — comment donner à un modèle une structure, un sens et un outillage, et comprendre comment les niveaux « méta » façonnent nos langages, nos outils et notre pensée.
 
-* _Titre draft_ : « Métamodèles, Polysémie et la Pyramide » — comment s'assurer qu'un modèle est lisible, cohérent et porteur de sens ?
+*Groupe 1 (Slide candidat) — Polysémie du mot « Modèle », paradigme méta et besoin de grammaire*
 
-*Polysémie du mot « Modèle » et Métamodèle (`draft/_12-polysemie-et-metamodele.adoc`)*
-
-* *Polysémie dans le langage courant* : deux sens distincts — un *idéal à atteindre / imiter* (un modèle photo ou un modèle de comportement) vs une *description simplifiée du réel* (le modèle planétaire de l'atome de Bohr).
-* *Besoin de règles explicites* : en informatique, pour qu'un modèle ait un sens précis, évite l'ambiguïté, permette l'outillage et soit compris par un humain *ou une machine*, il doit suivre des règles.
-* *Métamodèle* : c'est le *langage*, la *grammaire* qui définit les concepts autorisés pour écrire le modèle.
-* _Exemple Dev (TIP)_ : un document *XML* (ou *JSON*) est le *modèle* de données ; son *XSD* (ou *JSON Schema*) est son *métamodèle* — le premier décrit les données, le second décrit _comment_ décrire ces données.
+* _Intention_ : lever l'ambiguïté du mot « modèle » dans le langage courant, introduire le geste « méta » et montrer pourquoi un modèle exploitable a besoin d'une grammaire explicite : un *métamodèle*.
+* _Concepts à évoquer_ :
+** *Polysémie dans le langage courant* : deux sens distincts — un *idéal à atteindre / imiter* (un modèle photo ou un modèle de comportement) vs une *description simplifiée du réel* (le modèle planétaire de l'atome de Bohr).
+** *Besoin de règles explicites* : en informatique, pour qu'un modèle ait un sens précis, évite l'ambiguïté, permette l'outillage et soit compris par un humain *ou une machine*, il doit suivre des règles.
+** *Le paradigme méta* : transformer (retourner) ce que l'on voit comme un moyen en une cible pour fabriquer un autre moyen — le modèle est un système comme un autre ; le MDE s'intéresse aux outils que l'on se donne pour faire notre boulot.
+** *Métamodèle* : c'est le *langage*, la *grammaire* qui définit les concepts autorisés pour écrire le modèle.
+* _Exemples_ :
+** _Dev (TIP)_ : un document *XML* (ou *JSON*) est le *modèle* de données ; son *XSD* (ou *JSON Schema*) est son *métamodèle* — le premier décrit les données, le second décrit _comment_ décrire ces données.
+** _Normatif & processus (blog Models&Code)_ : le *standard MIL-STD-498* comme métamodèle documentaire et de processus (M2) — la norme ne décrit pas un logiciel particulier, mais définit les gabarits et règles de structuration permettant de décrire n'importe quel système critique.
 * _Visuel envisagé_ : modèle photo à côté du modèle planétaire de Bohr, reliés au centre par les règles de la grammaire.
 
-*La Pyramide de l'Abstraction — M0 à M3, OMG MOF (`draft/_13-pyramide-abstraction-m0-m3.adoc`)*
+*Groupe 2 (Slide candidat) — La Pyramide de l'Abstraction (OMG MOF : M0 à M3) & piège du « méta-truc »*
 
-* Architecture *MOF* (_Meta-Object Facility_) de l'OMG en 4 étages, à parcourir de bas en haut :
-** *M0 — Le réel (Instance)* : ce qui existe concrètement au runtime. Ex. décalé : mon chat « Félix ». Ex. Dev : *l'objet en RAM* au runtime.
-** *M1 — Modèle* : représentation abstraite de M0. Ex. décalé : un plan d'élevage félin. Ex. Dev : *diagramme de classes UML* contenant la classe `Chat`.
-** *M2 — Métamodèle* : les règles permettant d'écrire M1. Ex. décalé : la biologie ou la grammaire (noms, verbes…). Ex. Dev : *métamodèle UML* (définit ce que sont une _Classe_, un _Attribut_).
-** *M3 — Méta-métamodèle* : la boucle finale auto-descriptive qui referme la pyramide pour éviter une régression infinie. Ex. décalé : le langage qui décrit les grammaires. Ex. Dev : *MOF / Ecore* (le langage qui définit comment définir des langages).
+* _Intention_ : parcourir les 4 étages classiques de la pyramide MOF et dissiper la confusion fréquente entre M2 (*métamodèle de X*) et M3 (*méta-X*).
+* _Concepts à évoquer_ :
+** *Architecture MOF (Meta-Object Facility — OMG) en 4 étages*, de bas en haut :
+*** *M0 — Le réel (Instance)* : ce qui existe concrètement au runtime. Ex. décalé : mon chat « Félix ». Ex. Dev : *l'objet en RAM* au runtime.
+*** *M1 — Modèle* : représentation abstraite de M0. Ex. décalé : un plan d'élevage félin. Ex. Dev : *diagramme de classes UML* contenant la classe `Chat`.
+*** *M2 — Métamodèle* : les règles permettant d'écrire M1. Ex. décalé : la biologie ou la grammaire (noms, verbes…). Ex. Dev : *métamodèle UML* (définit ce que sont une _Classe_, un _Attribut_).
+*** *M3 — Méta-métamodèle* : la boucle finale auto-descriptive qui referme la pyramide pour éviter une régression infinie. Ex. décalé : le langage qui décrit les grammaires. Ex. Dev : *MOF / Ecore* (le langage qui définit comment définir des langages).
+** *Ne pas confondre « métamodèle de truc » (M2) et « méta-truc » (M3)* :
+*** *Métamodèle d'un langage* = grammaire du langage (M2) vs *Métalangage* = langage pour décrire des langages, ex. BNF (M3).
+*** *Métamodèle de processus* = modèle d'un ensemble d'un certain type de processus (M2) vs *Méta-processus* = processus décrivant comment modéliser des processus (M3).
+*** *Métamodèle d'outil* = modèle de l'ensemble des outils (M2) vs *Méta-outil* = outil pour faire des outils (M3).
+*** *Métamodèle de produit* = modèle d'un ensemble de produits (M2) vs *Méta-produit* = produit pour faire des produits (M3).
+** _Pistes d'ouverture_ : qu'est-ce que pourrait être une approche *méta-Scrum* ? Qu'apporte la métamodélisation dans une approche *DevOps* ?
 * _Visuel envisagé_ : pyramide à 4 étages MOF de l'OMG (M0 en bas, M3 au sommet).
 
-*Apports de Jean-Marie Favre : critique des méta-pyramides, Langages vs Métamodèles (`Foundations of Meta-Pyramids: Languages vs. Metamodels — Episode II: Story of Thotus the Baboon`, Dagstuhl 2005)*
+*Groupe 3 (Slide candidat) — Au-delà de l'égyptologie : Langages vs Métamodèles (JM Favre & Thotus le Babouin)*
 
-* *Critique de la pyramide OMG à 4 niveaux et du « Meta-Muddle »* :
-** Réponse pédagogique et humoristique à la pique « _So, MDA is just about Egyptology?!_ » via le prêtre _Nivizeb_, *Thotus le Babouin* (clin d'œil à Thot, dieu du langage) et la pyramide à degrés de Saqqarah.
+* _Intention_ : dépasser la rigidité de la pyramide OMG et montrer pourquoi la relation `ConformsTo` (χ) unifie tous les espaces technologiques.
+* _Concepts à évoquer (JM Favre, `Foundations of Meta-Pyramids — Episode II: Story of Thotus the Baboon`, Dagstuhl 2005)_ :
+** *Critique de la pyramide OMG à 4 niveaux et du « Meta-Muddle »* : réponse pédagogique et humoristique à la pique « _So, MDA is just about Egyptology?!_ » via le prêtre _Nivizeb_, *Thotus le Babouin* (clin d'œil à Thot, dieu du langage) et la pyramide à degrés de Saqqarah.
 ** *Le piège du `instanceOf` universel* : utiliser indistinctement la relation orientée objet `instanceOf` entre tous les étages (M0 -> M1 -> M2 -> M3) provoque un brouillard conceptuel (_meta-muddle_) dès qu'on sort de l'espace technologique objet/UML.
-* *Un métamodèle est un modèle d'un langage* :
-** En s'appuyant sur la théorie des ensembles et la théorie des langages, Favre distingue clairement un *Langage* (ensemble de modèles/expressions valides) d'un *Métamodèle* (un _modèle_ qui décrit ce langage, notamment sa syntaxe abstraite).
-* *Décomposition formelle de `ConformsTo` (χ) en deux relations primitives* :
-** `RepresentationOf` (μ) : axe de la modélisation (un métamodèle _représente_ un langage).
-** `ElementOf` (ε) : axe linguistique / appartenance ensembliste (un modèle est _élément_ d'un langage).
-** `ConformsTo` (χ) *n'est pas une relation primitive* : c'est un *raccourci dérivé* combinant `ElementOf` (ε) et `RepresentationOf` (μ) — dire qu'un modèle _se conforme à_ un métamodèle signifie qu'il appartient à un langage représenté par ce métamodèle.
-** *Portée multi-espaces technologiques* : cette formalisation s'applique à l'identique aux modèles (_Modelware_ / UML-MOF), aux grammaires (_Grammarware_ / BNF), aux schémas XML/JSON (_Documentware_) et aux schémas SQL (_Dataware_).
+** *Un métamodèle est un modèle d'un langage* : en s'appuyant sur la théorie des ensembles et la théorie des langages, Favre distingue un *Langage* (ensemble de modèles/expressions valides) d'un *Métamodèle* (un _modèle_ qui décrit ce langage, notamment sa syntaxe abstraite).
+** *Décomposition formelle de `ConformsTo` (χ) en deux relations primitives* :
+*** `RepresentationOf` (μ) : axe de la modélisation (un métamodèle _représente_ un langage).
+*** `ElementOf` (ε) : axe linguistique / appartenance ensembliste (un modèle est _élément_ d'un langage).
+*** `ConformsTo` (χ) *n'est pas primitive* : c'est un *raccourci dérivé* combinant `ElementOf` (ε) et `RepresentationOf` (μ) — dire qu'un modèle _se conforme à_ un métamodèle signifie qu'il appartient à un langage représenté par ce métamodèle.
+** *Portée multi-espaces technologiques* : s'applique à l'identique au _Modelware_ (UML/MOF), au _Grammarware_ (BNF), au _Documentware_ (XML/JSON Schema) et au _Dataware_ (SQL).
 
-*Ontologies et Sens (`draft/_14-ontologies-et-sens.adoc`, `draft/_32-ontologies.adoc`)*
+*Groupe 4 (Slide candidat) — Syntaxe abstraite vs concrète, DSL et industrialisation (MDE, EMF, OpenSpec)*
 
-* *Distinction clé* :
-** *Métamodèle* = la *structure* (la grammaire).
-** *Ontologie* = le *sens* (la sémantique partagée d'un domaine, formalisée comme un graphe de concepts et de relations pour partager la connaissance métier sans ambiguïté).
-* *Exemple de graphe* : `Personne` -> `Travaille dans` -> `Entreprise`.
-* _Illustration (NOTE)_ : déclarer « voici une chaîne de caractères de 15 chiffres » relève du *métamodèle* (structure) ; déclarer « cette chaîne est un _Numéro de Sécurité Sociale_ qui identifie de façon unique un citoyen » relève de l'*ontologie* (sens).
+* _Intention_ : ancrer la métamodélisation dans la pratique concrète des développeurs — des grammaires BNF et DSL jusqu'au MDE, à EMF et à l'ingénierie du contexte pour les LLM.
+* _Concepts à évoquer_ :
+** *Grammaires BNF, syntaxe abstraite vs syntaxe concrète & DSL* :
+*** Parallèle avec les grammaires BNF : distinguer *syntaxe abstraite* (concepts) et *syntaxe concrète* (représentation).
+*** Un *DSL* exprime la syntaxe abstraite ; la vision via _adapter_ relève de la syntaxe concrète, avec un langage propre de représentation mappé sur les concepts de la syntaxe abstraite initiale.
+*** *Le langage dans le langage* : il y a Java, ce que l'on fait de Java et la pratique que l'on en a.
+*** *Hedy — langage graduel (Felienne Hermans, `hedy.org`)* : langage à *grammaire évolutive par paliers* (du quasi-langage naturel jusqu'à un sous-ensemble de Python) — montre que la syntaxe concrète (M2) n'est pas neutre cognitivement et peut s'échafauder progressivement pour accompagner le modèle mental.
+** *Du MDA au MDE (IDM), cycle en Y & outillage (blog Models&Code)* :
+*** Limites d'un MDA strict (souvent réduit à « singer » des diagrammes de classes sans génération fluide) et apport du *cycle en Y* séparant branche fonctionnelle (métier / PIM) et branche technique (technologie / PSM) avant transformation.
+*** Outils : *EMF (Eclipse Modeling Framework) & Ecore* (cœur / métalangage de modélisation d'Eclipse pour structurer des DSL et industrialiser l'outillage), *Fidus* / *Papyrus*.
+** *OpenSpec, ingénierie du contexte & méta-prompting (blog Models&Code — série RGPD)* : à l'ère des LLM, passage du prompt ad hoc à l'*ingénierie du contexte (Context Engineering)* où des spécifications structurées et des générateurs de prompts jouent le rôle de métamodèles/langages faisant office de source unique de vérité face à la dérive documentaire (_spec drift_).
+
+*Groupe 5 (Slide candidat) — Structure vs Sens : Métamodèles et Ontologies*
+
+* _Intention_ : montrer que la grammaire (structure) ne suffit pas à garantir la compréhension — il faut distinguer syntaxe et sémantique partagée.
+* _Concepts à évoquer_ :
+** *Distinction clé* :
+*** *Métamodèle* = la *structure* (la grammaire).
+*** *Ontologie* = le *sens* (la sémantique partagée d'un domaine, formalisée comme un graphe de concepts et de relations pour partager la connaissance métier sans ambiguïté).
+** *Exemple de graphe* : `Personne` -> `Travaille dans` -> `Entreprise`.
+** _Illustration (NOTE)_ : déclarer « voici une chaîne de caractères de 15 chiffres » relève du *métamodèle* (structure) ; déclarer « cette chaîne est un _Numéro de Sécurité Sociale_ qui identifie de façon unique un citoyen » relève de l'*ontologie* (sens).
 * _Visuel envisagé_ : graphe de nœuds interconnectés (`Personne` -> `Travaille dans` -> `Entreprise`).
 
-*Notes en vrac : paradigme méta, langages, syntaxe abstraite/concrète & outils (`draft/_31-langages-grammaires-metamodeles.adoc`, `draft/note`)*
+*Groupe 6 (Slide candidat) — Les métamodèles qui façonnent notre pensée : Notional Machines, Schémas, CNV & Outils*
 
-* *Le paradigme méta* : transformer (retourner) ce que l'on voit comme un moyen en une cible pour fabriquer un autre moyen. Le MDE s'intéresse aux outils que l'on se donne pour faire notre boulot.
-* *Ne pas confondre « méta-truc » (M3) et « métamodèle de truc » (M2)* :
-** *Métamodèle d'un langage* = grammaire du langage (M2) vs *Métalangage* = langage pour décrire des langages, ex. BNF (M3).
-** *Métamodèle de processus* = modèle d'un ensemble d'un certain type de processus (M2) vs *Méta-processus* = processus décrivant comment modéliser des processus (M3).
-** *Métamodèle d'outil* = modèle de l'ensemble des outils (M2) vs *Méta-outil* = outil pour faire des outils (M3).
-** *Métamodèle de produit* = modèle d'un ensemble de produits (M2) vs *Méta-produit* = produit pour faire des produits (M3).
-** Pistes d'ouverture : qu'est-ce que pourrait être une approche *méta-Scrum* ? Qu'apporte la métamodélisation dans une approche *DevOps* ?
-* *Grammaires BNF, syntaxe abstraite vs syntaxe concrète & DSL* :
-** Parallèle avec les grammaires BNF : distinguer *syntaxe abstraite* et *syntaxe concrète*.
-** Un *DSL* exprime la syntaxe abstraite ; la vision via adapter relève de la syntaxe concrète, avec un langage propre de représentation mappé sur les concepts de la syntaxe abstraite initiale.
-** Le langage dans le langage : il y a Java, ce que l'on fait de Java et la pratique que l'on en a.
-** Outils à mentionner : *Fidus* / *Papyrus*.
-** _Notional Machines (Felienne Hermans, `The Programmer's Brain`)_ : une *machine notionnelle* est le modèle conceptuel abstrait (« ordinateur mental ») qui explique comment un langage exécute réellement du code (pile d'appels, mémoire, références, GC…). C'est le *métamodèle mental (M2)* du langage : sans bonne _notional machine_, le développeur bâtit des modèles mentaux (M1) faux de l'exécution.
-** _Hedy — langage graduel (Felienne Hermans, `hedy.org`)_ : langage conçu avec une *grammaire évolutive par paliers* (d'instructions très simples proches du langage naturel jusqu'à un sous-ensemble de Python). Montre que la syntaxe concrète (M2) n'est pas neutre cognitivement : on peut échafauder progressivement la complexité d'un langage/métamodèle pour accompagner la construction du modèle mental.
-* *Langages, outils et élargissement de la pensée* :
-** On ne conçoit les outils que dans le périmètre de représentativité de nos langages.
-** Changer de langage ouvre sa perception à de meilleures ou différentes façons d'exprimer d'autres choses.
-** _Exemple hors informatique — la Communication Non Violente (CNV, OSBD)_ : le cadre `Observation · Sentiment · Besoin · Demande` agit comme un *métamodèle / une grammaire relationnelle (M2)* permettant de reformuler un vécu réel (M0) en un message structuré (M1) — preuve concrète que changer de grammaire transforme notre façon de percevoir et de résoudre un conflit.
-** _Théorie des schémas (Jean Piaget / Frederic Bartlett / Jeffrey Young) comme métamodèles mentaux (M2)_ : un *schéma cognitif* n'est pas une pensée ponctuelle (M1), mais une structure profonde et durable (M2) qui filtre la perception et génère nos pensées automatiques. Face au réel, nous tendons d'abord à *assimiler* les faits dans notre schéma existant plutôt qu'à *accommoder* (refactorer notre métamodèle !). En dev : nos « schémas » hérités (réflexes d'une stack, d'un paradigme ou d'une ancienne entreprise) conditionnent la façon dont on modélise tout nouveau problème — patcher une pensée isolée sans questionner le schéma sous-jacent revient à patcher M1 sans corriger M2.
-** L'usage des outils porte des langages qui nous permettent d'élargir notre pensée.
-** Lien causal outils / intelligence : ce n'est pas seulement l'intelligence qui crée l'outil, c'est l'inverse — *c'est l'outil qui nous a rendus plus intelligents*.
+* _Intention_ : élargir la notion de métamodèle (M2) à la cognition, aux relations humaines et à la co-évolution outil/pensée.
+* _Concepts à évoquer_ :
+** *Langages, outils et élargissement de la pensée* :
+*** On ne conçoit les outils que dans le périmètre de représentativité de nos langages ; changer de langage ouvre sa perception à de meilleures ou différentes façons d'exprimer d'autres choses.
+*** L'usage des outils porte des langages qui nous permettent d'élargir notre pensée.
+*** *Lien causal outils / intelligence* : ce n'est pas seulement l'intelligence qui crée l'outil, c'est l'inverse — *c'est l'outil qui nous a rendus plus intelligents*.
+** *Notional Machines (Felienne Hermans, `The Programmer's Brain`)* : une *machine notionnelle* est le modèle conceptuel abstrait (« ordinateur mental » : pile d'appels, mémoire, références, GC…) qui explique comment un langage exécute réellement du code. C'est le *métamodèle mental (M2)* du langage : sans bonne _notional machine_, le développeur bâtit des modèles mentaux (M1) faux de l'exécution.
+** *Théorie des schémas (Jean Piaget / Frederic Bartlett / Jeffrey Young) comme métamodèles mentaux (M2)* : un *schéma cognitif* n'est pas une pensée ponctuelle (M1), mais une structure profonde et durable (M2) qui filtre la perception et génère nos pensées automatiques. Face au réel, nous tendons d'abord à *assimiler* les faits dans notre schéma existant plutôt qu'à *accommoder* (refactorer notre métamodèle !). En dev : nos schémas hérités (réflexes d'une stack, d'un paradigme ou d'une ancienne entreprise) conditionnent notre modélisation — patcher M1 sans questionner M2 ne règle pas le problème.
+** *Exemple hors informatique — la CNV (OSBD)* : le cadre `Observation · Sentiment · Besoin · Demande` agit comme un *métamodèle / grammaire relationnelle (M2)* permettant de reformuler un vécu réel (M0) en un message structuré (M1) — preuve concrète que changer de grammaire transforme notre façon de percevoir et de résoudre un conflit.
 
-*Les 12 points de levier de Donella Meadows (`Leverage Points: Places to Intervene in a System`, 1997/1999) — montée vers les niveaux méta*
+*Groupe 7 (Slide candidat) — Monter aux niveaux méta pour agir : les 12 points de levier de Donella Meadows*
 
-* Hiérarchie des endroits où intervenir dans un système, du levier le plus faible (#12) au plus puissant (#1) :
+* _Intention_ : relier la montée dans la pyramide (M0 -> M3) à la puissance d'action sur un système, et expliquer pourquoi les changements de niveau méta sont à la fois les plus durables et les plus résistants.
+* _Concepts à évoquer (Donella Meadows, `Leverage Points: Places to Intervene in a System`, 1997/1999)_ :
 ** *Leviers faibles (paramètres / M0–M1)* : #12 Constantes et paramètres (chiffres, seuils, quotas), #11 Tampons (_buffers_), #10 Structure matérielle des stocks et flux.
 ** *Leviers intermédiaires (dynamique & information)* : #9 Délais, #8 Boucles de rétroaction négatives, #7 Boucles positives, #6 *Flux d'information* (qui a accès à quelle donnée et quand).
 ** *Leviers puissants (niveaux méta — règles, structure, finalité, paradigmes)* :
@@ -80,12 +96,14 @@
 *** #4 *Pouvoir d'auto-organisation* (capacité à ajouter, modifier ou faire évoluer les règles et la structure elles-mêmes).
 *** #3 *Objectifs / Buts* du système (changer la finalité réoriente tout le reste).
 *** #2 *Paradigmes* : la vision du monde / le cadre mental partagé dont découlent les buts, les règles et la structure (analogue du *méta-métamodèle* / de l'ontologie culturelle).
-* *Le paradoxe de Meadows* : nous intervenons presque toujours sur les leviers faibles (#12 paramètres) parce qu'ils sont faciles à ajuster, alors que les leviers de niveau méta (règles, objectifs, paradigmes) produisent les transformations durables — mais suscitent la plus forte résistance.
+** *Le paradoxe de Meadows* : nous intervenons presque toujours sur les leviers faibles (#12 paramètres) parce qu'ils sont faciles à ajuster, alors que les leviers de niveau méta (règles, objectifs, paradigmes) produisent les transformations durables — mais suscitent la plus forte résistance.
 
-*Pistes tirées du blog Models&Code (`collonvillethomas.wordpress.com`)*
+*Références & sources de la section*
 
-* *Du MDA au MDE (IDM) & cycle en Y* : limites d'un MDA strict (souvent réduit à « singer » des diagrammes de classes sans génération fluide) et apport du *cycle en Y* qui sépare branche fonctionnelle (métier / PIM) et branche technique (technologie / PSM) avant transformation.
-* *EMF (Eclipse Modeling Framework) & Ecore* : cœur / métalangage de modélisation d'Eclipse pour structurer des DSL et industrialiser l'outillage.
-* *OpenSpec, ingénierie du contexte & méta-prompting (série RGPD)* : à l'ère des LLM, passage du prompt ad hoc à l'*ingénierie du contexte (Context Engineering)* où des spécifications structurées et des générateurs de prompts jouent le rôle de métamodèles/langages faisant office de source unique de vérité face à la dérive documentaire (_spec drift_).
-* *Standard MIL-STD-498 comme métamodèle documentaire et de processus (M2)* : la norme ne décrit pas un logiciel particulier, mais définit les gabarits et règles de structuration permettant de décrire n'importe quel système critique.
+* OMG *MOF* (_Meta-Object Facility_) ; Eclipse *EMF / Ecore* ; *Fidus* / *Papyrus*.
+* Jean-Marie Favre, _Foundations of Meta-Pyramids: Languages vs. Metamodels — Episode II: Story of Thotus the Baboon_ (Dagstuhl 2005).
+* Felienne Hermans, _The Programmer's Brain_ (Notional Machines) & *Hedy* (`hedy.org`).
+* Jean Piaget, Frederic Bartlett, Jeffrey Young (théorie des schémas) ; Marshall Rosenberg (CNV / OSBD).
+* Donella Meadows, _Leverage Points: Places to Intervene in a System_ (1997/1999).
+* Blog _Models&Code_ (`collonvillethomas.wordpress.com`) : MDA->MDE & cycle en Y, EMF/Ecore, OpenSpec / Context Engineering / méta-prompting (RGPD), MIL-STD-498.
 --

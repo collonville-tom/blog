@@ -3,59 +3,79 @@
 
 [.notes]
 --
-Ici on fait un slide pour resumé l'ensemble des concepts.
-On en fait un second pour ouvrir sur le role de l'architecte.
+*Objectif de la section* : boucler le fil narratif du talk en deux temps — d'abord une *synthèse* de l'ensemble des concepts (1 slide), puis une *ouverture sur le rôle de l'architecte* (1 à 3 slides selon le format retenu), suivie d'un temps d'échanges / Questions.
 
-*Conclusion : Système · Limite · Intention (`draft/_17-conclusion.adoc`, `draft/_51-conclusion.adoc`)*
+*Groupe 1 (Slide candidat — Synthèse) — Système · Limite · Intention*
 
-* *Trois mots clés résumant l'ensemble du parcours* :
-** *Système* : le monde — et nos systèmes d'information — est trop complexe pour être saisi/appréhendé d'un bloc.
-** *Limite* : nos cerveaux ont des limites cognitives ; modéliser est notre mécanisme de survie / d'adaptation cognitive pour réduire le réel à échelle humaine.
-** *Intention* : un modèle n'est jamais « vrai » ou « faux » dans l'absolu ; il est *utile* ou *inutile* au regard d'une intention et d'un point de vue précis.
-* *Message d'ouverture (rôle du développeur / de l'architecte — citation)* : « La prochaine fois que vous dessinez une architecture ou écrivez un schéma JSON, rappelez-vous que vous définissez une réalité (*M1*) contrainte par un langage (*M2*), destinée à un observateur spécifique. »
-* *Bouclage* : revenir sur la citation de *George E. P. Box* (« Tous les modèles sont faux, mais certains sont utiles »).
+* _Intention_ : résumer tout le parcours en trois mots clés mémorables et refermer la boucle ouverte avec Magritte.
+* _Concepts à évoquer_ :
+** *Trois mots clés résumant l'ensemble du parcours* :
+*** *Système* : le monde — et nos systèmes d'information — est trop complexe pour être saisi/appréhendé d'un bloc.
+*** *Limite* : nos cerveaux ont des limites cognitives ; modéliser est notre mécanisme de survie / d'adaptation cognitive pour réduire le réel à échelle humaine.
+*** *Intention* : un modèle n'est jamais « vrai » ou « faux » dans l'absolu ; il est *utile* ou *inutile* au regard d'une intention et d'un point de vue précis.
+** *Bouclage (George E. P. Box)* : « Tous les modèles sont faux, mais certains sont utiles. »
+** *Message clé pour le quotidien* : « La prochaine fois que vous dessinez une architecture ou écrivez un schéma JSON, rappelez-vous que vous définissez une réalité (*M1*) contrainte par un langage (*M2*), destinée à un observateur spécifique. »
 * _Visuel envisagé_ : les trois mots clés en grand : `Système / Limite / Intention`.
 
-*Ouverture sur le métier d'architecte, design & DDD (`draft/note`)*
+*Groupe 2 (Slide candidat — Ouverture métier) — « Ça fait quoi un Solution Architect ? » : Design, DDD & Clean Modeling*
 
-* *Question fil rouge* : pourquoi parler de tout ça ? Pour introduire la question « *Ça fait quoi un Solution Architect ?* » — en quoi c'est important dans la démarche d'un architecte (et en fait dans toute démarche). La modélisation est le cœur de notre métier.
-* *Cliché de l'architecte* : « Archi = faire des boîtes et des flèches : oui ! » / « Archi = faire des boîtes et des flèches : non ! »
-* *Design vs mauvais design* :
-** L'alternative à un bon design est un mauvais design ; le « pas de design » n'est jamais vrai.
-** _Page 111 DDD_ : « pas de temps alors pas de design » amène quand même à un design — un mauvais design qui coûte plus cher que le temps prétendument économisé (coût supplémentaire).
-** Syndrome de surconsommation des systèmes et de leur construction vite fait et jetable.
-** Réflexion : la conception est-elle un mapping de l'espace des décisions sur l'espace des évaluations de ces décisions ?
-** Question ouverte : comment décrit-on et code-t-on quelque chose que l'on ne souhaite *pas* avoir ?
-* *DDD, MDE, Clean Modeling & référentiels* :
-** Parler du *DDD* ; _page 95 DDD_ : process de modélisation des aggregates par l'analyse du cycle de vie.
-** Réflexion sur la responsabilité du modèle de domaine entre expert tech et expert domaine dans le *MDE vs DDD*.
-** *Faire du générique* : quand et pourquoi ? Pour du tech (framework, support) oui ; pour du fonctionnel, non ! → *Clean Modeling*, c'est quoi ?
-** Référentiels / pistes à reprendre : parties concernant *TOGAF* ; livre sur la conception et l'analyse orientée objet.
-*Apports de Jean-Marie Favre pour le rôle de l'architecte (réingénierie permanente & autorité du modèle)*
+* _Intention_ : relier toute la théorie de la modélisation au quotidien de l'architecte en dépassant le cliché des boîtes et des flèches.
+* _Concepts à évoquer_ :
+** *Question fil rouge* : pourquoi parler de tout ça ? Pour introduire « *Ça fait quoi un Solution Architect ?* » — en quoi c'est essentiel dans la démarche d'un architecte (et dans toute démarche d'ingénierie). La modélisation est le cœur de notre métier.
+** *Cliché de l'architecte* : « Archi = faire des boîtes et des flèches : oui ! » / « Archi = faire des boîtes et des flèches : non ! »
+** *Bon design vs mauvais design (DDD)* :
+*** L'alternative à un bon design est un mauvais design ; le « pas de design » n'est jamais vrai.
+*** _Page 111 DDD_ : « pas de temps alors pas de design » amène quand même à un design — un mauvais design qui coûte plus cher que le temps prétendument économisé (coût supplémentaire).
+*** *Syndrome des systèmes jetables* : surconsommation des systèmes et construction « vite fait et jetable ».
+*** _Questions ouvertes de conception_ : la conception est-elle un mapping de l'espace des décisions sur l'espace des évaluations de ces décisions ? Comment décrit-on et code-t-on quelque chose que l'on ne souhaite *pas* avoir ?
+** *DDD, MDE, Clean Modeling & référentiels* :
+*** _Page 95 DDD_ : process de modélisation des _aggregates_ par l'analyse du cycle de vie.
+*** *MDE vs DDD* : réflexion sur la responsabilité du modèle de domaine entre expert tech et expert domaine.
+*** *Générique vs Clean Modeling* : faire du générique quand et pourquoi ? Pour du tech (framework, support) oui ; pour du fonctionnel, non ! -> *Clean Modeling*, c'est quoi ?
+*** Référentiels / pistes complémentaires : parties concernant *TOGAF* ; livre sur la conception et l'analyse orientée objet.
 
-* *Modéliser un SI, c'est faire de la réingénierie en continu* : l'architecte part rarement d'une feuille blanche ; il alterne constamment *reverse engineering* (construire des modèles descriptifs du legacy/existant pour le comprendre), *restructuration* au niveau modèle, et *forward engineering* (produire des modèles prescriptifs pour guider l'évolution).
-* *Clarifier qui fait autorité (descriptif vs prescriptif)* : savoir explicitement si un schéma d'architecture est *descriptif* (la production fait foi) ou *prescriptif* (le schéma guide la cible) évite la dérive classique entre architecture « papier » et réalité opérationnelle.
+*Groupe 3 (Slide candidat — L'architecte en pratique) — Réingénierie continue, autorité du modèle & juste formalisme*
 
-*« Danser avec les systèmes » (Donella Meadows) — posture du Solution Architect*
+* _Intention_ : ancrer le rôle de l'architecte dans la réalité des SI existants — alterner compréhension du legacy et prescription de la cible, avec le bon dosage de formalisme.
+* _Concepts à évoquer (JM Favre & blog Models&Code)_ :
+** *Modéliser un SI, c'est faire de la réingénierie en continu (JM Favre)* : l'architecte part rarement d'une feuille blanche ; il alterne constamment *reverse engineering* (modèles descriptifs du legacy/existant pour comprendre), *restructuration* au niveau modèle, et *forward engineering* (modèles prescriptifs pour guider l'évolution).
+** *Clarifier qui fait autorité — descriptif vs prescriptif (JM Favre)* : savoir explicitement si un schéma d'architecture est *descriptif* (la production fait foi) ou *prescriptif* (le schéma guide la cible) évite la dérive entre architecture « papier » et réalité opérationnelle.
+** *Ingénierie des exigences & lutte contre le Spec Drift* (blog Models&Code) : quel que soit le cycle de vie (V, Processus Unifié, Agilité, _Spec-Driven_ avec LLM), maintenir vivant l'alignement entre exigences (fonctionnelles / non fonctionnelles), modèle prescriptif et système en production.
+** *Pratiques & arbitrages concrets (blog Models&Code)* :
+*** *Bottom-up vs Top-down* : complémentarité entre *top-down* (vision systémique, DDD, UML/C4, réfléchir avant de coder) et *bottom-up* (agilité, TDD, PoC), avec mise en garde contre l'émergence architecturale pure sans vision globale de la qualité.
+*** *Pattern Strangler (L'étrangleur)* : illustration concrète de la réingénierie progressive d'un legacy (façade / proxy routant peu à peu les flux de l'ancien vers le nouveau système).
+*** *ADR & Qualité (`Nomika c'est fini…`)* : documenter et différer au bon moment les décisions structurantes via les *ADR* (_Architecture Decision Records_) et tenir ensemble stratégie d'architecture et qualité logicielle.
+*** *Calibrer le formalisme (contrepoint MIL-STD-498)* : ajuster le niveau de formalisme et de documentation à la criticité et à l'intention du système (vital sur un système critique, contre-productif si surdimensionné ailleurs).
 
-* *On ne contrôle pas un système complexe, on danse avec lui* : face à des systèmes non linéaires et imprévisibles, l'illusion du contrôle mécanique échoue — l'architecte adopte une posture systémique et itérative (inspirée de la systémique et du Design Thinking) :
-** *Observer le rythme du système avant d'intervenir* (comprendre l'existant avant de prescrire).
-** *Rester humble et traiter ses modèles mentaux comme des hypothèses* révisables face au réel.
-** *Aligner des humains aux modèles mentaux divergents* : le métier d'architecte est autant relationnel que technique — des modèles explicites comme la *CNV (OSBD)* aident à séparer faits observables, besoins des parties prenantes et décisions négociables.
-** *Méta-cognition & hygiène cognitive de l'architecte (TCC / théorie des schémas)* : identifier ses propres *schémas cognitifs* et biais de développement (pensée dichotomique, biais de confirmation, _sunk cost_) — accepter de refactorer ses propres schémas mentaux (accommodation) avant de vouloir refactorer le SI.
-** *Réduire la charge cognitive extrinsèque (`The Programmer's Brain`, Felienne Hermans)* : concevoir une architecture lisible, un vocabulaire partagé et des abstractions bien découpées optimise le *chunking* et protège la mémoire de travail des équipes (onboarding, maintenabilité, qualité durable).
-** *Échafaudage progressif & respect des modèles métier (Hedy / Tableurs / `Programming is Writing`)* : ne jamais mépriser les modèles « informels » du métier (comme un tableur critique) et adapter progressivement son niveau de formalisme et de langage à ses interlocuteurs.
-** *Honorer et protéger les flux d'information* (observabilité, transparence des décisions et des trade-offs).
-** *Se soucier de ce qui est important, pas uniquement de ce qui est facilement quantifiable* (éviter le piège _Seeking the Wrong Goal_).
-** *Élargir les horizons temporels et de pensée* (éviter les correctifs court-terme addictifs — _Shifting the Burden_ — et penser maintenabilité / cycle de vie).
-** *Agir sur les bons points de levier* : un architecte à fort impact ne s'arrête pas aux paramètres (#12) ; il agit sur les *flux d'information* (#6), les *règles / contrats* (#5), les *objectifs* (#3) et les *paradigmes partagés* (#2).
+*Groupe 4 (Slide candidat — Posture) — « Danser avec les systèmes » : dimension systémique, humaine et cognitive*
 
-*Pistes tirées du blog Models&Code (`collonvillethomas.wordpress.com`)*
+* _Intention_ : montrer que la posture d'architecte à fort impact combine pensée systémique, alignement humain et hygiène cognitive.
+* _Concepts à évoquer (Donella Meadows, Felienne Hermans, CNV, TCC / Schémas)_ :
+** *On ne contrôle pas un système complexe, on danse avec lui (Donella Meadows)* : face à des systèmes non linéaires et imprévisibles, l'illusion du contrôle mécanique échoue — adopter une posture systémique et itérative (systémique + Design Thinking) :
+*** *Observer le rythme du système avant d'intervenir* (comprendre l'existant avant de prescrire).
+*** *Rester humble et traiter ses modèles mentaux comme des hypothèses* révisables face au réel.
+*** *Honorer et protéger les flux d'information* (observabilité, transparence des décisions et des trade-offs).
+*** *Se soucier de ce qui est important, pas uniquement de ce qui est facilement quantifiable* (éviter _Seeking the Wrong Goal_).
+*** *Élargir les horizons temporels et de pensée* (éviter les correctifs court-terme addictifs — _Shifting the Burden_ — et penser maintenabilité / cycle de vie).
+*** *Agir sur les bons points de levier* : dépasser les paramètres (#12) pour agir sur les *flux d'information* (#6), les *règles / contrats* (#5), les *objectifs* (#3) et les *paradigmes partagés* (#2).
+** *Dimension humaine, cognitive & pédagogique* :
+*** *Aligner des humains aux modèles mentaux divergents (CNV / OSBD)* : le métier d'architecte est autant relationnel que technique — séparer faits observables, besoins des parties prenantes et décisions négociables.
+*** *Méta-cognition & hygiène cognitive (TCC / théorie des schémas)* : identifier ses propres *schémas cognitifs* et biais de développement (pensée dichotomique, biais de confirmation, _sunk cost_) — accepter de refactorer ses propres schémas mentaux (*accommodation*) avant de vouloir refactorer le SI.
+*** *Réduire la charge cognitive extrinsèque (`The Programmer's Brain`, Felienne Hermans)* : une architecture lisible, un vocabulaire partagé et des abstractions bien découpées optimisent le *chunking* et protègent la mémoire de travail des équipes (onboarding, maintenabilité, qualité durable).
+*** *Échafaudage progressif & respect des modèles métier (Hedy / Tableurs / `Programming is Writing`)* : ne jamais mépriser les modèles « informels » du métier (comme un tableur critique) et adapter progressivement son niveau de formalisme et de langage à ses interlocuteurs.
 
-* *Bottom-up ou Top-down ?* : complémentarité entre démarche *top-down* (vision systémique, DDD, UML/C4, réfléchir avant de coder) et *bottom-up* (agilité, TDD, PoC), avec mise en garde contre l'émergence architecturale pure sans vision globale de la qualité.
-* *Pattern Strangler (L'étrangleur)* : illustration concrète de la réingénierie progressive d'un legacy (façade / proxy routant peu à peu les flux de l'ancien vers le nouveau système).
-* *Devenir architecte, ADR & Qualité (`Nomika c'est fini…`)* : documenter et différer au bon moment les décisions structurantes via les *ADR* (_Architecture Decision Records_) et tenir ensemble stratégie d'architecture et qualité logicielle.
-* *Contrepoint MIL-STD-498 (calibrer le formalisme)* : savoir ajuster le niveau de formalisme et de documentation à la criticité et à l'intention du système (vital sur un système critique, contre-productif si surdimensionné ailleurs).
-* *Ingénierie des exigences & lutte contre le Spec Drift* : quel que soit le cycle de vie (V, Processus Unifié, Agilité, _Spec-Driven_ avec LLM), l'architecte maintient vivant l'alignement entre exigences (fonctionnelles / non fonctionnelles), modèle prescriptif et système en production pour éviter la dérive documentaire (_spec drift_).
-* _Note de mise en forme_ : construire une histoire pour la présentation ; prévoir temps d'échanges / Questions.
+*Groupe 5 (Slide candidat — Clôture) — Questions & échanges*
+
+* _Intention_ : conclure l'histoire du talk et ouvrir la discussion avec la salle.
+* _Note de mise en forme_ : construire une histoire cohérente sur l'ensemble de la présentation ; prévoir un temps d'échanges / Questions.
+
+*Références & sources de la section*
+
+* George E. P. Box (« Tous les modèles sont faux, mais certains sont utiles »).
+* Eric Evans, _Domain-Driven Design_ (DDD, p. 95 & p. 111) ; *TOGAF* ; conception et analyse orientée objet.
+* Jean-Marie Favre (réingénierie permanente, descriptif vs prescriptif).
+* Donella Meadows, _Dancing with Systems_ & _Leverage Points_.
+* Felienne Hermans, _The Programmer's Brain_, *Hedy*, tableurs, _Programming is Writing is Programming_.
+* Marshall Rosenberg (CNV / OSBD) ; TCC & théorie des schémas (Piaget / Young).
+* Blog _Models&Code_ (`collonvillethomas.wordpress.com`) : Bottom-up vs Top-down, Pattern Strangler, _Nomika c'est fini…_ (ADR & Qualité), MIL-STD-498, ingénierie des exigences & _Spec Drift_.
 --

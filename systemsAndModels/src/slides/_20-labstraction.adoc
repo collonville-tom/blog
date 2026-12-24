@@ -3,116 +3,115 @@
 
 [.notes]
 --
-*Angle : limites humaines et nécessité des points de vue (`draft/_05-partie2-limites-points-de-vue.adoc`)*
+*Objectif de la section* : expliquer pourquoi nos limites cognitives nous empêchent d'appréhender un système complexe d'un bloc (« Les limites humaines et la nécessité des points de vue »), puis définir rigoureusement ce qu'est un modèle (« Qu'est-ce qu'un modèle ? De l'étymologie au MDE »), comment il se relie au réel et comment on le confronte à l'observation.
 
-* _Titre draft_ : « Les limites humaines et la nécessité des points de vue » — pourquoi nous ne pouvons pas appréhender un système complexe d'un seul bloc.
+*Groupe 1 (Slide candidat) — Nos limites cognitives : pourquoi l'abstraction est une nécessité biologique*
 
-*La perception et nos limites cognitives (`draft/_06-perception-limites-cognitives.adoc`)*
-
-* *Loi de George Miller (`7 ± 2`)* : capacité limitée de notre mémoire de travail ; face à un système complexe, le cerveau humain « bogue » à cause de limites cognitives dures.
-* *Illusions d'optique* (ex. le *canard-lapin*) : notre perception dépend fortement de notre angle d'interprétation.
-* *Conséquence* : nous ne percevons jamais un système en totalité ; nous *filtrons* en permanence l'information pour construire une représentation mentale gérable et exploitable.
-* _Exemple décalé_ : un pilote de ligne dans un cockpit en pleine tempête ne regarde pas les nuages dehors — il pilote aux *instruments* (altimètre, horizon artificiel), qui filtrent le réel pour le rendre pilotable.
-* _Exemple Dev_ : un architecte cloud face à un cluster Kubernetes de 5 000 pods observe un *dashboard Grafana* (représentation filtrée et agrégée) plutôt que 5 000 terminaux de logs.
-* _Visuel envisagé_ : illusion d'optique canard-lapin + « 7 ± 2 » (loi de Miller) en grand.
-
-*La parabole de l'éléphant et les points de vue (`draft/_07-parabole-elephant-points-de-vue.adoc`)*
-
-* *Allégorie* : les aveugles et l'éléphant (celui qui touche la trompe décrit un serpent, celui qui touche la patte décrit un arbre).
-* *Principe* : une représentation unique est toujours *partielle*, insuffisante — voire trompeuse si on la confond avec la vérité absolue.
-* *Points de vue (Viewpoints)* : il faut multiplier les points de vue ; chaque point de vue est valide en ce qu'il répond à une *préoccupation* précise d'une *partie prenante* donnée.
-* _Exemple Dev (IMPORTANT) — Modèle « 4+1 vues » de Philippe Kruchten_ : un DBA, un développeur front-end et un expert réseau travaillent sur la même application, mais leurs préoccupations exigent des vues/schémas radicalement différents.
-* _Visuel envisagé_ : allégorie des aveugles et de l'éléphant (la trompe = un serpent, la patte = un arbre).
-
-*Angle : qu'est-ce qu'un modèle ? (`draft/_08-partie3-quest-ce-quun-modele.adoc`)*
-
-* _Titre draft_ : « Qu'est-ce qu'un modèle ? (De l'étymologie au MDE) » — des racines du mot à une définition opérationnelle, sans jargon inutile.
-
-*L'origine du mot — Étymologie (`draft/_09-etymologie-modele.adoc`)*
-
-* Latin *_Modulus_* : la *mesure*, le *rythme*, l'*échelle*.
-* Italien de la Renaissance *_Modello_* : le plan ou la maquette que présente l'architecte pour convaincre son mécène et guider le chantier.
-* *Idée fondatrice* : dès l'origine, modéliser consiste à *ramener le réel à une échelle humaine* pour pouvoir le mesurer, le comprendre, en discuter ou le construire.
-* _Visuel envisagé_ : progression `Modulus (mesure)` -> `Modello (plan d'architecte de la Renaissance)`.
-
-*Définir le modèle — Approche MDE, sans le jargon (`draft/_10-definir-le-modele.adoc`, `draft/_21-pourquoi-modeliser.adoc`, `draft/_22-quest-ce-quun-modele.adoc`)*
-
-* *Équation centrale (NOTE)* : `Modèle = Abstraction(Système) + Intention`.
-* *Définition (Jean Bézivin / Jeff Rothenberg)* : un modèle est une abstraction d'un système, construite pour un *observateur donné*, afin de servir une *intention précise*.
-* *Principe de substitution* : le modèle n'est pas le système lui-même — il *se substitue* au système pour répondre à des questions sans manipuler le réel (trop cher, trop dangereux, ou pas encore existant). Sans intention explicite, impossible de juger si un modèle est bon ou mauvais.
-* _Exemple décalé_ : *Crash-test dummy* (mannequin de crash-test) — excellent modèle d'être humain pour mesurer des impacts physiques (bonne intention), totalement inutilisable pour tester l'efficacité d'un médicament (mauvaise intention).
-* _Exemple Dev_ : un *Mock* dans un test unitaire — substitut minimal et ciblé d'une API de production, fidèle uniquement sur le contrat nécessaire au scénario testé.
-* _Visuel envisagé_ : équation centrale `Modèle = Abstraction(Système) + Intention`.
-
-*Apports de Jean-Marie Favre : modèle relatif, Fidus Papyrus, descriptif vs prescriptif & réingénierie (`Episode I: Stories of The Fidus Papyrus and of The Solarus`, Dagstuhl 2005 ; `Towards a Basic Theory to Model MDE`, 2004)*
-
-* *Le modèle comme relation relative (`RepresentationOf`, μ)* : un modèle n'est pas un artefact isolé en soi — « être un modèle » est un *rôle relatif* porté par la relation `RepresentationOf` (μ) entre un système source (le modèle) et un système cible (_System Under Study — SUS_).
-* *Allégorie du Fidus Papyrus et du Solarus* : dans sa série humoristique _From Ancient Egypt to MDE_ (avec le prêtre _Nivizeb_, clin d'œil à Bézivin), le _Fidus Papyrus_ est un modèle qui représente le _Solarus_ (système physique). Permet de définir rigoureusement la modélisation indépendamment des outils et du jargon OMG/MDA.
-* *Modèles descriptifs vs modèles prescriptifs (« qui détient la vérité ? »)* :
-** *Modèle descriptif* (_model of_) : abstrait _a posteriori_ à partir d'un système déjà existant pour le décrire et le comprendre (rétro-ingénierie / _reverse engineering_). C'est le *système réel* qui fait autorité.
-** *Modèle prescriptif* (_model for_) : spécification ou plan (_blueprint_) élaboré _a priori_ pour guider la construction d'un futur système (_forward engineering_). C'est le *modèle* qui fait autorité.
-* *La modélisation comme processus de réingénierie (MDRE & modèle du fer à cheval / Horseshoe Model)* :
-** *Forward engineering* (ingénierie directe) : descente en abstraction d'un modèle prescriptif vers une réalisation numérique concrète (génération de code, déploiement).
-** *Reverse engineering* (rétro-ingénierie / _Model-Driven Reverse Engineering_) : montée en abstraction — extraire un modèle descriptif depuis un système existant (code legacy, schémas BDD, bytecode) pour l'analyser, l'interroger ou le comprendre.
-** *Réingénierie (Reengineering)* : combinaison symétrique des deux (fer à cheval de Kazman / ADM) — _reverse engineering_ (extraction de modèles) -> restructuration / transformation au niveau modèle -> _forward engineering_ (reconcrétisation / modernisation).
-
-*Notes en vrac : cognition, modèles mentaux, points de vue & limites d'observation (`draft/note`)*
-
-* *Questions fondamentales à adresser* : c'est quoi la modélisation ? à quoi sert-elle ? qui modélise ? qu'est-ce qu'on modélise ? pourquoi modéliser ? en quoi cela consiste ? → *modéliser est une démarche naturelle*. Ne pas oublier les fondamentaux sur la représentation des choses pour pouvoir partager de quoi on parle.
-* *Inaccessibilité du réel & souplesse du modèle* :
-** Garder en tête que le système que l'on modélise n'est pas totalement accessible intellectuellement ; même l'utilisateur ne saura pas exprimer ce qui lui convient vraiment.
-** Il est illusoire de croire qu'un modèle est « juste », même en DDD où l'on pense que se rapprocher des gens du domaine garantit de faire le bon système (ou plutôt le modèle que l'on croit avoir fait).
-** Ce qui importe : la capacité du modèle créé à *absorber avec souplesse la myriade de points de vue* nécessaires au maintien en vie du système qu'il modélise.
-* *Points de vue multi-modèles* :
-** *Effet Rashomon* (en amont de la modélisation).
-** Exemple d'une *commande* : devis, panier, commande, livraison, paiement — vision multi-modèles avec composante *temporelle* ; prévoir un autre exemple avec composante *spatiale*.
-* *Construction scientifique & limites d'observation (aliasing)* :
-** Un modèle théorique part d'observations pour poser des hypothèses validées par le modèle ; les résultats restituent les faits observés et prédisent de nouveaux faits à observer.
-** Un modèle n'est considéré comme valide que tant que les observations le confirment ; de nouvelles observations peuvent toujours le contredire.
-** _Exemple du signal 50 Hz / échantillonnage 25 Hz_ : si l'on mesure un signal idéal de 50 Hz avec un outil qui n'échantillonne qu'à 25 Hz, comment imaginer que le signal est en réalité à 50 Hz et non à 25 Hz ?
-* *Cerveau prédictif & modèles mentaux* :
-** Le cerveau apprend par la construction d'un modèle (audio sur l'apprentissage).
-** *Modèle prédictif du cerveau (Andy Clark)* : on a un modèle en tête, et la perception ou l'action sert à corriger ce modèle.
-** Références : livre de *Stanislas Dehaene* ; https://www.instructionaldesign.org/concepts/mental-models/
-* *The Programmer's Brain (Felienne Hermans, 2021) — cognition du développeur face au code* :
-** *Les 3 mémoires et les 3 types de confusion* face à un code :
+* _Intention_ : montrer que l'abstraction n'est pas un luxe théorique, mais un mécanisme indispensable pour compenser les limites dures du cerveau humain (et du cerveau du développeur).
+* _Concepts à évoquer_ :
+** *Loi de George Miller (`7 ± 2`)* : capacité limitée de notre mémoire de travail ; face à un système complexe, le cerveau humain « bogue ».
+** *The Programmer's Brain (Felienne Hermans, 2021) — les 3 mémoires & les 3 types de confusion* face au code :
 *** _Manque de connaissances (Long-Term Memory — LTM)_ : syntaxe, mots-clés ou idiomes du langage inconnus.
-*** _Manque d'informations (Short-Term Memory — STM, ~4 à 7 éléments)_ : noms ambigus, contexte éparpillé (écho direct à la loi de Miller).
+*** _Manque d'informations (Short-Term Memory — STM, ~4 à 7 éléments)_ : noms ambigus, contexte éparpillé (écho direct à Miller).
 *** _Manque de puissance de calcul (Working Memory)_ : logique trop dense ou imbriquée pour être simulée mentalement d'un seul bloc.
-** *Charge cognitive (Cognitive Load)* : distinguer la *charge intrinsèque* (complexité réelle du problème) de la *charge extrinsèque* (friction inutile liée à du code confus ou mal nommé) — abstraire et modéliser sert à alléger cette charge.
-** *Chunking* : regrouper plusieurs éléments bruts en une seule unité mentale (idiome, design pattern, concept métier) pour dépasser la limite de la STM — le mécanisme cognitif même de l'abstraction.
-** *Mental Models* : représentations internes que le développeur construit et affine en lisant un code ou en découvrant un SI.
-** *Rétro-ingénierie & visualisation de tableurs (Felienne Hermans)* : extraire automatiquement des *diagrammes de classes* et des *graphes de flux de données (dataflow)* à partir de grilles Excel plates pour reconstruire une abstraction lisible d'un système opaque (pont direct avec la rétro-ingénierie de Jean-Marie Favre).
-** Captures de référence (anciennes notes) : `!Capture d’écran_2023-05-26_10-20-46.png`, `!Capture d’écran_2023-05-26_10-44-23.png`, `!Capture d’écran_2023-05-26_09-57-57.png`, `!Capture d’écran_2023-05-26_09-13-37.png`.
+** *Charge cognitive (Cognitive Load — Hermans)* : distinguer la *charge intrinsèque* (complexité réelle du problème) de la *charge extrinsèque* (friction inutile liée à du code confus ou mal nommé) — abstraire et modéliser sert à alléger la charge extrinsèque.
+** *Chunking (Hermans)* : regrouper plusieurs éléments bruts en une seule unité mentale (idiome, design pattern, concept métier) pour dépasser la limite de la STM — le mécanisme cognitif même de l'abstraction.
+* _Exemples_ :
+** _Décalé_ : un pilote de ligne dans un cockpit en pleine tempête ne regarde pas les nuages dehors — il pilote aux *instruments* (altimètre, horizon artificiel), qui filtrent le réel pour le rendre pilotable.
+** _Dev_ : un architecte cloud face à un cluster Kubernetes de 5 000 pods observe un *dashboard Grafana* (représentation filtrée et agrégée) plutôt que 5 000 terminaux de logs.
+* _Visuel envisagé_ : « 7 ± 2 » (loi de Miller) en grand + filtrage par les instruments / 3 mémoires du développeur.
 
-*Apports de Donella Meadows & Design Thinking (Double Diamant, prototypage, frontières d'abstraction)*
+*Groupe 2 (Slide candidat) — Perception, cerveau prédictif et modèles mentaux*
 
-* *Les frontières d'un système sont des choix d'abstraction (Meadows)* : dans le réel, il n'existe pas de frontières nettes — c'est l'observateur qui trace la frontière selon son intention. Trop étroite, elle masque les effets de bord ; trop large, elle noie le problème dans la complexité.
-* *Modèles mentaux au grand air (Meadows / Peter Senge)* : tout ce que nous croyons savoir du monde est un modèle mental ; il faut les rendre explicites et les confronter à d'autres points de vue.
-* *Des modèles mentaux implicites aux modèles concrets du vécu — Exemple de la Communication Non Violente (CNV — Marshall Rosenberg)* :
-** Nos jugements et réactions quotidiennes reposent sur des *modèles mentaux implicites* (interprétations, croyances, projections) qui filtrent le réel sans qu'on en ait conscience.
-** La *CNV (modèle OSBD : Observation · Sentiment · Besoin · Demande)* propose une abstraction explicite et partageable : elle sépare le fait observable (_Observation_, le réel sans jugement), le ressenti (_Sentiment_), l'intention profonde (_Besoin_) et l'action négociable (_Demande_) — un parallèle saisissant avec l'élicitation des besoins en ingénierie (séparer faits, besoins et solutions).
-** *Modèle TCC (Aaron Beck / Albert Ellis) & distorsions cognitives -> pont avec les biais du développement* : en TCC, ce n'est pas la situation brute (M0) qui déclenche la réaction, mais l'*interprétation / le modèle mental* (pensées automatiques, filtres). Les distorsions cognitives classiques se retrouvent directement en dev et en architecture :
+* _Intention_ : montrer que modéliser est une démarche humaine naturelle — nous ne percevons jamais le réel brut, nous construisons et ajustons en permanence des modèles mentaux, qu'il faut savoir rendre explicites.
+* _Concepts à évoquer_ :
+** *Modéliser est une démarche naturelle* (questions fondamentales à adresser : c'est quoi la modélisation ? à quoi sert-elle ? qui modélise ? qu'est-ce qu'on modélise ? pourquoi modéliser ? en quoi cela consiste ? — ne pas oublier les fondamentaux sur la représentation des choses pour pouvoir partager de quoi on parle).
+** *Illusions d'optique (ex. le canard-lapin)* : notre perception dépend fortement de notre angle d'interprétation ; nous filtrons en permanence l'information pour construire une représentation exploitable.
+** *Cerveau prédictif & apprentissage* : le cerveau apprend en construisant un modèle (réf. audio sur l'apprentissage, livre de *Stanislas Dehaene*) ; selon le *modèle prédictif du cerveau (Andy Clark)*, on a un modèle en tête et la perception ou l'action sert à corriger ce modèle.
+** *Modèles mentaux au grand air (Meadows, Peter Senge, Hermans)* : représentations internes que le développeur construit et affine en lisant un code ou en découvrant un SI ; tout ce que nous croyons savoir du monde est un modèle mental qu'il faut rendre explicite et confronter.
+** *Des modèles mentaux implicites aux modèles concrets du vécu — Exemple de la CNV (Marshall Rosenberg)* : nos jugements reposent sur des modèles mentaux implicites (interprétations, croyances, projections). La *CNV (modèle OSBD : Observation · Sentiment · Besoin · Demande)* propose une abstraction explicite et partageable : fait observable (_Observation_), ressenti (_Sentiment_), intention profonde (_Besoin_) et action négociable (_Demande_) — un parallèle saisissant avec l'élicitation des besoins en ingénierie (séparer faits, besoins et solutions).
+* _Visuel envisagé_ : illusion d'optique canard-lapin + boucle perception / modèle mental.
+
+*Groupe 3 (Slide candidat) — Biais cognitifs, distorsions et pièges d'interprétation*
+
+* _Intention_ : montrer que nos modèles mentaux filtrent mais aussi *déforment* le réel — des distorsions psychologiques aux paradoxes statistiques et aux biais du développeur.
+* _Concepts à évoquer_ :
+** *Modèle TCC (Aaron Beck / Albert Ellis) & distorsions cognitives -> pont avec les biais du développement* : en TCC, ce n'est pas la situation brute (M0) qui déclenche la réaction, mais l'*interprétation / le modèle mental* (pensées automatiques, filtres) :
 *** _Pensée tout-ou-rien (dichotomique)_ -> guerres de religion tech (monolithe vs microservices, « tout réécrire de zéro »).
 *** _Filtre mental & biais de confirmation_ -> ne retenir que ce qui valide son framework ou son architecture favorite.
 *** _Coûts irrécupérables (sunk cost) & rationalisation_ -> s'acharner sur une mauvaise abstraction déjà codée.
 *** _Biais d'optimisme / illusion de contrôle_ -> sous-estimation chronique de la complexité et des délais.
-* *Design Thinking (IDEO / Stanford d.school)* — 5 étapes itératives comme boucle de modélisation centrée humain :
-** *Empathie* (comprendre les parties prenantes et leurs points de vue) -> *Définition* (cadrer le vrai problème) -> *Idéation* -> *Prototypage* (construire un modèle rapide à faible coût pour tester une hypothèse) -> *Test* (confronter le modèle au réel).
-* *Double Diamant (Design Council — Divergence / Convergence)* :
-** *Diamant 1 (Discover / Define)* : explorer largement puis converger vers le *bon problème* (renforcé par le _Systems Mapping_ et la _Synthèse_ pour cibler les causes structurelles plutôt que les symptômes).
-** *Diamant 2 (Develop / Deliver)* : explorer des pistes puis converger vers la *bonne solution* (en tenant compte de l'_Émergence_ et des _Feedback Loops_ pour anticiper les effets secondaires).
-* *Pont Design Thinking / Modélisation* : persona, _user journey_, maquette, prototype ou _system map_ sont autant de *modèles* (abstractions + intention) qui rendent la complexité manipulable et partageable.
+** *Dissonance cognitive* (blog Models&Code) : comment nos modèles mentaux résistent ou se réajustent face à des faits contradictoires.
+** *Paradoxe de Simpson* (blog Models&Code) : biais statistique contre-intuitif où l'agrégation ou le découpage d'un même jeu de données inverse la conclusion (confusion corrélation/causalité par omission de facteurs de confusion — preuve concrète que le point de vue change la lecture du réel).
+** *Effet Rashomon* (en amont de la modélisation) : plusieurs témoins d'un même réel en donnent des lectures divergentes selon leur prisme.
 
-*Pistes tirées du blog Models&Code (`collonvillethomas.wordpress.com`)*
+*Groupe 4 (Slide candidat) — Frontières arbitraires, parabole de l'éléphant et multiplicité des points de vue*
 
-* *Biais cognitifs & limites d'interprétation* :
-** *Dissonance cognitive* : comment nos modèles mentaux résistent ou se réajustent face à des faits contradictoires.
-** *Paradoxe de Simpson* : biais statistique contre-intuitif où l'agrégation ou le découpage d'un même jeu de données inverse la conclusion (confusion corrélation/causalité par omission de facteurs de confusion — preuve concrète que le point de vue change la lecture du réel).
-* *Multiplier les vues : UML, C4 & Framework de Zachman* :
-** *UML — Diagramme de cas d'utilisation* : passerelle entre métier/utilisateurs et développeurs pour formaliser le besoin sans préjuger de la solution technique.
-** *UML — Classes, composants, déploiement & C4* : vues complémentaires (logique, applicative, infrastructure : machines, VM, conteneurs).
-** *Framework de Zachman* : matrice croisant types de modèles et niveaux de lecture / parties prenantes.
-** *Standard MIL-STD-498* : référentiel documentaire structuré par niveau d'abstraction et partie prenante (processus, spécification des besoins, conception technique, tests, manuels) — exemple réel de vues multiples et de *modèle prescriptif* (_requirements-driven design_ où la spécification fait contrat).
-** *Ingénierie des exigences (`[ie]`) & élicitation du besoin* : formaliser les exigences fonctionnelles et non fonctionnelles (_SRS_, _SSS_) en séparant le *quoi / pourquoi* (intention) du *comment* (solution technique) — en écho direct à la difficulté de l'utilisateur à exprimer ce qu'il veut vraiment.
+* _Intention_ : établir qu'une représentation unique est toujours partielle — il faut choisir des frontières pertinentes et multiplier les points de vue selon les parties prenantes.
+* _Concepts à évoquer_ :
+** *Les frontières d'un système sont des choix d'abstraction (Meadows)* : dans le réel, il n'existe pas de frontières nettes — c'est l'observateur qui trace la frontière selon son intention. Trop étroite, elle masque les effets de bord ; trop large, elle noie le problème dans la complexité.
+** *Allégorie des aveugles et de l'éléphant* : celui qui touche la trompe décrit un serpent, celui qui touche la patte décrit un arbre -> une vue unique est insuffisante, voire trompeuse si on la confond avec la vérité absolue.
+** *Inaccessibilité du réel & souplesse du modèle* : le système n'est jamais totalement accessible intellectuellement (même l'utilisateur ne sait pas exprimer ce qui lui convient vraiment) ; il est illusoire de croire qu'un modèle est « juste », même en DDD. Ce qui importe : la capacité du modèle à *absorber avec souplesse la myriade de points de vue* nécessaires au maintien en vie du système.
+** *Points de vue (Viewpoints) & visions multi-modèles* : chaque point de vue répond à une *préoccupation* précise d'une *partie prenante* donnée ; déclinaison *temporelle* (ex. cycle de vie d'une *commande* : devis, panier, commande, livraison, paiement) et prévoir un exemple avec composante *spatiale*.
+* _Exemples Dev (référentiels multi-vues)_ :
+** *Modèle « 4+1 vues » de Philippe Kruchten (IMPORTANT)* : un DBA, un développeur front-end et un expert réseau travaillent sur la même application, mais leurs préoccupations exigent des vues/schémas radicalement différents.
+** *UML (cas d'utilisation, classes, composants, déploiement) & modèle C4* (blog Models&Code) : passerelle métier/dev puis vues complémentaires logique, applicative et infrastructure (machines, VM, conteneurs).
+** *Framework de Zachman* (blog Models&Code) : matrice croisant types de modèles et niveaux de lecture / parties prenantes.
+** *Standard MIL-STD-498* (blog Models&Code) : référentiel documentaire structuré par niveau d'abstraction et partie prenante (processus, spécification des besoins, conception technique, tests, manuels) — exemple réel de vues multiples et de modèle prescriptif (_requirements-driven design_).
+* _Visuel envisagé_ : allégorie des aveugles et de l'éléphant (la trompe = un serpent, la patte = un arbre).
+
+*Groupe 5 (Slide candidat) — Qu'est-ce qu'un modèle ? Étymologie, définition opérationnelle et substitution*
+
+* _Intention_ : donner enfin une définition claire, rigoureuse et débarrassée du jargon de ce qu'est un modèle.
+* _Concepts à évoquer_ :
+** *L'origine du mot — Étymologie* :
+*** Latin *_Modulus_* : la *mesure*, le *rythme*, l'*échelle*.
+*** Italien de la Renaissance *_Modello_* : le plan ou la maquette que présente l'architecte pour convaincre son mécène et guider le chantier.
+*** _Idée fondatrice_ : dès l'origine, modéliser consiste à *ramener le réel à une échelle humaine* pour pouvoir le mesurer, le comprendre, en discuter ou le construire.
+** *Équation centrale (NOTE)* : `Modèle = Abstraction(Système) + Intention`.
+** *Définition (Jean Bézivin / Jeff Rothenberg)* : un modèle est une abstraction d'un système, construite pour un *observateur donné*, afin de servir une *intention précise*.
+** *Principe de substitution* : le modèle *se substitue* au système pour répondre à des questions sans manipuler le réel (trop cher, trop dangereux, ou pas encore existant). Sans intention explicite, impossible de juger si un modèle est bon ou mauvais.
+** *Le modèle comme relation relative (`RepresentationOf`, μ — JM Favre)* : un modèle n'est pas un artefact isolé en soi — « être un modèle » est un *rôle relatif* porté par la relation `RepresentationOf` (μ) entre un système source (le modèle) et un système cible (_SUS_).
+** *Allégorie du Fidus Papyrus et du Solarus* (JM Favre, _From Ancient Egypt to MDE_, avec le prêtre _Nivizeb_, clin d'œil à Bézivin) : le _Fidus Papyrus_ est un modèle qui représente le _Solarus_, ce qui permet de définir la modélisation sans outils ni jargon OMG/MDA.
+* _Exemples_ :
+** _Décalé_ : *Crash-test dummy* (mannequin de crash-test) — excellent modèle d'être humain pour mesurer des impacts physiques (bonne intention), totalement inutilisable pour tester l'efficacité d'un médicament (mauvaise intention).
+** _Dev_ : un *Mock* dans un test unitaire — substitut minimal et ciblé d'une API de production, fidèle uniquement sur le contrat nécessaire au scénario testé.
+* _Visuel envisagé_ : progression `Modulus (mesure)` -> `Modello (plan d'architecte de la Renaissance)` ; équation centrale `Modèle = Abstraction(Système) + Intention`.
+
+*Groupe 6 (Slide candidat) — Descriptif vs Prescriptif & le cycle de réingénierie (le Fer à cheval)*
+
+* _Intention_ : clarifier la direction de la vérité entre modèle et système, et montrer que la modélisation est un aller-retour permanent entre abstrait et concret.
+* _Concepts à évoquer (JM Favre)_ :
+** *Modèle descriptif (`model of`)* : abstrait _a posteriori_ à partir d'un système existant pour le décrire et le comprendre (_reverse engineering_). C'est le *système réel* qui fait autorité.
+** *Modèle prescriptif (`model for`)* : spécification ou plan (_blueprint_) élaboré _a priori_ pour guider la construction d'un futur système (_forward engineering_, ex. MIL-STD-498 où la spécification fait contrat). C'est le *modèle* qui fait autorité.
+** *La modélisation comme processus de réingénierie (MDRE & Horseshoe Model de Kazman / ADM)* :
+*** *Forward engineering* (ingénierie directe) : descente en abstraction d'un modèle prescriptif vers une réalisation numérique concrète (génération de code, déploiement).
+*** *Reverse engineering* (_Model-Driven Reverse Engineering_) : montée en abstraction — extraire un modèle descriptif depuis un existant (code legacy, schémas BDD, bytecode) pour l'analyser, l'interroger ou le comprendre.
+*** *Réingénierie (Reengineering)* : combinaison symétrique en fer à cheval — _reverse engineering_ (extraction de modèles) -> restructuration / transformation au niveau modèle -> _forward engineering_ (reconcrétisation / modernisation).
+* _Exemple concret_ :
+** *Rétro-ingénierie & visualisation de tableurs (Felienne Hermans)* : extraire automatiquement des *diagrammes de classes* et des *graphes de flux de données (dataflow)* à partir de grilles Excel plates pour reconstruire une abstraction lisible d'un système opaque (pont direct avec la rétro-ingénierie de Favre).
+
+*Groupe 7 (Slide candidat) — Validation, limites d'observation & boucles de modélisation (Exigences & Design Thinking)*
+
+* _Intention_ : montrer comment un modèle se construit et se met à l'épreuve du réel de façon itérative — de la démarche scientifique à l'ingénierie des exigences et au Design Thinking.
+* _Concepts à évoquer_ :
+** *Construction scientifique & validité provisoire* : un modèle théorique part d'observations pour poser des hypothèses, restitue les faits observés et prédit de nouveaux faits ; il n'est valide que tant que les observations le confirment — de nouvelles observations peuvent toujours le contredire.
+** *Limites d'observation (aliasing)* : si l'on mesure un *signal idéal de 50 Hz* avec un outil qui n'échantillonne qu'à *25 Hz*, comment imaginer que le signal est en réalité à 50 Hz et non à 25 Hz ?
+** *Ingénierie des exigences (`[ie]`) & élicitation du besoin* (blog Models&Code) : formaliser exigences fonctionnelles et non fonctionnelles (_SRS_, _SSS_) en séparant le *quoi / pourquoi* (intention) du *comment* (solution technique), notamment via les *diagrammes de cas d'utilisation UML* comme passerelle métier/dev.
+** *Design Thinking (IDEO / Stanford d.school)* — 5 étapes itératives comme boucle de modélisation centrée humain : *Empathie* (points de vue des parties prenantes) -> *Définition* (cadrer le vrai problème) -> *Idéation* -> *Prototypage* (modèle rapide à faible coût pour tester une hypothèse) -> *Test* (confronter le modèle au réel).
+** *Double Diamant (Design Council — Divergence / Convergence)* :
+*** *Diamant 1 (Discover / Define)* : explorer puis converger vers le *bon problème* (appuyé sur _Systems Mapping_ et _Synthèse_ pour cibler les causes structurelles).
+*** *Diamant 2 (Develop / Deliver)* : explorer puis converger vers la *bonne solution* (en tenant compte de l'_Émergence_ et des _Feedback Loops_ pour anticiper les effets secondaires).
+** *Pont Design Thinking / Modélisation* : persona, _user journey_, maquette, prototype et _system map_ sont autant de *modèles* (`Abstraction + Intention`) qui rendent la complexité manipulable et partageable.
+
+*Références & sources de la section*
+
+* George Miller (loi `7 ± 2`) ; Andy Clark (cerveau prédictif) ; Stanislas Dehaene ; https://www.instructionaldesign.org/concepts/mental-models/
+* Felienne Hermans, _The Programmer's Brain_ (2021) & travaux TU Delft (rétro-ingénierie / visualisation de tableurs).
+* Marshall Rosenberg (CNV / OSBD) ; Aaron Beck & Albert Ellis (TCC / distorsions cognitives).
+* Philippe Kruchten (_4+1 Views_) ; John Zachman ; MIL-STD-498.
+* Jean Bézivin ; Jeff Rothenberg ; Jean-Marie Favre (_Towards a Basic Theory to Model MDE_, 2004 ; _Episode I: Stories of The Fidus Papyrus and of The Solarus_, Dagstuhl 2005 ; Horseshoe Model / Kazman / ADM).
+* Donella Meadows (_Thinking in Systems_) ; Peter Senge ; IDEO / Stanford d.school (Design Thinking) ; Design Council (Double Diamant).
+* Blog _Models&Code_ (`collonvillethomas.wordpress.com`) : dissonance cognitive, paradoxe de Simpson, UML/C4/Zachman, MIL-STD-498, ingénierie des exigences `[ie]`.
+* Captures de référence (anciennes notes) : `!Capture d’écran_2023-05-26_10-20-46.png`, `!Capture d’écran_2023-05-26_10-44-23.png`, `!Capture d’écran_2023-05-26_09-57-57.png`, `!Capture d’écran_2023-05-26_09-13-37.png`.
 --
