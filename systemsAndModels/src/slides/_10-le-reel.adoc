@@ -5,96 +5,6 @@
 --
 *Objectif de la section* : faire le constat d'un monde réel complexe, dynamique et varié — comprendre ce que l'on cherche à représenter (« Le Réel, le Système et la Complexité ») avant de parler de modèles.
 
-*Groupe 1 (Slide candidat) — Accroche : du code au réel (« Ceci n'est pas le système »)*
-
-* _Intention_ : partir du quotidien des devs/architectes pour montrer que nos représentations ne sont pas le réel, et poser la question centrale du talk.
-* _Concepts à évoquer_ :
-** Nous manipulons des modèles tous les jours : diagrammes UML, schémas de bases de données, structures JSON, et jusqu'au code source lui-même.
-** Comme chez Magritte (_La Trahison des images_, « Ceci n'est pas une pipe »), aucune de ces représentations n'est la réalité qu'elle désigne.
-** _Question de départ_ : « Que fait-on réellement quand on modélise ? » -> Pour y répondre, il faut d'abord observer l'objet d'étude : le *Système* (_System Under Study — SUS_, JM Favre).
-** _Allégorie du Solarus_ (JM Favre, _Episode I: Fidus Papyrus & Solarus_, Dagstuhl 2005) : le système réel/physique existe indépendamment des représentations qu'on en construit.
-* _Visuel envisagé_ : titre en grand sur un diptyque opposant du code source ultra-dense et _La Trahison des images_ de Magritte.
-
-*Groupe 2 (Slide candidat) — Penser en « Système » : anatomie d'un système (Donella Meadows)*
-
-* _Intention_ : définir rigoureusement ce qu'est un système et basculer de la pensée analytique (réductionniste) vers la pensée systémique.
-* _Concepts à évoquer_ :
-** _Définition (Donella Meadows, Thinking in Systems)_ : un système n'est pas une somme de parties indépendantes, mais un ensemble cohérent organisé en 3 dimensions :
-*** *Éléments* : les composants identifiables (les « boîtes »).
-*** *Interconnexions* : les relations, flux d'information ou règles qui relient les éléments.
-*** *Fonction / But* : la finalité qui oriente l'ensemble.
-** _Propriété clé (TIP)_ : changer les éléments laisse le système survivre (ex. les cellules de notre corps qui se renouvellent). Changer les *interconnexions* ou le *but* change profondément sa nature.
-** _Pensée systémique vs réductionnisme (Leyla Acaroglu — Disruptive Design)_ : *Interconnexion* (sortir de la pensée linéaire) et *Synthèse* (regarder le tout plutôt que découper isolément).
-* _Exemples_ :
-** _Décalé_ : une équipe de football (les joueurs changent, le jeu collectif et le but restent).
-** _Dev_ : une architecture microservices — les services isolés (éléments) importent moins que les *API / Events* (interconnexions) et le *SLA / Business Value* (but).
-* _Visuel envisagé_ : schéma simple à la Meadows — Éléments (boîtes) reliés par des Interconnexions (flèches/flux), pointant vers une Fonction / un But (étoile).
-
-*Groupe 3 (Slide candidat) — Un réel varié : typologie des systèmes (JM Favre & systèmes socio-techniques)*
-
-* _Intention_ : montrer que le « réel » à observer ne se limite pas au physique — nos systèmes informatiques, mentaux et organisationnels en font pleinement partie.
-* _Concepts à évoquer_ :
-** _Le « Système » comme concept primitif universel (JM Favre, Towards a Basic Theory to Model MDE, 2004)_ : tout objet d'étude est un _System Under Study (SUS)_.
-** _Décomposition en 3 types de systèmes (JM Favre)_ :
-*** *Systèmes physiques* : entités tangibles du monde réel (ex. le système solaire _Solarus_, un chien _Fido_, du matériel, un bâtiment).
-*** *Systèmes numériques (digital systems)* : artefacts logiciels/informatiques vivant dans un espace technologique (programmes, code source, bases de données, documents numériques, environnements d'exécution).
-*** *Systèmes abstraits* : concepts, schémas mentaux, structures mathématiques, spécifications conceptuelles ou ontologies existant dans l'esprit humain.
-** _Systèmes socio-techniques & « invisibles »_ :
-*** *Loi de Conway & complexité organisationnelle* (blog Models&Code) : la structure d'un SI reflète les interconnexions humaines et organisationnelles qui le produisent.
-*** *Tableurs comme systèmes logiciels complexes* (Felienne Hermans, thèse TU Delft) : souvent méprisés par les devs, les classeurs Excel sont de vrais systèmes critiques — complexes, durables, truffés de dépendances cachées et de _code smells_.
-
-*Groupe 4 (Slide candidat) — Dynamique des systèmes : stocks, flux, boucles et délais*
-
-* _Intention_ : passer d'une vue statique à une vue dynamique — un système vit, accumule, s'auto-régule ou s'emballe dans le temps.
-* _Concepts à évoquer_ :
-** _Anatomie dynamique (Donella Meadows)_ :
-*** *Stocks* : mémoire du système (ce qui s'accumule ou se vide).
-*** *Flux (Flows)* : rythmes entrants et sortants qui font varier les stocks.
-*** *Boucles de rétroaction (Feedback Loops)* : *équilibrantes / négatives* (stabilisent vers une cible, ex. thermostat) vs *renforçantes / positives* (amplifient de façon exponentielle, effet boule de neige).
-*** *Délais (Delays)* : décalages temporels entre action et effet — source majeure d'oscillations et de sur-corrections.
-** _Causalité non linéaire (Leyla Acaroglu)_ : cause et effet sont souvent séparés dans le temps et l'espace.
-** _Écho comportemental humain — Modèle TCC (analyse fonctionnelle, grille SECCA)_ : le comportement humain fonctionne lui-même comme un système dynamique à boucles de rétroaction (`Situation -> Émotions -> Cognitions -> Comportements -> Conséquences`), où les conséquences renforcent ou maintiennent les réactions.
-* _Exemples_ :
-** La célèbre *baignoire de Meadows* (un stock d'eau régulé par un flux entrant au robinet et un flux sortant par la bonde).
-** Le *robinet politique* (à construire sur la base de la modélisation de Meadows).
-** Le thermostat (boucle équilibrante).
-
-*Groupe 5 (Slide candidat) — Automatique, schémas-blocs et automates à états (le pont ingénierie & dev)*
-
-* _Intention_ : relier la pensée systémique dynamique aux outils familiers de l'ingénieur et du développeur (automatique, automates, UML).
-* _Concepts à évoquer_ :
-** _Automatique & systèmes dynamiques_ (reprendre les propriétés des systèmes dynamiques, réf. travaux de Jean-Marc) :
-*** *Automates et schémas-blocs* : entrées, sorties, fonctions de transfert.
-*** *Principes d'automatique* : boucles de rétroaction (feedback / régulation), stabilité et comportement dynamique.
-** _Pont direct vers le développement logiciel_ :
-*** *Pattern State & modélisation des comportements / features* : les langages sont des automates à états, et l'on peut vérifier ou superviser des comportements grâce à des automates.
-*** *UML : Diagramme d'activité vs Diagramme d'états* (blog Models&Code) : complémentarité entre flux de processus (activité) et états stables d'un système face aux événements/interactions (machines à états finis).
-
-*Groupe 6 (Slide candidat) — Complexité, émergence et limites intrinsèques*
-
-* _Intention_ : montrer pourquoi le réel devient très vite indomptable — l'émergence, l'explosion combinatoire et les problèmes pernicieux dépassent l'analyse locale.
-* _Concepts à évoquer_ :
-** _Émergence & propriétés locales vs globales_ (Meadows, Acaroglu) : un système complexe possède des propriétés globales différentes de ses propriétés locales, avec des comportements imprévisibles nés des interactions.
-** _Explosion combinatoire en informatique_ : certains types de structures rendent très vite les problèmes insolubles à résoudre (réf. image `!27933.png`).
-** _Problèmes pernicieux (Wicked Problems — Rittel & Webber)_ : problèmes complexes et mouvants sans formulation unique ni réponse « vraie/fausse », seulement des solutions « meilleures ou pires » — typiques des SI complexes.
-** _3 propriétés des systèmes sains (Meadows)_ :
-*** *Résilience* : absorber les chocs et rebondir.
-*** *Auto-organisation* : faire émerger de nouvelles structures.
-*** *Hiérarchie* : sous-systèmes imbriqués permettant de réduire la charge d'information.
-
-*Groupe 7 (Slide candidat) — Les pièges systémiques & transition vers l'abstraction*
-
-* _Intention_ : illustrer les pathologies récurrentes des systèmes complexes (qui parlent immédiatement à tout dev/architecte) et amener la nécessité d'abstraire / cartographier.
-* _Concepts à évoquer (System Traps — Meadows, ch. 5)_ :
-** *Résistance aux politiques (Policy Resistance)* : acteurs tirant en sens opposés, neutralisant les efforts.
-** *Tragédie des communs* : intérêt individuel rationnel conduisant à la ruine d'une ressource partagée.
-** *Dérive vers la médiocrité (Drift to Low Performance)* : normalisation progressive d'objectifs à la baisse.
-** *Déplacement du fardeau / Addiction (Shifting the Burden)* : recourir à un correctif symptomatique court terme qui affaiblit la capacité du système à se réparer sur le fond.
-** *Poursuite du mauvais objectif (Seeking the Wrong Goal)* & *Contournement des règles (Rule Beating)*.
-** *Escalade* (course aux armements) & *Succès au gagnant* (monopole).
-* _Transition vers la section 2 (« L'Abstraction »)_ :
-** *Cartographie systémique (Systems Mapping — Acaroglu)* : face à un réel aussi complexe, dynamique et piégeux, impossible de tout appréhender d'un bloc — nous avons besoin d'abstraire et de choisir un point de vue.
-
 *Références & sources de la section*
 
 * Donella Meadows, _Thinking in Systems_ (2008).
@@ -108,3 +18,17 @@
 * Blog _Models&Code_ (`collonvillethomas.wordpress.com`) : UML activité/états, loi de Conway.
 * Travaux de Jean-Marc (systèmes dynamiques / automatique) ; image combinatoire `!27933.png`.
 --
+
+include::_10-le-reel/_10-accroche-du-code-au-reel/_10-accroche-du-code-au-reel.adoc[]
+
+include::_10-le-reel/_20-penser-en-systeme/_20-penser-en-systeme.adoc[]
+
+include::_10-le-reel/_30-typologie-des-systemes/_30-typologie-des-systemes.adoc[]
+
+include::_10-le-reel/_40-dynamique-des-systemes/_40-dynamique-des-systemes.adoc[]
+
+include::_10-le-reel/_50-automatique-et-automates/_50-automatique-et-automates.adoc[]
+
+include::_10-le-reel/_60-complexite-et-emergence/_60-complexite-et-emergence.adoc[]
+
+include::_10-le-reel/_70-pieges-systemiques/_70-pieges-systemiques.adoc[]
