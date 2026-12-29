@@ -1,0 +1,19 @@
+=== Au-delà de l'égyptologie : Langages vs Métamodèles
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 3 (Slide candidat) — Au-delà de l'égyptologie : Langages vs Métamodèles (JM Favre & Thotus le Babouin)*
+
+* _Intention_ : dépasser la rigidité de la pyramide OMG et montrer pourquoi la relation `ConformsTo` (χ) unifie tous les espaces technologiques.
+* _Concepts à évoquer (JM Favre, `Foundations of Meta-Pyramids — Episode II: Story of Thotus the Baboon`, Dagstuhl 2005)_ :
+** *Critique de la pyramide OMG à 4 niveaux et du « Meta-Muddle »* : réponse pédagogique et humoristique à la pique « _So, MDA is just about Egyptology?!_ » via le prêtre _Nivizeb_, *Thotus le Babouin* (clin d'œil à Thot, dieu du langage) et la pyramide à degrés de Saqqarah.
+** *Le piège du `instanceOf` universel* : utiliser indistinctement la relation orientée objet `instanceOf` entre tous les étages (M0 -> M1 -> M2 -> M3) provoque un brouillard conceptuel (_meta-muddle_) dès qu'on sort de l'espace technologique objet/UML.
+** *Un métamodèle est un modèle d'un langage* : en s'appuyant sur la théorie des ensembles et la théorie des langages, Favre distingue un *Langage* (ensemble de modèles/expressions valides) d'un *Métamodèle* (un _modèle_ qui décrit ce langage, notamment sa syntaxe abstraite).
+** *Décomposition formelle de `ConformsTo` (χ) en deux relations primitives* :
+*** `RepresentationOf` (μ) : axe de la modélisation (un métamodèle _représente_ un langage).
+*** `ElementOf` (ε) : axe linguistique / appartenance ensembliste (un modèle est _élément_ d'un langage).
+*** `ConformsTo` (χ) *n'est pas primitive* : c'est un *raccourci dérivé* combinant `ElementOf` (ε) et `RepresentationOf` (μ) — dire qu'un modèle _se conforme à_ un métamodèle signifie qu'il appartient à un langage représenté par ce métamodèle.
+** *Portée multi-espaces technologiques* : s'applique à l'identique au _Modelware_ (UML/MOF), au _Grammarware_ (BNF), au _Documentware_ (XML/JSON Schema) et au _Dataware_ (SQL).
+--

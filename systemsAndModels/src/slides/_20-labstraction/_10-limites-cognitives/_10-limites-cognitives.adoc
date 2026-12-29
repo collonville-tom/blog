@@ -1,0 +1,22 @@
+=== Nos limites cognitives : l'abstraction comme nécessité biologique
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 1 (Slide candidat) — Nos limites cognitives : pourquoi l'abstraction est une nécessité biologique*
+
+* _Intention_ : montrer que l'abstraction n'est pas un luxe théorique, mais un mécanisme indispensable pour compenser les limites dures du cerveau humain (et du cerveau du développeur).
+* _Concepts à évoquer_ :
+** *Loi de George Miller (`7 ± 2`)* : capacité limitée de notre mémoire de travail ; face à un système complexe, le cerveau humain « bogue ».
+** *The Programmer's Brain (Felienne Hermans, 2021) — les 3 mémoires & les 3 types de confusion* face au code :
+*** _Manque de connaissances (Long-Term Memory — LTM)_ : syntaxe, mots-clés ou idiomes du langage inconnus.
+*** _Manque d'informations (Short-Term Memory — STM, ~4 à 7 éléments)_ : noms ambigus, contexte éparpillé (écho direct à Miller).
+*** _Manque de puissance de calcul (Working Memory)_ : logique trop dense ou imbriquée pour être simulée mentalement d'un seul bloc.
+** *Charge cognitive (Cognitive Load — Hermans)* : distinguer la *charge intrinsèque* (complexité réelle du problème) de la *charge extrinsèque* (friction inutile liée à du code confus ou mal nommé) — abstraire et modéliser sert à alléger la charge extrinsèque.
+** *Chunking (Hermans)* : regrouper plusieurs éléments bruts en une seule unité mentale (idiome, design pattern, concept métier) pour dépasser la limite de la STM — le mécanisme cognitif même de l'abstraction.
+* _Exemples_ :
+** _Décalé_ : un pilote de ligne dans un cockpit en pleine tempête ne regarde pas les nuages dehors — il pilote aux *instruments* (altimètre, horizon artificiel), qui filtrent le réel pour le rendre pilotable.
+** _Dev_ : un architecte cloud face à un cluster Kubernetes de 5 000 pods observe un *dashboard Grafana* (représentation filtrée et agrégée) plutôt que 5 000 terminaux de logs.
+* _Visuel envisagé_ : « 7 ± 2 » (loi de Miller) en grand + filtrage par les instruments / 3 mémoires du développeur.
+--

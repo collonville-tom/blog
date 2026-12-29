@@ -1,0 +1,22 @@
+=== Dynamique des systèmes : stocks, flux, boucles et délais
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 4 (Slide candidat) — Dynamique des systèmes : stocks, flux, boucles et délais*
+
+* _Intention_ : passer d'une vue statique à une vue dynamique — un système vit, accumule, s'auto-régule ou s'emballe dans le temps.
+* _Concepts à évoquer_ :
+** _Anatomie dynamique (Donella Meadows)_ :
+*** *Stocks* : mémoire du système (ce qui s'accumule ou se vide).
+*** *Flux (Flows)* : rythmes entrants et sortants qui font varier les stocks.
+*** *Boucles de rétroaction (Feedback Loops)* : *équilibrantes / négatives* (stabilisent vers une cible, ex. thermostat) vs *renforçantes / positives* (amplifient de façon exponentielle, effet boule de neige).
+*** *Délais (Delays)* : décalages temporels entre action et effet — source majeure d'oscillations et de sur-corrections.
+** _Causalité non linéaire (Leyla Acaroglu)_ : cause et effet sont souvent séparés dans le temps et l'espace.
+** _Écho comportemental humain — Modèle TCC (analyse fonctionnelle, grille SECCA)_ : le comportement humain fonctionne lui-même comme un système dynamique à boucles de rétroaction (`Situation -> Émotions -> Cognitions -> Comportements -> Conséquences`), où les conséquences renforcent ou maintiennent les réactions.
+* _Exemples_ :
+** La célèbre *baignoire de Meadows* (un stock d'eau régulé par un flux entrant au robinet et un flux sortant par la bonde).
+** Le *robinet politique* (à construire sur la base de la modélisation de Meadows).
+** Le thermostat (boucle équilibrante).
+--

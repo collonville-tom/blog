@@ -1,0 +1,19 @@
+=== Un réel varié : typologie des systèmes
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 3 (Slide candidat) — Un réel varié : typologie des systèmes (JM Favre & systèmes socio-techniques)*
+
+* _Intention_ : montrer que le « réel » à observer ne se limite pas au physique — nos systèmes informatiques, mentaux et organisationnels en font pleinement partie.
+* _Concepts à évoquer_ :
+** _Le « Système » comme concept primitif universel (JM Favre, Towards a Basic Theory to Model MDE, 2004)_ : tout objet d'étude est un _System Under Study (SUS)_.
+** _Décomposition en 3 types de systèmes (JM Favre)_ :
+*** *Systèmes physiques* : entités tangibles du monde réel (ex. le système solaire _Solarus_, un chien _Fido_, du matériel, un bâtiment).
+*** *Systèmes numériques (digital systems)* : artefacts logiciels/informatiques vivant dans un espace technologique (programmes, code source, bases de données, documents numériques, environnements d'exécution).
+*** *Systèmes abstraits* : concepts, schémas mentaux, structures mathématiques, spécifications conceptuelles ou ontologies existant dans l'esprit humain.
+** _Systèmes socio-techniques & « invisibles »_ :
+*** *Loi de Conway & complexité organisationnelle* (blog Models&Code) : la structure d'un SI reflète les interconnexions humaines et organisationnelles qui le produisent.
+*** *Tableurs comme systèmes logiciels complexes* (Felienne Hermans, thèse TU Delft) : souvent méprisés par les devs, les classeurs Excel sont de vrais systèmes critiques — complexes, durables, truffés de dépendances cachées et de _code smells_.
+--

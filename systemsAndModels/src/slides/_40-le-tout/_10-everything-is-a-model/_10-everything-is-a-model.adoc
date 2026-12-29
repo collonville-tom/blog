@@ -1,0 +1,19 @@
+=== « Everything is a model » : du code aux logs, sans gatekeeping
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 1 (Slide candidat) — « Everything is a model » : du code aux logs, sans gatekeeping*
+
+* _Intention_ : provoquer le déclic — si un modèle est une représentation d'un système pour une intention donnée, alors tout ce que nous manipulons au quotidien est déjà un modèle (et tout est métamodèle).
+* _Concepts à évoquer (Jean-Marie Favre & Felienne Hermans)_ :
+** *Le code source* : un modèle à destination des humains et du compilateur — chez *Felienne Hermans (`The Programmer's Brain`)*, c'est avant tout un support cognitif (nommage, _beacons_, _chunks_) destiné à reconstruire un modèle mental fidèle chez le lecteur ; attention au *transfert cognitif négatif* quand on plaque la _notional machine_ d'un langage A sur un langage B.
+** *L'exécutable binaire* : un modèle du comportement attendu de la machine.
+** *Les logs* : un modèle rétrospectif de l'exécution passée.
+** *Les tests* : définir des tests, c'est modéliser le comportement attendu sans préjuger du « comment ».
+** *Les patterns de développement* : des modèles réutilisables.
+* _Contre le gatekeeping_ :
+** Ce n'est pas parce que vous n'avez pas mis un mot savant sur quelque chose que vous ne le connaissez pas !
+** _Illustration (Felienne Hermans)_ : les *tableurs* sont « le langage de programmation _end-user_ le plus populaire au monde » (le métier modélise et programme déjà au quotidien), et dans _Programming is Writing is Programming_ (avec Marlies Aldewereld), écrire un texte et programmer relèvent du même processus cognitif : traduire des intentions abstraites en structures séquentielles cohérentes pour un lecteur.
+--

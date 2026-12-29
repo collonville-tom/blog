@@ -1,0 +1,17 @@
+=== Perception, cerveau prédictif et modèles mentaux
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 2 (Slide candidat) — Perception, cerveau prédictif et modèles mentaux*
+
+* _Intention_ : montrer que modéliser est une démarche humaine naturelle — nous ne percevons jamais le réel brut, nous construisons et ajustons en permanence des modèles mentaux, qu'il faut savoir rendre explicites.
+* _Concepts à évoquer_ :
+** *Modéliser est une démarche naturelle* (questions fondamentales à adresser : c'est quoi la modélisation ? à quoi sert-elle ? qui modélise ? qu'est-ce qu'on modélise ? pourquoi modéliser ? en quoi cela consiste ? — ne pas oublier les fondamentaux sur la représentation des choses pour pouvoir partager de quoi on parle).
+** *Illusions d'optique (ex. le canard-lapin)* : notre perception dépend fortement de notre angle d'interprétation ; nous filtrons en permanence l'information pour construire une représentation exploitable.
+** *Cerveau prédictif & apprentissage* : le cerveau apprend en construisant un modèle (réf. audio sur l'apprentissage, livre de *Stanislas Dehaene*) ; selon le *modèle prédictif du cerveau (Andy Clark)*, on a un modèle en tête et la perception ou l'action sert à corriger ce modèle.
+** *Modèles mentaux au grand air (Meadows, Peter Senge, Hermans)* : représentations internes que le développeur construit et affine en lisant un code ou en découvrant un SI ; tout ce que nous croyons savoir du monde est un modèle mental qu'il faut rendre explicite et confronter.
+** *Des modèles mentaux implicites aux modèles concrets du vécu — Exemple de la CNV (Marshall Rosenberg)* : nos jugements reposent sur des modèles mentaux implicites (interprétations, croyances, projections). La *CNV (modèle OSBD : Observation · Sentiment · Besoin · Demande)* propose une abstraction explicite et partageable : fait observable (_Observation_), ressenti (_Sentiment_), intention profonde (_Besoin_) et action négociable (_Demande_) — un parallèle saisissant avec l'élicitation des besoins en ingénierie (séparer faits, besoins et solutions).
+* _Visuel envisagé_ : illusion d'optique canard-lapin + boucle perception / modèle mental.
+--

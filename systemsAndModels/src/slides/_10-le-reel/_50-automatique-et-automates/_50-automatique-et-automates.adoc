@@ -1,0 +1,17 @@
+=== Automatique, schémas-blocs et automates à états
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 5 (Slide candidat) — Automatique, schémas-blocs et automates à états (le pont ingénierie & dev)*
+
+* _Intention_ : relier la pensée systémique dynamique aux outils familiers de l'ingénieur et du développeur (automatique, automates, UML).
+* _Concepts à évoquer_ :
+** _Automatique & systèmes dynamiques_ (reprendre les propriétés des systèmes dynamiques, réf. travaux de Jean-Marc) :
+*** *Automates et schémas-blocs* : entrées, sorties, fonctions de transfert.
+*** *Principes d'automatique* : boucles de rétroaction (feedback / régulation), stabilité et comportement dynamique.
+** _Pont direct vers le développement logiciel_ :
+*** *Pattern State & modélisation des comportements / features* : les langages sont des automates à états, et l'on peut vérifier ou superviser des comportements grâce à des automates.
+*** *UML : Diagramme d'activité vs Diagramme d'états* (blog Models&Code) : complémentarité entre flux de processus (activité) et états stables d'un système face aux événements/interactions (machines à états finis).
+--

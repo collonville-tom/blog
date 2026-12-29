@@ -1,0 +1,19 @@
+=== Théorie du Mégamodèle et espaces technologiques
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 3 (Slide candidat) — Théorie du Mégamodèle et espaces technologiques (Jean-Marie Favre)*
+
+* _Intention_ : donner la carte d'ensemble qui unifie tous les artefacts, langages et espaces techniques dans un même graphe formel.
+* _Concepts à évoquer (JM Favre, `Towards a Basic Theory to Model MDE`, WiSME 2004 ; `Episodes I & II`, Dagstuhl 2005)_ :
+** *Le Mégamodèle — graphe universel de systèmes* : cartographie de l'écosystème où tous les systèmes (physiques, numériques, abstraits), modèles, langages, métamodèles et outils sont des nœuds de première classe reliés par un jeu minimal de relations formelles :
+*** `RepresentationOf` (μ) : un modèle représente un système.
+*** `ElementOf` (ε) : un modèle appartient à un langage.
+*** `ConformsTo` (χ) : conformité d'un modèle à un métamodèle (dérivée de ε et μ).
+*** `IsTransformedIn` (τ) : transformation d'un système/modèle en un autre (compilation, génération, migration, extraction — _est généré par_, _est transformé en_).
+** *Transcender les espaces technologiques (Technological Spaces)* : le mégamodèle relie de manière uniforme _Modelware_ (UML/EMF), _Grammarware_ (code/BNF), _Documentware_ (XML/XSD, JSON/Schema) et _Dataware_ (SQL).
+** *Symétrie Forward / Reverse Engineering* : dans cet espace unifié, le _forward engineering_ (abaissement d'abstraction vers le code) et le _reverse engineering_ (élévation d'abstraction depuis un artefact existant) ne sont que deux traversées symétriques du même graphe de modèles et de transformations.
+* _Visuel envisagé_ : galaxie / immense graphe de modèles reliés par des flèches étiquetées « se conforme à », « est généré par », « est transformé en ».
+--

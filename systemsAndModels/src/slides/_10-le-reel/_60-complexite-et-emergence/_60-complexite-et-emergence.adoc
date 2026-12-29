@@ -1,0 +1,18 @@
+=== Complexité, émergence et limites intrinsèques
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 6 (Slide candidat) — Complexité, émergence et limites intrinsèques*
+
+* _Intention_ : montrer pourquoi le réel devient très vite indomptable — l'émergence, l'explosion combinatoire et les problèmes pernicieux dépassent l'analyse locale.
+* _Concepts à évoquer_ :
+** _Émergence & propriétés locales vs globales_ (Meadows, Acaroglu) : un système complexe possède des propriétés globales différentes de ses propriétés locales, avec des comportements imprévisibles nés des interactions.
+** _Explosion combinatoire en informatique_ : certains types de structures rendent très vite les problèmes insolubles à résoudre (réf. image `!27933.png`).
+** _Problèmes pernicieux (Wicked Problems — Rittel & Webber)_ : problèmes complexes et mouvants sans formulation unique ni réponse « vraie/fausse », seulement des solutions « meilleures ou pires » — typiques des SI complexes.
+** _3 propriétés des systèmes sains (Meadows)_ :
+*** *Résilience* : absorber les chocs et rebondir.
+*** *Auto-organisation* : faire émerger de nouvelles structures.
+*** *Hiérarchie* : sous-systèmes imbriqués permettant de réduire la charge d'information.
+--

@@ -1,0 +1,23 @@
+=== « Ça fait quoi un Solution Architect ? » : Design, DDD & Clean Modeling
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 2 (Slide candidat — Ouverture métier) — « Ça fait quoi un Solution Architect ? » : Design, DDD & Clean Modeling*
+
+* _Intention_ : relier toute la théorie de la modélisation au quotidien de l'architecte en dépassant le cliché des boîtes et des flèches.
+* _Concepts à évoquer_ :
+** *Question fil rouge* : pourquoi parler de tout ça ? Pour introduire « *Ça fait quoi un Solution Architect ?* » — en quoi c'est essentiel dans la démarche d'un architecte (et dans toute démarche d'ingénierie). La modélisation est le cœur de notre métier.
+** *Cliché de l'architecte* : « Archi = faire des boîtes et des flèches : oui ! » / « Archi = faire des boîtes et des flèches : non ! »
+** *Bon design vs mauvais design (DDD)* :
+*** L'alternative à un bon design est un mauvais design ; le « pas de design » n'est jamais vrai.
+*** _Page 111 DDD_ : « pas de temps alors pas de design » amène quand même à un design — un mauvais design qui coûte plus cher que le temps prétendument économisé (coût supplémentaire).
+*** *Syndrome des systèmes jetables* : surconsommation des systèmes et construction « vite fait et jetable ».
+*** _Questions ouvertes de conception_ : la conception est-elle un mapping de l'espace des décisions sur l'espace des évaluations de ces décisions ? Comment décrit-on et code-t-on quelque chose que l'on ne souhaite *pas* avoir ?
+** *DDD, MDE, Clean Modeling & référentiels* :
+*** _Page 95 DDD_ : process de modélisation des _aggregates_ par l'analyse du cycle de vie.
+*** *MDE vs DDD* : réflexion sur la responsabilité du modèle de domaine entre expert tech et expert domaine.
+*** *Générique vs Clean Modeling* : faire du générique quand et pourquoi ? Pour du tech (framework, support) oui ; pour du fonctionnel, non ! -> *Clean Modeling*, c'est quoi ?
+*** Référentiels / pistes complémentaires : parties concernant *TOGAF* ; livre sur la conception et l'analyse orientée objet.
+--

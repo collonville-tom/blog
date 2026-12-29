@@ -1,0 +1,20 @@
+=== Syntaxe abstraite vs concrète, DSL et industrialisation
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 4 (Slide candidat) — Syntaxe abstraite vs concrète, DSL et industrialisation (MDE, EMF, OpenSpec)*
+
+* _Intention_ : ancrer la métamodélisation dans la pratique concrète des développeurs — des grammaires BNF et DSL jusqu'au MDE, à EMF et à l'ingénierie du contexte pour les LLM.
+* _Concepts à évoquer_ :
+** *Grammaires BNF, syntaxe abstraite vs syntaxe concrète & DSL* :
+*** Parallèle avec les grammaires BNF : distinguer *syntaxe abstraite* (concepts) et *syntaxe concrète* (représentation).
+*** Un *DSL* exprime la syntaxe abstraite ; la vision via _adapter_ relève de la syntaxe concrète, avec un langage propre de représentation mappé sur les concepts de la syntaxe abstraite initiale.
+*** *Le langage dans le langage* : il y a Java, ce que l'on fait de Java et la pratique que l'on en a.
+*** *Hedy — langage graduel (Felienne Hermans, `hedy.org`)* : langage à *grammaire évolutive par paliers* (du quasi-langage naturel jusqu'à un sous-ensemble de Python) — montre que la syntaxe concrète (M2) n'est pas neutre cognitivement et peut s'échafauder progressivement pour accompagner le modèle mental.
+** *Du MDA au MDE (IDM), cycle en Y & outillage (blog Models&Code)* :
+*** Limites d'un MDA strict (souvent réduit à « singer » des diagrammes de classes sans génération fluide) et apport du *cycle en Y* séparant branche fonctionnelle (métier / PIM) et branche technique (technologie / PSM) avant transformation.
+*** Outils : *EMF (Eclipse Modeling Framework) & Ecore* (cœur / métalangage de modélisation d'Eclipse pour structurer des DSL et industrialiser l'outillage), *Fidus* / *Papyrus*.
+** *OpenSpec, ingénierie du contexte & méta-prompting (blog Models&Code — série RGPD)* : à l'ère des LLM, passage du prompt ad hoc à l'*ingénierie du contexte (Context Engineering)* où des spécifications structurées et des générateurs de prompts jouent le rôle de métamodèles/langages faisant office de source unique de vérité face à la dérive documentaire (_spec drift_).
+--

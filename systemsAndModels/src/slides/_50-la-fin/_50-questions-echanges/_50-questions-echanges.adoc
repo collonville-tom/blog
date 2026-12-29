@@ -1,0 +1,11 @@
+=== Questions & échanges
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 5 (Slide candidat — Clôture) — Questions & échanges*
+
+* _Intention_ : conclure l'histoire du talk et ouvrir la discussion avec la salle.
+* _Note de mise en forme_ : construire une histoire cohérente sur l'ensemble de la présentation ; prévoir un temps d'échanges / Questions.
+--

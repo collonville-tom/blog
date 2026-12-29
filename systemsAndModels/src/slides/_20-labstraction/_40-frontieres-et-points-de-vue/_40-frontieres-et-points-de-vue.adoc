@@ -1,0 +1,21 @@
+=== Frontières arbitraires, parabole de l'éléphant et points de vue
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 4 (Slide candidat) — Frontières arbitraires, parabole de l'éléphant et multiplicité des points de vue*
+
+* _Intention_ : établir qu'une représentation unique est toujours partielle — il faut choisir des frontières pertinentes et multiplier les points de vue selon les parties prenantes.
+* _Concepts à évoquer_ :
+** *Les frontières d'un système sont des choix d'abstraction (Meadows)* : dans le réel, il n'existe pas de frontières nettes — c'est l'observateur qui trace la frontière selon son intention. Trop étroite, elle masque les effets de bord ; trop large, elle noie le problème dans la complexité.
+** *Allégorie des aveugles et de l'éléphant* : celui qui touche la trompe décrit un serpent, celui qui touche la patte décrit un arbre -> une vue unique est insuffisante, voire trompeuse si on la confond avec la vérité absolue.
+** *Inaccessibilité du réel & souplesse du modèle* : le système n'est jamais totalement accessible intellectuellement (même l'utilisateur ne sait pas exprimer ce qui lui convient vraiment) ; il est illusoire de croire qu'un modèle est « juste », même en DDD. Ce qui importe : la capacité du modèle à *absorber avec souplesse la myriade de points de vue* nécessaires au maintien en vie du système.
+** *Points de vue (Viewpoints) & visions multi-modèles* : chaque point de vue répond à une *préoccupation* précise d'une *partie prenante* donnée ; déclinaison *temporelle* (ex. cycle de vie d'une *commande* : devis, panier, commande, livraison, paiement) et prévoir un exemple avec composante *spatiale*.
+* _Exemples Dev (référentiels multi-vues)_ :
+** *Modèle « 4+1 vues » de Philippe Kruchten (IMPORTANT)* : un DBA, un développeur front-end et un expert réseau travaillent sur la même application, mais leurs préoccupations exigent des vues/schémas radicalement différents.
+** *UML (cas d'utilisation, classes, composants, déploiement) & modèle C4* (blog Models&Code) : passerelle métier/dev puis vues complémentaires logique, applicative et infrastructure (machines, VM, conteneurs).
+** *Framework de Zachman* (blog Models&Code) : matrice croisant types de modèles et niveaux de lecture / parties prenantes.
+** *Standard MIL-STD-498* (blog Models&Code) : référentiel documentaire structuré par niveau d'abstraction et partie prenante (processus, spécification des besoins, conception technique, tests, manuels) — exemple réel de vues multiples et de modèle prescriptif (_requirements-driven design_).
+* _Visuel envisagé_ : allégorie des aveugles et de l'éléphant (la trompe = un serpent, la patte = un arbre).
+--

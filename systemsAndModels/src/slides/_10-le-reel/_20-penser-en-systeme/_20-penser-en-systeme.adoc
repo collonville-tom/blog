@@ -1,0 +1,21 @@
+=== Penser en « Système » : anatomie d'un système
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 2 (Slide candidat) — Penser en « Système » : anatomie d'un système (Donella Meadows)*
+
+* _Intention_ : définir rigoureusement ce qu'est un système et basculer de la pensée analytique (réductionniste) vers la pensée systémique.
+* _Concepts à évoquer_ :
+** _Définition (Donella Meadows, Thinking in Systems)_ : un système n'est pas une somme de parties indépendantes, mais un ensemble cohérent organisé en 3 dimensions :
+*** *Éléments* : les composants identifiables (les « boîtes »).
+*** *Interconnexions* : les relations, flux d'information ou règles qui relient les éléments.
+*** *Fonction / But* : la finalité qui oriente l'ensemble.
+** _Propriété clé (TIP)_ : changer les éléments laisse le système survivre (ex. les cellules de notre corps qui se renouvellent). Changer les *interconnexions* ou le *but* change profondément sa nature.
+** _Pensée systémique vs réductionnisme (Leyla Acaroglu — Disruptive Design)_ : *Interconnexion* (sortir de la pensée linéaire) et *Synthèse* (regarder le tout plutôt que découper isolément).
+* _Exemples_ :
+** _Décalé_ : une équipe de football (les joueurs changent, le jeu collectif et le but restent).
+** _Dev_ : une architecture microservices — les services isolés (éléments) importent moins que les *API / Events* (interconnexions) et le *SLA / Business Value* (but).
+* _Visuel envisagé_ : schéma simple à la Meadows — Éléments (boîtes) reliés par des Interconnexions (flèches/flux), pointant vers une Fonction / un But (étoile).
+--

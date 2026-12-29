@@ -1,0 +1,18 @@
+=== Synthèse : Système · Limite · Intention
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 1 (Slide candidat — Synthèse) — Système · Limite · Intention*
+
+* _Intention_ : résumer tout le parcours en trois mots clés mémorables et refermer la boucle ouverte avec Magritte.
+* _Concepts à évoquer_ :
+** *Trois mots clés résumant l'ensemble du parcours* :
+*** *Système* : le monde — et nos systèmes d'information — est trop complexe pour être saisi/appréhendé d'un bloc.
+*** *Limite* : nos cerveaux ont des limites cognitives ; modéliser est notre mécanisme de survie / d'adaptation cognitive pour réduire le réel à échelle humaine.
+*** *Intention* : un modèle n'est jamais « vrai » ou « faux » dans l'absolu ; il est *utile* ou *inutile* au regard d'une intention et d'un point de vue précis.
+** *Bouclage (George E. P. Box)* : « Tous les modèles sont faux, mais certains sont utiles. »
+** *Message clé pour le quotidien* : « La prochaine fois que vous dessinez une architecture ou écrivez un schéma JSON, rappelez-vous que vous définissez une réalité (*M1*) contrainte par un langage (*M2*), destinée à un observateur spécifique. »
+* _Visuel envisagé_ : les trois mots clés en grand : `Système / Limite / Intention`.
+--

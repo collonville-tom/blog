@@ -1,0 +1,19 @@
+=== Les pièges systémiques & transition vers l'abstraction
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 7 (Slide candidat) — Les pièges systémiques & transition vers l'abstraction*
+
+* _Intention_ : illustrer les pathologies récurrentes des systèmes complexes (qui parlent immédiatement à tout dev/architecte) et amener la nécessité d'abstraire / cartographier.
+* _Concepts à évoquer (System Traps — Meadows, ch. 5)_ :
+** *Résistance aux politiques (Policy Resistance)* : acteurs tirant en sens opposés, neutralisant les efforts.
+** *Tragédie des communs* : intérêt individuel rationnel conduisant à la ruine d'une ressource partagée.
+** *Dérive vers la médiocrité (Drift to Low Performance)* : normalisation progressive d'objectifs à la baisse.
+** *Déplacement du fardeau / Addiction (Shifting the Burden)* : recourir à un correctif symptomatique court terme qui affaiblit la capacité du système à se réparer sur le fond.
+** *Poursuite du mauvais objectif (Seeking the Wrong Goal)* & *Contournement des règles (Rule Beating)*.
+** *Escalade* (course aux armements) & *Succès au gagnant* (monopole).
+* _Transition vers la section 2 (« L'Abstraction »)_ :
+** *Cartographie systémique (Systems Mapping — Acaroglu)* : face à un réel aussi complexe, dynamique et piégeux, impossible de tout appréhender d'un bloc — nous avons besoin d'abstraire et de choisir un point de vue.
+--

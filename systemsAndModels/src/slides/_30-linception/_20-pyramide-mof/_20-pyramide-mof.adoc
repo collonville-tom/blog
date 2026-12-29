@@ -1,0 +1,23 @@
+=== La Pyramide de l'Abstraction (OMG MOF : M0 à M3)
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 2 (Slide candidat) — La Pyramide de l'Abstraction (OMG MOF : M0 à M3) & piège du « méta-truc »*
+
+* _Intention_ : parcourir les 4 étages classiques de la pyramide MOF et dissiper la confusion fréquente entre M2 (*métamodèle de X*) et M3 (*méta-X*).
+* _Concepts à évoquer_ :
+** *Architecture MOF (Meta-Object Facility — OMG) en 4 étages*, de bas en haut :
+*** *M0 — Le réel (Instance)* : ce qui existe concrètement au runtime. Ex. décalé : mon chat « Félix ». Ex. Dev : *l'objet en RAM* au runtime.
+*** *M1 — Modèle* : représentation abstraite de M0. Ex. décalé : un plan d'élevage félin. Ex. Dev : *diagramme de classes UML* contenant la classe `Chat`.
+*** *M2 — Métamodèle* : les règles permettant d'écrire M1. Ex. décalé : la biologie ou la grammaire (noms, verbes…). Ex. Dev : *métamodèle UML* (définit ce que sont une _Classe_, un _Attribut_).
+*** *M3 — Méta-métamodèle* : la boucle finale auto-descriptive qui referme la pyramide pour éviter une régression infinie. Ex. décalé : le langage qui décrit les grammaires. Ex. Dev : *MOF / Ecore* (le langage qui définit comment définir des langages).
+** *Ne pas confondre « métamodèle de truc » (M2) et « méta-truc » (M3)* :
+*** *Métamodèle d'un langage* = grammaire du langage (M2) vs *Métalangage* = langage pour décrire des langages, ex. BNF (M3).
+*** *Métamodèle de processus* = modèle d'un ensemble d'un certain type de processus (M2) vs *Méta-processus* = processus décrivant comment modéliser des processus (M3).
+*** *Métamodèle d'outil* = modèle de l'ensemble des outils (M2) vs *Méta-outil* = outil pour faire des outils (M3).
+*** *Métamodèle de produit* = modèle d'un ensemble de produits (M2) vs *Méta-produit* = produit pour faire des produits (M3).
+** _Pistes d'ouverture_ : qu'est-ce que pourrait être une approche *méta-Scrum* ? Qu'apporte la métamodélisation dans une approche *DevOps* ?
+* _Visuel envisagé_ : pyramide à 4 étages MOF de l'OMG (M0 en bas, M3 au sommet).
+--

@@ -1,0 +1,19 @@
+=== Polysémie du mot « Modèle », paradigme méta et besoin de grammaire
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 1 (Slide candidat) — Polysémie du mot « Modèle », paradigme méta et besoin de grammaire*
+
+* _Intention_ : lever l'ambiguïté du mot « modèle » dans le langage courant, introduire le geste « méta » et montrer pourquoi un modèle exploitable a besoin d'une grammaire explicite : un *métamodèle*.
+* _Concepts à évoquer_ :
+** *Polysémie dans le langage courant* : deux sens distincts — un *idéal à atteindre / imiter* (un modèle photo ou un modèle de comportement) vs une *description simplifiée du réel* (le modèle planétaire de l'atome de Bohr).
+** *Besoin de règles explicites* : en informatique, pour qu'un modèle ait un sens précis, évite l'ambiguïté, permette l'outillage et soit compris par un humain *ou une machine*, il doit suivre des règles.
+** *Le paradigme méta* : transformer (retourner) ce que l'on voit comme un moyen en une cible pour fabriquer un autre moyen — le modèle est un système comme un autre ; le MDE s'intéresse aux outils que l'on se donne pour faire notre boulot.
+** *Métamodèle* : c'est le *langage*, la *grammaire* qui définit les concepts autorisés pour écrire le modèle.
+* _Exemples_ :
+** _Dev (TIP)_ : un document *XML* (ou *JSON*) est le *modèle* de données ; son *XSD* (ou *JSON Schema*) est son *métamodèle* — le premier décrit les données, le second décrit _comment_ décrire ces données.
+** _Normatif & processus (blog Models&Code)_ : le *standard MIL-STD-498* comme métamodèle documentaire et de processus (M2) — la norme ne décrit pas un logiciel particulier, mais définit les gabarits et règles de structuration permettant de décrire n'importe quel système critique.
+* _Visuel envisagé_ : modèle photo à côté du modèle planétaire de Bohr, reliés au centre par les règles de la grammaire.
+--

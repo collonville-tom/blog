@@ -1,0 +1,14 @@
+=== Des systèmes techniques aux individus : tout est modèle
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 4 (Slide candidat) — Des systèmes techniques aux individus : tout est modèle (même nous)*
+
+* _Intention_ : élargir « Everything is a model » hors de l'informatique — nos pensées, nos grilles relationnelles et nos biais obéissent au même principe d'abstraction réductionniste.
+* _Concepts à évoquer_ :
+** *Langages et individus comme modèles / métamodèles* : nos réflexions, nos idées, nos visions du monde et nos grilles relationnelles ne sont que des abstractions réductionnistes.
+** *Modèles concrets de notre vision du monde et des relations humaines* : même hors informatique, des cadres comme la *CNV* (Marshall Rosenberg, OSBD), les *TCC* (analyse fonctionnelle / SECCA) et la *théorie des schémas* (Piaget / Young) montrent que l'esprit humain lui-même fonctionne par modèles, métamodèles (schémas) et boucles de rétroaction — ce ne sont pas des « vérités absolues », mais des *modèles utiles* pour une intention précise (comprendre un comportement, déjouer un biais, clarifier un besoin, coopérer), en écho direct à Box et au levier #1 de Meadows.
+** *Biais cognitifs du réductionnisme* : intégrer quelques biais liés à l'habitude humaine de réduire les choses (essentialisme, biais du monde juste, etc.).
+--

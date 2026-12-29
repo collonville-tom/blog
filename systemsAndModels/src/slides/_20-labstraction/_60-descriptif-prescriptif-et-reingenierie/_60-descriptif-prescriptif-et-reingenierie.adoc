@@ -1,0 +1,19 @@
+=== Descriptif vs Prescriptif & le cycle de réingénierie
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 6 (Slide candidat) — Descriptif vs Prescriptif & le cycle de réingénierie (le Fer à cheval)*
+
+* _Intention_ : clarifier la direction de la vérité entre modèle et système, et montrer que la modélisation est un aller-retour permanent entre abstrait et concret.
+* _Concepts à évoquer (JM Favre)_ :
+** *Modèle descriptif (`model of`)* : abstrait _a posteriori_ à partir d'un système existant pour le décrire et le comprendre (_reverse engineering_). C'est le *système réel* qui fait autorité.
+** *Modèle prescriptif (`model for`)* : spécification ou plan (_blueprint_) élaboré _a priori_ pour guider la construction d'un futur système (_forward engineering_, ex. MIL-STD-498 où la spécification fait contrat). C'est le *modèle* qui fait autorité.
+** *La modélisation comme processus de réingénierie (MDRE & Horseshoe Model de Kazman / ADM)* :
+*** *Forward engineering* (ingénierie directe) : descente en abstraction d'un modèle prescriptif vers une réalisation numérique concrète (génération de code, déploiement).
+*** *Reverse engineering* (_Model-Driven Reverse Engineering_) : montée en abstraction — extraire un modèle descriptif depuis un existant (code legacy, schémas BDD, bytecode) pour l'analyser, l'interroger ou le comprendre.
+*** *Réingénierie (Reengineering)* : combinaison symétrique en fer à cheval — _reverse engineering_ (extraction de modèles) -> restructuration / transformation au niveau modèle -> _forward engineering_ (reconcrétisation / modernisation).
+* _Exemple concret_ :
+** *Rétro-ingénierie & visualisation de tableurs (Felienne Hermans)* : extraire automatiquement des *diagrammes de classes* et des *graphes de flux de données (dataflow)* à partir de grilles Excel plates pour reconstruire une abstraction lisible d'un système opaque (pont direct avec la rétro-ingénierie de Favre).
+--

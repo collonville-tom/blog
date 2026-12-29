@@ -1,0 +1,19 @@
+=== Monter aux niveaux méta pour agir : les 12 points de levier
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 7 (Slide candidat) — Monter aux niveaux méta pour agir : les 12 points de levier de Donella Meadows*
+
+* _Intention_ : relier la montée dans la pyramide (M0 -> M3) à la puissance d'action sur un système, et expliquer pourquoi les changements de niveau méta sont à la fois les plus durables et les plus résistants.
+* _Concepts à évoquer (Donella Meadows, `Leverage Points: Places to Intervene in a System`, 1997/1999)_ :
+** *Leviers faibles (paramètres / M0–M1)* : #12 Constantes et paramètres (chiffres, seuils, quotas), #11 Tampons (_buffers_), #10 Structure matérielle des stocks et flux.
+** *Leviers intermédiaires (dynamique & information)* : #9 Délais, #8 Boucles de rétroaction négatives, #7 Boucles positives, #6 *Flux d'information* (qui a accès à quelle donnée et quand).
+** *Leviers puissants (niveaux méta — règles, structure, finalité, paradigmes)* :
+*** #5 *Règles du système* (contraintes, incitations, contrats — analogue d'un *métamodèle* / d'une grammaire).
+*** #4 *Pouvoir d'auto-organisation* (capacité à ajouter, modifier ou faire évoluer les règles et la structure elles-mêmes).
+*** #3 *Objectifs / Buts* du système (changer la finalité réoriente tout le reste).
+*** #2 *Paradigmes* : la vision du monde / le cadre mental partagé dont découlent les buts, les règles et la structure (analogue du *méta-métamodèle* / de l'ontologie culturelle).
+** *Le paradoxe de Meadows* : nous intervenons presque toujours sur les leviers faibles (#12 paramètres) parce qu'ils sont faciles à ajuster, alors que les leviers de niveau méta (règles, objectifs, paradigmes) produisent les transformations durables — mais suscitent la plus forte résistance.
+--

@@ -1,0 +1,96 @@
+=== « Ceci n'est pas le système »
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+[source,java]
+----
+@Transactional(isolation = SERIALIZABLE)
+public Receipt submit(OrderCmd cmd) {
+  var c = clients.lock(cmd.cid());
+  var items = cmd.lines().stream()
+    .map(l -> stock.hold(l.sku(), l.q()))
+    .toList();
+  var amt = price.quote(c.tier(), items);
+  var tx = ledger.debit(c.iban(), amt);
+  bus.emit(new OrderDone(cmd.id(), tx));
+  return Receipt.of(cmd.id(), amt, tx);
+}
+----
+
+_Du code source — aussi précis soit-il._
+
+|
+image::magritte-pipe.jpg[La Trahison des images — René Magritte, align=center]
+
+_René Magritte, La Trahison des images (1929)._
+|===
+
+[IMPORTANT]
+====
+Aucune de nos représentations n'est la réalité qu'elle désigne.
+====
+
+[.notes]
+--
+Comme chez René Magritte avec _La Trahison des images_ (« Ceci n'est pas une pipe »), le tableau d'une pipe ne se bourre pas et ne se fume pas : ce n'est qu'une image.
+
+Dans notre quotidien de développeurs et d'architectes, il en va exactement de même. Ce bloc de code transactionnel est dense, précis, exécutable — pourtant, il n'est pas l'activité commerciale réelle, ni les clients, ni l'entrepôt, ni même le système vivant en production. Il n'en est qu'une représentation.
+--
+
+=== Nous manipulons des modèles tous les jours
+
+[cols="2,3,3", options="header"]
+|===
+| Artefact quotidien | Ce qu'il représente | Ce qu'il n'est pas
+
+| *Diagramme UML / C4*
+| Structure et interactions d'une architecture
+| Le système vivant en production
+
+| *Schéma de base de données*
+| Organisation persistante des données
+| Les clients, commandes ou flux réels
+
+| *Structure JSON / Contrat d'API*
+| Format d'échange entre services
+| Le processus métier complet
+
+| *Code source*
+| Instructions formelles pour la machine et l'équipe
+| L'exécution réelle et son contexte
+|===
+
+[quote, Question centrale]
+« Que fait-on réellement quand on modélise ? » +
+Pour y répondre, il faut d'abord observer l'objet d'étude : le *Système*.
+
+[.notes]
+--
+Beaucoup de développeurs pensent ne « pas faire de modélisation », en réduisant le mot à des diagrammes UML figés ou poussiéreux. En réalité, nous manipulons des modèles en permanence : un diagramme, un schéma relationnel, une structure JSON, et jusqu'au code source lui-même.
+
+Tous partagent la même propriété : ils représentent un fragment du réel sans jamais se confondre avec lui. D'où la question fil rouge de cette présentation : _que fait-on réellement quand on modélise ?_ Avant même de définir le mot « modèle », il nous faut regarder ce que nous cherchons à représenter : le réel, c'est-à-dire le *Système*.
+--
+
+=== L'objet d'étude : le Système (SUS) & le Solarus
+
+* *System Under Study (SUS)* _(Jean-Marie Favre, 2004)_ :
+  tout objet que l'on observe, analyse ou conçoit est d'abord un *Système*.
+* *L'allégorie du Solarus* _(JM Favre, Episode I: Stories of The Fidus Papyrus and of The Solarus, Dagstuhl 2005)_ :
+** Le *Solarus* (le système solaire physique) existe et évolue *indépendamment* des papyrus, schémas ou équations tracés pour le décrire.
+** Qu'on le dessine géocentrique ou héliocentrique, le *Solarus* ne change pas — seule notre représentation change.
+
+[TIP]
+====
+Dissocier le *système réel* (le _SUS_) de ses *représentations* est la première étape pour modéliser lucidement. +
+Reste à comprendre : *qu'est-ce qu'un système ?*
+====
+
+[.notes]
+--
+Pour parler de modélisation sans s'enfermer dans le jargon des outils ou des normes, Jean-Marie Favre propose dans _Towards a Basic Theory to Model MDE_ (2004) et dans son allégorie _Episode I: Stories of The Fidus Papyrus and of The Solarus_ (Dagstuhl, 2005) de partir d'un point d'ancrage simple : le *System Under Study (SUS)*.
+
+Le _Solarus_ désigne le système solaire physique : il tourne depuis des milliards d'années, totalement indifférent aux cartes célestes ou aux théories astronomiques que les humains produisent à son sujet. Dans nos systèmes d'information, c'est la même chose : la production, les utilisateurs, les réseaux et l'organisation existent selon leurs propres dynamiques, indépendamment de nos schémas ou de notre code.
+
+Avant d'aborder le _Fidus Papyrus_ (la représentation) dans la section suivante, prenons le temps d'observer comment fonctionne un système.
+--

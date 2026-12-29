@@ -1,0 +1,19 @@
+=== L'architecte en pratique : réingénierie continue & juste formalisme
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 3 (Slide candidat — L'architecte en pratique) — Réingénierie continue, autorité du modèle & juste formalisme*
+
+* _Intention_ : ancrer le rôle de l'architecte dans la réalité des SI existants — alterner compréhension du legacy et prescription de la cible, avec le bon dosage de formalisme.
+* _Concepts à évoquer (JM Favre & blog Models&Code)_ :
+** *Modéliser un SI, c'est faire de la réingénierie en continu (JM Favre)* : l'architecte part rarement d'une feuille blanche ; il alterne constamment *reverse engineering* (modèles descriptifs du legacy/existant pour comprendre), *restructuration* au niveau modèle, et *forward engineering* (modèles prescriptifs pour guider l'évolution).
+** *Clarifier qui fait autorité — descriptif vs prescriptif (JM Favre)* : savoir explicitement si un schéma d'architecture est *descriptif* (la production fait foi) ou *prescriptif* (le schéma guide la cible) évite la dérive entre architecture « papier » et réalité opérationnelle.
+** *Ingénierie des exigences & lutte contre le Spec Drift* (blog Models&Code) : quel que soit le cycle de vie (V, Processus Unifié, Agilité, _Spec-Driven_ avec LLM), maintenir vivant l'alignement entre exigences (fonctionnelles / non fonctionnelles), modèle prescriptif et système en production.
+** *Pratiques & arbitrages concrets (blog Models&Code)* :
+*** *Bottom-up vs Top-down* : complémentarité entre *top-down* (vision systémique, DDD, UML/C4, réfléchir avant de coder) et *bottom-up* (agilité, TDD, PoC), avec mise en garde contre l'émergence architecturale pure sans vision globale de la qualité.
+*** *Pattern Strangler (L'étrangleur)* : illustration concrète de la réingénierie progressive d'un legacy (façade / proxy routant peu à peu les flux de l'ancien vers le nouveau système).
+*** *ADR & Qualité (`Nomika c'est fini…`)* : documenter et différer au bon moment les décisions structurantes via les *ADR* (_Architecture Decision Records_) et tenir ensemble stratégie d'architecture et qualité logicielle.
+*** *Calibrer le formalisme (contrepoint MIL-STD-498)* : ajuster le niveau de formalisme et de documentation à la criticité et à l'intention du système (vital sur un système critique, contre-productif si surdimensionné ailleurs).
+--

@@ -1,0 +1,14 @@
+=== Levier suprême #1 & Design systémique : transcender les paradigmes
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 5 (Slide candidat) — Levier suprême #1 de Meadows & Design systémique : transcender les paradigmes*
+
+* _Intention_ : conclure la montée en altitude en montrant que la plus grande liberté intellectuelle (et d'ingénierie) consiste à savoir sortir de ses propres paradigmes pour transformer des écosystèmes entiers.
+* _Concepts à évoquer_ :
+** *Levier suprême #1 — Transcender les paradigmes (Donella Meadows)* : la capacité à ne rester attaché à aucun paradigme unique et à reconnaître qu'*aucun paradigme n'est « vrai »* — tous ne sont que des modèles partiels et limités.
+** *Écho avec « Tout est modèle »* : nos paradigmes, nos méthodologies, nos cultures d'organisation et nos cadres de pensée sont eux-mêmes des modèles / métamodèles que l'on peut questionner, comparer et faire évoluer.
+** *Design systémique (Systemic Design)* : combiner la *pensée systémique* (vision globale, émergence, boucles de rétroaction, effets de second ordre) et le *Design Thinking* (empathie, prototypage itératif, co-conception) pour transformer des écosystèmes entiers plutôt que des artefacts isolés.
+--

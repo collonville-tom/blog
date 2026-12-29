@@ -1,0 +1,18 @@
+=== Les métamodèles qui façonnent notre pensée
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 6 (Slide candidat) — Les métamodèles qui façonnent notre pensée : Notional Machines, Schémas, CNV & Outils*
+
+* _Intention_ : élargir la notion de métamodèle (M2) à la cognition, aux relations humaines et à la co-évolution outil/pensée.
+* _Concepts à évoquer_ :
+** *Langages, outils et élargissement de la pensée* :
+*** On ne conçoit les outils que dans le périmètre de représentativité de nos langages ; changer de langage ouvre sa perception à de meilleures ou différentes façons d'exprimer d'autres choses.
+*** L'usage des outils porte des langages qui nous permettent d'élargir notre pensée.
+*** *Lien causal outils / intelligence* : ce n'est pas seulement l'intelligence qui crée l'outil, c'est l'inverse — *c'est l'outil qui nous a rendus plus intelligents*.
+** *Notional Machines (Felienne Hermans, `The Programmer's Brain`)* : une *machine notionnelle* est le modèle conceptuel abstrait (« ordinateur mental » : pile d'appels, mémoire, références, GC…) qui explique comment un langage exécute réellement du code. C'est le *métamodèle mental (M2)* du langage : sans bonne _notional machine_, le développeur bâtit des modèles mentaux (M1) faux de l'exécution.
+** *Théorie des schémas (Jean Piaget / Frederic Bartlett / Jeffrey Young) comme métamodèles mentaux (M2)* : un *schéma cognitif* n'est pas une pensée ponctuelle (M1), mais une structure profonde et durable (M2) qui filtre la perception et génère nos pensées automatiques. Face au réel, nous tendons d'abord à *assimiler* les faits dans notre schéma existant plutôt qu'à *accommoder* (refactorer notre métamodèle !). En dev : nos schémas hérités (réflexes d'une stack, d'un paradigme ou d'une ancienne entreprise) conditionnent notre modélisation — patcher M1 sans questionner M2 ne règle pas le problème.
+** *Exemple hors informatique — la CNV (OSBD)* : le cadre `Observation · Sentiment · Besoin · Demande` agit comme un *métamodèle / grammaire relationnelle (M2)* permettant de reformuler un vécu réel (M0) en un message structuré (M1) — preuve concrète que changer de grammaire transforme notre façon de percevoir et de résoudre un conflit.
+--

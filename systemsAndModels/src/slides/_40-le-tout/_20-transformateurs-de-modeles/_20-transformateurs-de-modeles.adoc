@@ -1,0 +1,14 @@
+=== Le déclic Dev : compilateurs, CI/CD, traçabilité et LLMs
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 2 (Slide candidat) — Le déclic Dev : compilateurs, CI/CD, traçabilité et LLMs comme transformateurs de modèles*
+
+* _Intention_ : abolir le mur entre « développement classique » et « MDE » — nos chaînes d'outillage modernes, de la compilation aux LLM, sont des pipelines de transformations de modèles.
+* _Concepts à évoquer_ :
+** *Le déclic Dev (IMPORTANT)* : un *compilateur* ou un *pipeline CI/CD* n'est rien d'autre qu'un *transformateur de modèles*. Il prend un modèle lisible par l'humain (code source M1, écrit selon une grammaire/langage M2) et le transforme, par une série de règles, en un autre modèle (binaire, image Docker). Nous pratiquons tous l'Ingénierie Dirigée par les Modèles (MDE) au quotidien sans le savoir !
+** *Traçabilité & standard MIL-STD-498 (blog Models&Code)* : la chaîne de traçabilité exigée entre spécifications d'exigences (_SRS_ / _SSS_), conception technique, code, plans de tests (_STP_) et manuels matérialise concrètement un graphe d'artefacts reliés par des relations explicites — jusqu'aux specs structurées (*OpenSpec*) directement transformables par LLM.
+** *« L'usage des LLMs : l'intelligence et l'outil » (blog Models&Code, déc. 2026)* : rapport critique aux IA génératives, illusion de vitesse, et co-évolution entre l'outil, le langage et l'intelligence humaine — prolongement naturel de « tout est modèle » à l'ère des LLMs.
+--

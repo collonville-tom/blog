@@ -1,0 +1,17 @@
+=== Structure vs Sens : Métamodèles et Ontologies
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 5 (Slide candidat) — Structure vs Sens : Métamodèles et Ontologies*
+
+* _Intention_ : montrer que la grammaire (structure) ne suffit pas à garantir la compréhension — il faut distinguer syntaxe et sémantique partagée.
+* _Concepts à évoquer_ :
+** *Distinction clé* :
+*** *Métamodèle* = la *structure* (la grammaire).
+*** *Ontologie* = le *sens* (la sémantique partagée d'un domaine, formalisée comme un graphe de concepts et de relations pour partager la connaissance métier sans ambiguïté).
+** *Exemple de graphe* : `Personne` -> `Travaille dans` -> `Entreprise`.
+** _Illustration (NOTE)_ : déclarer « voici une chaîne de caractères de 15 chiffres » relève du *métamodèle* (structure) ; déclarer « cette chaîne est un _Numéro de Sécurité Sociale_ qui identifie de façon unique un citoyen » relève de l'*ontologie* (sens).
+* _Visuel envisagé_ : graphe de nœuds interconnectés (`Personne` -> `Travaille dans` -> `Entreprise`).
+--

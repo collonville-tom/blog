@@ -1,0 +1,19 @@
+=== Biais cognitifs, distorsions et pièges d'interprétation
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 3 (Slide candidat) — Biais cognitifs, distorsions et pièges d'interprétation*
+
+* _Intention_ : montrer que nos modèles mentaux filtrent mais aussi *déforment* le réel — des distorsions psychologiques aux paradoxes statistiques et aux biais du développeur.
+* _Concepts à évoquer_ :
+** *Modèle TCC (Aaron Beck / Albert Ellis) & distorsions cognitives -> pont avec les biais du développement* : en TCC, ce n'est pas la situation brute (M0) qui déclenche la réaction, mais l'*interprétation / le modèle mental* (pensées automatiques, filtres) :
+*** _Pensée tout-ou-rien (dichotomique)_ -> guerres de religion tech (monolithe vs microservices, « tout réécrire de zéro »).
+*** _Filtre mental & biais de confirmation_ -> ne retenir que ce qui valide son framework ou son architecture favorite.
+*** _Coûts irrécupérables (sunk cost) & rationalisation_ -> s'acharner sur une mauvaise abstraction déjà codée.
+*** _Biais d'optimisme / illusion de contrôle_ -> sous-estimation chronique de la complexité et des délais.
+** *Dissonance cognitive* (blog Models&Code) : comment nos modèles mentaux résistent ou se réajustent face à des faits contradictoires.
+** *Paradoxe de Simpson* (blog Models&Code) : biais statistique contre-intuitif où l'agrégation ou le découpage d'un même jeu de données inverse la conclusion (confusion corrélation/causalité par omission de facteurs de confusion — preuve concrète que le point de vue change la lecture du réel).
+** *Effet Rashomon* (en amont de la modélisation) : plusieurs témoins d'un même réel en donnent des lectures divergentes selon leur prisme.
+--

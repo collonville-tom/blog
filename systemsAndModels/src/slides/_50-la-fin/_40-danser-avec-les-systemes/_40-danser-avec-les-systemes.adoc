@@ -1,0 +1,23 @@
+=== Posture : « Danser avec les systèmes »
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 4 (Slide candidat — Posture) — « Danser avec les systèmes » : dimension systémique, humaine et cognitive*
+
+* _Intention_ : montrer que la posture d'architecte à fort impact combine pensée systémique, alignement humain et hygiène cognitive.
+* _Concepts à évoquer (Donella Meadows, Felienne Hermans, CNV, TCC / Schémas)_ :
+** *On ne contrôle pas un système complexe, on danse avec lui (Donella Meadows)* : face à des systèmes non linéaires et imprévisibles, l'illusion du contrôle mécanique échoue — adopter une posture systémique et itérative (systémique + Design Thinking) :
+*** *Observer le rythme du système avant d'intervenir* (comprendre l'existant avant de prescrire).
+*** *Rester humble et traiter ses modèles mentaux comme des hypothèses* révisables face au réel.
+*** *Honorer et protéger les flux d'information* (observabilité, transparence des décisions et des trade-offs).
+*** *Se soucier de ce qui est important, pas uniquement de ce qui est facilement quantifiable* (éviter _Seeking the Wrong Goal_).
+*** *Élargir les horizons temporels et de pensée* (éviter les correctifs court-terme addictifs — _Shifting the Burden_ — et penser maintenabilité / cycle de vie).
+*** *Agir sur les bons points de levier* : dépasser les paramètres (#12) pour agir sur les *flux d'information* (#6), les *règles / contrats* (#5), les *objectifs* (#3) et les *paradigmes partagés* (#2).
+** *Dimension humaine, cognitive & pédagogique* :
+*** *Aligner des humains aux modèles mentaux divergents (CNV / OSBD)* : le métier d'architecte est autant relationnel que technique — séparer faits observables, besoins des parties prenantes et décisions négociables.
+*** *Méta-cognition & hygiène cognitive (TCC / théorie des schémas)* : identifier ses propres *schémas cognitifs* et biais de développement (pensée dichotomique, biais de confirmation, _sunk cost_) — accepter de refactorer ses propres schémas mentaux (*accommodation*) avant de vouloir refactorer le SI.
+*** *Réduire la charge cognitive extrinsèque (`The Programmer's Brain`, Felienne Hermans)* : une architecture lisible, un vocabulaire partagé et des abstractions bien découpées optimisent le *chunking* et protègent la mémoire de travail des équipes (onboarding, maintenabilité, qualité durable).
+*** *Échafaudage progressif & respect des modèles métier (Hedy / Tableurs / `Programming is Writing`)* : ne jamais mépriser les modèles « informels » du métier (comme un tableur critique) et adapter progressivement son niveau de formalisme et de langage à ses interlocuteurs.
+--

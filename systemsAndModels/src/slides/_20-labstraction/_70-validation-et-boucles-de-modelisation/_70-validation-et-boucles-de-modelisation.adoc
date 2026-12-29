@@ -1,0 +1,19 @@
+=== Validation, limites d'observation & boucles de modélisation
+
+// TODO: contenu du slide à consolider
+
+[.notes]
+--
+*Groupe 7 (Slide candidat) — Validation, limites d'observation & boucles de modélisation (Exigences & Design Thinking)*
+
+* _Intention_ : montrer comment un modèle se construit et se met à l'épreuve du réel de façon itérative — de la démarche scientifique à l'ingénierie des exigences et au Design Thinking.
+* _Concepts à évoquer_ :
+** *Construction scientifique & validité provisoire* : un modèle théorique part d'observations pour poser des hypothèses, restitue les faits observés et prédit de nouveaux faits ; il n'est valide que tant que les observations le confirment — de nouvelles observations peuvent toujours le contredire.
+** *Limites d'observation (aliasing)* : si l'on mesure un *signal idéal de 50 Hz* avec un outil qui n'échantillonne qu'à *25 Hz*, comment imaginer que le signal est en réalité à 50 Hz et non à 25 Hz ?
+** *Ingénierie des exigences (`[ie]`) & élicitation du besoin* (blog Models&Code) : formaliser exigences fonctionnelles et non fonctionnelles (_SRS_, _SSS_) en séparant le *quoi / pourquoi* (intention) du *comment* (solution technique), notamment via les *diagrammes de cas d'utilisation UML* comme passerelle métier/dev.
+** *Design Thinking (IDEO / Stanford d.school)* — 5 étapes itératives comme boucle de modélisation centrée humain : *Empathie* (points de vue des parties prenantes) -> *Définition* (cadrer le vrai problème) -> *Idéation* -> *Prototypage* (modèle rapide à faible coût pour tester une hypothèse) -> *Test* (confronter le modèle au réel).
+** *Double Diamant (Design Council — Divergence / Convergence)* :
+*** *Diamant 1 (Discover / Define)* : explorer puis converger vers le *bon problème* (appuyé sur _Systems Mapping_ et _Synthèse_ pour cibler les causes structurelles).
+*** *Diamant 2 (Develop / Deliver)* : explorer puis converger vers la *bonne solution* (en tenant compte de l'_Émergence_ et des _Feedback Loops_ pour anticiper les effets secondaires).
+** *Pont Design Thinking / Modélisation* : persona, _user journey_, maquette, prototype et _system map_ sont autant de *modèles* (`Abstraction + Intention`) qui rendent la complexité manipulable et partageable.
+--
