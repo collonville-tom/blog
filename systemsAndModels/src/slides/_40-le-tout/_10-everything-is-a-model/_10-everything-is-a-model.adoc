@@ -1,19 +1,98 @@
-=== « Everything is a model » : du code aux logs, sans gatekeeping
+=== « Everything is a model » : du code aux logs
 
-// TODO: contenu du slide à consolider
+[cols="2,4,2", options="header"]
+|===
+| Artefact | Ce qu'il modélise | Finalité
+
+| *Code source*
+| Instructions et structure du système
+| Humains et compilateur
+
+| *Exécutable binaire*
+| Comportement attendu de la machine
+| Exécution directe
+
+| *Logs*
+| Traces de l'exécution passée
+| Modèle rétrospectif
+
+| *Tests*
+| Comportement attendu (sans préjuger du « comment »)
+| Spécification vérifiable
+
+| *Patterns de dev*
+| Solutions d'architecture et de conception
+| Modèles réutilisables
+|===
+
+[IMPORTANT]
+====
+Si un modèle est une représentation d'un système pour une intention donnée, tout ce que nous manipulons au quotidien est déjà un modèle — et tout est métamodèle.
+====
 
 [.notes]
 --
-*Groupe 1 (Slide candidat) — « Everything is a model » : du code aux logs, sans gatekeeping*
+L'objectif ici est de provoquer un déclic simple : à partir du moment où l'on définit un modèle comme la représentation d'un système pour une intention donnée — dans la lignée de Jean-Marie Favre —, tout ce que nous manipulons au quotidien est déjà un modèle, et tout peut jouer le rôle de métamodèle.
 
-* _Intention_ : provoquer le déclic — si un modèle est une représentation d'un système pour une intention donnée, alors tout ce que nous manipulons au quotidien est déjà un modèle (et tout est métamodèle).
-* _Concepts à évoquer (Jean-Marie Favre & Felienne Hermans)_ :
-** *Le code source* : un modèle à destination des humains et du compilateur — chez *Felienne Hermans (`The Programmer's Brain`)*, c'est avant tout un support cognitif (nommage, _beacons_, _chunks_) destiné à reconstruire un modèle mental fidèle chez le lecteur ; attention au *transfert cognitif négatif* quand on plaque la _notional machine_ d'un langage A sur un langage B.
-** *L'exécutable binaire* : un modèle du comportement attendu de la machine.
-** *Les logs* : un modèle rétrospectif de l'exécution passée.
-** *Les tests* : définir des tests, c'est modéliser le comportement attendu sans préjuger du « comment ».
-** *Les patterns de développement* : des modèles réutilisables.
-* _Contre le gatekeeping_ :
-** Ce n'est pas parce que vous n'avez pas mis un mot savant sur quelque chose que vous ne le connaissez pas !
-** _Illustration (Felienne Hermans)_ : les *tableurs* sont « le langage de programmation _end-user_ le plus populaire au monde » (le métier modélise et programme déjà au quotidien), et dans _Programming is Writing is Programming_ (avec Marlies Aldewereld), écrire un texte et programmer relèvent du même processus cognitif : traduire des intentions abstraites en structures séquentielles cohérentes pour un lecteur.
+Le code source s'adresse à la fois aux humains et au compilateur. L'exécutable binaire est un modèle du comportement attendu de la machine. Les logs constituent un modèle rétrospectif de l'exécution passée. Définir des tests revient à modéliser le comportement attendu sans préjuger du « comment ». Quant aux patterns de développement, ce sont des modèles réutilisables que nous appliquons d'un projet à l'autre.
+--
+
+=== Le code comme modèle cognitif
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+Pour *Felienne Hermans* (_The Programmer's Brain_), le code source est avant tout un *support cognitif* qui aide le lecteur à reconstruire un modèle mental fidèle :
+
+* *Nommage* : ancrer le sens métier
+* *_Beacons_* : indices visuels de structure
+* *_Chunks_* : blocs mémorisables et signifiants
+
+|
+....
+Intention / domaine
+        │
+        ▼  encodage (nommage, beacons, chunks)
+   Code source
+        │
+        ▼  lecture & compréhension
+  Modèle mental
+....
+
+[WARNING]
+====
+*Transfert cognitif négatif* : plaquer la _notional machine_ d'un langage A sur un langage B induit des erreurs de lecture et de raisonnement.
+====
+|===
+
+[.notes]
+--
+Le code source n'est pas seulement un modèle destiné au compilateur : chez Felienne Hermans, dans _The Programmer's Brain_, c'est avant tout un support cognitif. Grâce au nommage, aux _beacons_ (les repères visuels qui révèlent rapidement la structure d'un bout de code) et aux _chunks_ (les regroupements conceptuels mémorisables), le code aide le lecteur humain à reconstruire un modèle mental fidèle.
+
+Mais ce transfert a un piège : le transfert cognitif négatif. Il survient lorsqu'on plaque la _notional machine_ — le modèle mental d'exécution — d'un langage A sur un langage B, ce qui fausse notre compréhension de ce que le code fera réellement.
+--
+
+=== Contre le gatekeeping : tableurs et écriture
+
+[quote, Contre le gatekeeping]
+____
+Ce n'est pas parce que vous n'avez pas mis un mot savant sur quelque chose que vous ne le connaissez pas !
+____
+
+[cols="1a,1a", options="header"]
+|===
+| Tableurs (_Felienne Hermans_) | Écriture et programmation
+
+| « Le langage de programmation _end-user_ le plus populaire au monde. »
+| _Programming is Writing is Programming_ _(Felienne Hermans & Marlies Aldewereld)_
+
+| Le métier modélise et programme déjà au quotidien, sans jamais se revendiquer de la MDE.
+| Écrire un texte et programmer relèvent du même processus cognitif : traduire des intentions abstraites en structures séquentielles cohérentes pour un lecteur.
+|===
+
+[.notes]
+--
+Reconnaître que tout est modèle, c'est aussi lutter contre le _gatekeeping_ : ce n'est pas parce que vous n'avez pas mis un mot savant sur une pratique que vous ne la maîtrisez pas déjà.
+
+Felienne Hermans l'illustre avec les tableurs, qu'elle qualifie de « langage de programmation _end-user_ le plus populaire au monde » : les équipes métier modélisent et programment déjà au quotidien sans le nommer ainsi. Plus largement, dans _Programming is Writing is Programming_ (avec Marlies Aldewereld), elle montre qu'écrire un texte et programmer mobilisent le même processus cognitif : traduire des intentions abstraites en structures séquentielles cohérentes à destination d'un lecteur.
 --

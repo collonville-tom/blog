@@ -1,23 +1,98 @@
-=== La Pyramide de l'Abstraction (OMG MOF : M0 à M3)
+=== La pyramide de l'abstraction (OMG MOF : M0 à M3)
 
-// TODO: contenu du slide à consolider
+[cols="1a,2a", frame=none, grid=none]
+|===
+|
+....
+       (auto-descriptif)
+      ┌───────────────────┐
+      │   M3 · Méta-M     │
+    ┌─┴───────────────────┴─┐
+    │    M2 · Métamodèle    │
+  ┌─┴───────────────────────┴─┐
+  │        M1 · Modèle        │
+┌─┴───────────────────────────┴─┐
+│     M0 · Réel (Instance)      │
+└───────────────────────────────┘
+....
+
+|
+[cols="1,2,2,2", options="header"]
+!===
+! Étage ! Rôle ! Ex. décalé ! Ex. Dev
+
+! *M3*
+! Méta-métamodèle
+! Langage décrivant les grammaires
+! *MOF / Ecore*
+
+! *M2*
+! Métamodèle (règles)
+! Biologie · grammaire (noms, verbes…)
+! Métamodèle *UML* (_Classe_, _Attribut_)
+
+! *M1*
+! Modèle abstrait
+! Plan d'élevage félin
+! Diagramme de classes (`Chat`)
+
+! *M0*
+! Réel (Instance)
+! Mon chat « Félix »
+! Objet en *RAM* au runtime
+!===
+|===
+
+[IMPORTANT]
+====
+*M3* est auto-descriptif : cette boucle finale referme la pyramide OMG MOF et évite une régression infinie (M4, M5…).
+====
 
 [.notes]
 --
-*Groupe 2 (Slide candidat) — La Pyramide de l'Abstraction (OMG MOF : M0 à M3) & piège du « méta-truc »*
+Pour organiser ces niveaux d'abstraction, l'OMG a popularisé l'architecture *MOF* (_Meta-Object Facility_), classiquement représentée sous la forme d'une pyramide à quatre étages, de M0 à la base jusqu'à M3 au sommet.
 
-* _Intention_ : parcourir les 4 étages classiques de la pyramide MOF et dissiper la confusion fréquente entre M2 (*métamodèle de X*) et M3 (*méta-X*).
-* _Concepts à évoquer_ :
-** *Architecture MOF (Meta-Object Facility — OMG) en 4 étages*, de bas en haut :
-*** *M0 — Le réel (Instance)* : ce qui existe concrètement au runtime. Ex. décalé : mon chat « Félix ». Ex. Dev : *l'objet en RAM* au runtime.
-*** *M1 — Modèle* : représentation abstraite de M0. Ex. décalé : un plan d'élevage félin. Ex. Dev : *diagramme de classes UML* contenant la classe `Chat`.
-*** *M2 — Métamodèle* : les règles permettant d'écrire M1. Ex. décalé : la biologie ou la grammaire (noms, verbes…). Ex. Dev : *métamodèle UML* (définit ce que sont une _Classe_, un _Attribut_).
-*** *M3 — Méta-métamodèle* : la boucle finale auto-descriptive qui referme la pyramide pour éviter une régression infinie. Ex. décalé : le langage qui décrit les grammaires. Ex. Dev : *MOF / Ecore* (le langage qui définit comment définir des langages).
-** *Ne pas confondre « métamodèle de truc » (M2) et « méta-truc » (M3)* :
-*** *Métamodèle d'un langage* = grammaire du langage (M2) vs *Métalangage* = langage pour décrire des langages, ex. BNF (M3).
-*** *Métamodèle de processus* = modèle d'un ensemble d'un certain type de processus (M2) vs *Méta-processus* = processus décrivant comment modéliser des processus (M3).
-*** *Métamodèle d'outil* = modèle de l'ensemble des outils (M2) vs *Méta-outil* = outil pour faire des outils (M3).
-*** *Métamodèle de produit* = modèle d'un ensemble de produits (M2) vs *Méta-produit* = produit pour faire des produits (M3).
-** _Pistes d'ouverture_ : qu'est-ce que pourrait être une approche *méta-Scrum* ? Qu'apporte la métamodélisation dans une approche *DevOps* ?
-* _Visuel envisagé_ : pyramide à 4 étages MOF de l'OMG (M0 en bas, M3 au sommet).
+En partant du bas, *M0* correspond au réel, à l'instance concrète qui existe au moment de l'exécution : mon chat « Félix » dans la vie courante, ou l'objet alloué en RAM au runtime en informatique. Au-dessus, *M1* est le modèle, c'est-à-dire une représentation abstraite de M0 : un plan d'élevage félin, ou un diagramme de classes UML contenant la classe `Chat`. L'étage *M2* rassemble les règles permettant d'écrire M1 : c'est le métamodèle — la biologie ou la grammaire (noms, verbes…) dans l'analogie décalée, et le métamodèle UML qui définit ce que sont une _Classe_ ou un _Attribut_ côté développeur.
+
+Enfin, *M3* est le méta-métamodèle : le langage qui décrit comment définir des grammaires ou des langages, incarné par *MOF* ou *Ecore*. Parce qu'il se décrit lui-même, cet étage referme la pyramide par une boucle auto-descriptive et évite une régression infinie.
+--
+
+=== Le piège du « méta-truc » : M2 vs M3
+
+Ne pas confondre *« métamodèle de X » (M2)* et *« méta-X » (M3)* :
+
+[cols="1,3,3", options="header"]
+|===
+| Domaine | Métamodèle de X (M2) | Méta-X (M3)
+
+| *Langage*
+| Grammaire du langage
+| *Métalangage* — langage pour décrire des langages (ex. BNF)
+
+| *Processus*
+| Modèle d'un ensemble d'un certain type de processus
+| *Méta-processus* — processus décrivant comment modéliser des processus
+
+| *Outil*
+| Modèle de l'ensemble des outils
+| *Méta-outil* — outil pour faire des outils
+
+| *Produit*
+| Modèle de l'ensemble des produits
+| *Méta-produit* — produit pour faire des produits
+|===
+
+[NOTE]
+====
+*Pistes d'ouverture* : à quoi ressemblerait une approche *méta-Scrum* ? +
+Qu'apporte la métamodélisation dans une démarche *DevOps* ?
+====
+
+[.notes]
+--
+Dans la pratique, le préfixe « méta » entraîne une confusion très fréquente : on mélange allègrement le *métamodèle d'un truc* (qui relève de M2) et le *méta-truc* lui-même (qui opère au niveau M3).
+
+Ainsi, le métamodèle d'un langage est la grammaire de ce langage, alors qu'un *métalangage* (comme BNF) sert à décrire des langages. Le métamodèle de processus modélise un ensemble d'un certain type de processus, tandis qu'un *méta-processus* décrit comment modéliser des processus. De même, un métamodèle d'outil représente l'ensemble des outils, là où un *méta-outil* est un outil servant à fabriquer d'autres outils ; et un métamodèle de produit modélise une famille de produits, alors qu'un *méta-produit* permet d'en concevoir.
+
+Cette distinction ouvre deux questions fécondes pour nos pratiques d'équipe : qu'est-ce que pourrait être une approche *méta-Scrum* — qui ne se contente pas d'appliquer un cadre, mais outille la définition et l'adaptation du processus lui-même — et qu'apporte concrètement la métamodélisation dans une démarche *DevOps* ?
 --

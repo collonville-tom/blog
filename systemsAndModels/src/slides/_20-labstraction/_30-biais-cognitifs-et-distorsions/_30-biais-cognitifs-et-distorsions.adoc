@@ -1,19 +1,94 @@
-=== Biais cognitifs, distorsions et pièges d'interprétation
+=== Biais cognitifs : le modèle déforme autant qu'il filtre
 
-// TODO: contenu du slide à consolider
+[literal]
+....
+  ┌───────────────────┐     ┌──────────────────────────────────┐     ┌──────────────┐
+  │  Situation brute  │────►│  Modèle mental / interprétation  │────►│   Réaction   │
+  │       (M0)        │     │  (pensées automatiques, filtres) │     │              │
+  └───────────────────┘     └──────────────────────────────────┘     └──────────────┘
+....
+
+_Modèle des Thérapies Cognitivo-Comportementales (Aaron Beck · Albert Ellis)._
+
+[IMPORTANT]
+====
+Ce n'est pas la situation brute *(M0)* qui déclenche la réaction, mais *l'interprétation* produite par notre modèle mental.
+====
+
+* *Dissonance cognitive* : face à des faits contradictoires, nos modèles mentaux *résistent* ou *se réajustent* difficilement.
 
 [.notes]
 --
-*Groupe 3 (Slide candidat) — Biais cognitifs, distorsions et pièges d'interprétation*
+Nos modèles mentaux ne se contentent pas de filtrer le réel pour le simplifier : ils le déforment également. Ce slide introduit ce glissement, des distorsions psychologiques aux paradoxes statistiques et aux biais du développeur.
 
-* _Intention_ : montrer que nos modèles mentaux filtrent mais aussi *déforment* le réel — des distorsions psychologiques aux paradoxes statistiques et aux biais du développeur.
-* _Concepts à évoquer_ :
-** *Modèle TCC (Aaron Beck / Albert Ellis) & distorsions cognitives -> pont avec les biais du développement* : en TCC, ce n'est pas la situation brute (M0) qui déclenche la réaction, mais l'*interprétation / le modèle mental* (pensées automatiques, filtres) :
-*** _Pensée tout-ou-rien (dichotomique)_ -> guerres de religion tech (monolithe vs microservices, « tout réécrire de zéro »).
-*** _Filtre mental & biais de confirmation_ -> ne retenir que ce qui valide son framework ou son architecture favorite.
-*** _Coûts irrécupérables (sunk cost) & rationalisation_ -> s'acharner sur une mauvaise abstraction déjà codée.
-*** _Biais d'optimisme / illusion de contrôle_ -> sous-estimation chronique de la complexité et des délais.
-** *Dissonance cognitive* (blog Models&Code) : comment nos modèles mentaux résistent ou se réajustent face à des faits contradictoires.
-** *Paradoxe de Simpson* (blog Models&Code) : biais statistique contre-intuitif où l'agrégation ou le découpage d'un même jeu de données inverse la conclusion (confusion corrélation/causalité par omission de facteurs de confusion — preuve concrète que le point de vue change la lecture du réel).
-** *Effet Rashomon* (en amont de la modélisation) : plusieurs témoins d'un même réel en donnent des lectures divergentes selon leur prisme.
+Dans le modèle des thérapies cognitivo-comportementales (TCC) porté par Aaron Beck et Albert Ellis, ce n'est pas la situation brute (notée M0) qui déclenche directement notre réaction émotionnelle ou comportementale, mais l'interprétation qu'en fait notre modèle mental, à travers des pensées automatiques et des filtres.
+
+À cette dynamique s'ajoute la dissonance cognitive : lorsque des faits viennent contredire un modèle solidement ancré, notre esprit cherche souvent à défendre le modèle existant plutôt qu'à le réajuster immédiatement.
+--
+
+=== Des distorsions cognitives aux biais du développeur
+
+[cols="2,3", options="header"]
+|===
+| Distorsion cognitive (TCC) | Biais correspondant en développement
+
+| *Pensée tout-ou-rien* _(dichotomique)_
+| Guerres de religion tech (monolithe vs microservices, « tout réécrire de zéro »)
+
+| *Filtre mental & biais de confirmation*
+| Ne retenir que ce qui valide son framework ou son architecture favorite
+
+| *Coûts irrécupérables* (_sunk cost_) & rationalisation
+| S'acharner sur une mauvaise abstraction déjà codée
+
+| *Biais d'optimisme* / illusion de contrôle
+| Sous-estimation chronique de la complexité et des délais
+|===
+
+[NOTE]
+====
+Identifier ces filtres permet de questionner ses propres modèles avant qu'ils ne figent une architecture ou un diagnostic.
+====
+
+[.notes]
+--
+Le pont entre les distorsions cognitives décrites en TCC et les biais quotidiens du développement logiciel est direct.
+
+La pensée tout-ou-rien, dite dichotomique, alimente les guerres de religion techniques : opposer frontalement monolithe et microservices, ou vouloir « tout réécrire de zéro » faute de nuance. Le filtre mental et le biais de confirmation nous poussent à ne retenir que les indices qui valident notre framework ou notre architecture favorite. Les coûts irrécupérables (_sunk cost_) mêlés à la rationalisation expliquent l'acharnement sur une mauvaise abstraction simplement parce qu'elle est déjà codée. Enfin, le biais d'optimisme et l'illusion de contrôle entraînent une sous-estimation chronique de la complexité réelle et des délais.
+--
+
+=== Quand la lecture du réel s'inverse : Simpson et Rashomon
+
+[cols="1a,1a", options="header"]
+|===
+| Paradoxe de Simpson | Effet Rashomon _(en amont de la modélisation)_
+
+| Biais statistique contre-intuitif : l'*agrégation* ou le *découpage* d'un même jeu de données *inverse la conclusion*.
+| Plusieurs témoins d'un même réel en donnent des *lectures divergentes* selon leur prisme.
+
+|
+[literal]
+....
+  Par sous-groupe :  A > B
+  Données agrégées : B > A
+....
+
+| Aucune déposition ne ment forcément : chaque observateur sélectionne et interprète une facette du fait.
+
+| Confusion *corrélation / causalité* par omission de facteurs de confusion.
+| Rappel clé : recueillir une seule parole avant de modéliser biaise tout le modèle.
+|===
+
+[TIP]
+====
+Preuve concrète que le *point de vue* et le *découpage* changent radicalement notre lecture du réel.
+====
+
+[.notes]
+--
+Deux phénomènes illustrent à quel point le point de vue modifie notre lecture d'une même réalité.
+
+Le paradoxe de Simpson est un biais statistique contre-intuitif : selon qu'on agrège ou qu'on découpe un même jeu de données en sous-groupes, la conclusion s'inverse complètement. Il naît d'une confusion entre corrélation et causalité, causée par l'omission de facteurs de confusion. C'est la preuve concrète que le choix du point de vue change la lecture du réel.
+
+En amont même de l'acte de modélisation, l'effet Rashomon rappelle que plusieurs témoins exposés à un même événement en donnent spontanément des récits divergents, chacun filtrant la scène selon son propre prisme. Prendre conscience de ces biais prépare directement la question des frontières et de la multiplicité des points de vue.
 --

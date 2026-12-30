@@ -1,17 +1,62 @@
-=== Automatique, schémas-blocs et automates à états
+=== Automatique et schémas-blocs : penser le système dynamique
 
-// TODO: contenu du slide à consolider
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+*Automates et schémas-blocs*
+
+* *Entrées* → *Système* → *Sorties*
+* *Fonction de transfert* : lien entre entrée et sortie
+
+|
+*Principes d'automatique*
+
+* *Boucle de rétroaction* (feedback / régulation)
+* *Stabilité* du système
+* *Comportement dynamique* dans le temps
+|===
+
+[TIP]
+====
+L'automatique offre à l'ingénieur un langage éprouvé pour décrire les systèmes dynamiques.
+====
 
 [.notes]
 --
-*Groupe 5 (Slide candidat) — Automatique, schémas-blocs et automates à états (le pont ingénierie & dev)*
+Ce slide relie la pensée systémique dynamique aux outils familiers de l'ingénieur et du développeur : l'automatique, les automates et UML. C'est le pont entre l'ingénierie et le développement.
 
-* _Intention_ : relier la pensée systémique dynamique aux outils familiers de l'ingénieur et du développeur (automatique, automates, UML).
-* _Concepts à évoquer_ :
-** _Automatique & systèmes dynamiques_ (reprendre les propriétés des systèmes dynamiques, réf. travaux de Jean-Marc) :
-*** *Automates et schémas-blocs* : entrées, sorties, fonctions de transfert.
-*** *Principes d'automatique* : boucles de rétroaction (feedback / régulation), stabilité et comportement dynamique.
-** _Pont direct vers le développement logiciel_ :
-*** *Pattern State & modélisation des comportements / features* : les langages sont des automates à états, et l'on peut vérifier ou superviser des comportements grâce à des automates.
-*** *UML : Diagramme d'activité vs Diagramme d'états* (blog Models&Code) : complémentarité entre flux de processus (activité) et états stables d'un système face aux événements/interactions (machines à états finis).
+En automatique, on représente un système par un schéma-bloc : des entrées, des sorties, et des fonctions de transfert qui décrivent comment les premières produisent les secondes.
+
+Les principes clés sont les boucles de rétroaction (feedback, régulation), qui permettent de corriger la sortie par rapport à une consigne, ainsi que la stabilité et le comportement dynamique : le système converge-t-il, oscille-t-il, diverge-t-il ?
+--
+
+=== Le pont vers le développement : automates à états et UML
+
+* *Pattern State* et modélisation des comportements / features
+* Les langages sont des *automates à états*
+* Des automates permettent de *vérifier* ou *superviser* des comportements
+
+[cols="1,2,2", options="header"]
+|===
+| UML | Ce qu'il décrit | Point de vue
+
+| *Diagramme d'activité*
+| Flux de processus
+| Enchaînement des actions
+
+| *Diagramme d'états*
+| États stables face aux événements et interactions
+| Machine à états finis
+|===
+
+[NOTE]
+====
+Les deux diagrammes sont *complémentaires*.
+====
+
+[.notes]
+--
+Le pont direct vers le développement logiciel passe par les automates à états. Le pattern State et la modélisation des comportements ou des features en sont l'illustration : les langages eux-mêmes sont des automates à états, et l'on peut vérifier ou superviser des comportements grâce à des automates.
+
+Côté UML, on oppose le diagramme d'activité et le diagramme d'états. Le premier décrit un flux de processus ; le second décrit les états stables d'un système face aux événements et aux interactions, c'est-à-dire une machine à états finis. Les deux sont complémentaires.
 --

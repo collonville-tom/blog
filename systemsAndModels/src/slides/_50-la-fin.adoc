@@ -8,12 +8,11 @@
 *Références & sources de la section*
 
 * George E. P. Box (« Tous les modèles sont faux, mais certains sont utiles »).
-* Eric Evans, _Domain-Driven Design_ (DDD, p. 95 & p. 111) ; *TOGAF* ; conception et analyse orientée objet.
+* Eric Evans, _Domain-Driven Design_ ; The Open Group, _TOGAF_ ; Grady Booch, _Object-Oriented Analysis and Design with Applications_.
 * Jean-Marie Favre (réingénierie permanente, descriptif vs prescriptif).
 * Donella Meadows, _Dancing with Systems_ & _Leverage Points_.
 * Felienne Hermans, _The Programmer's Brain_, *Hedy*, tableurs, _Programming is Writing is Programming_.
 * Marshall Rosenberg (CNV / OSBD) ; TCC & théorie des schémas (Piaget / Young).
-* Blog _Models&Code_ (`collonvillethomas.wordpress.com`) : Bottom-up vs Top-down, Pattern Strangler, _Nomika c'est fini…_ (ADR & Qualité), MIL-STD-498, ingénierie des exigences & _Spec Drift_.
 --
 
 include::_50-la-fin/_10-synthese-systeme-limite-intention/_10-synthese-systeme-limite-intention.adoc[]

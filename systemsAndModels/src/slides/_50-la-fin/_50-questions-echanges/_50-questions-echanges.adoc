@@ -1,11 +1,29 @@
 === Questions & échanges
 
-// TODO: contenu du slide à consolider
+[quote]
+____
+Le modèle n'est pas le système — +
+mais c'est ensemble que nous choisissons comment *danser avec lui*.
+____
+
+[cols="1a,1a,1a", frame=none, grid=none]
+|===
+| *1. Le réel* +
+Observer le système (_SUS_)
+| *2. La représentation* +
+Modéliser avec lucidité
+| *3. La posture* +
+Aligner, itérer, apprendre
+|===
+
+[NOTE]
+====
+*Place aux échanges* — vos questions, retours et expériences de terrain sont les bienvenus.
+====
 
 [.notes]
 --
-*Groupe 5 (Slide candidat — Clôture) — Questions & échanges*
+Pour conclure l'histoire de cette présentation, revenons au fil rouge qui nous a guidés d'un bout à l'autre : le système réel existe indépendamment de nos schémas et de notre code ; nos modèles ne sont jamais le système, mais des supports lucides et révisables pour mieux le comprendre et en débattre ; enfin, face à la complexité, notre rôle consiste autant à aligner des personnes et à soigner notre charge cognitive qu'à concevoir des architectures techniques.
 
-* _Intention_ : conclure l'histoire du talk et ouvrir la discussion avec la salle.
-* _Note de mise en forme_ : construire une histoire cohérente sur l'ensemble de la présentation ; prévoir un temps d'échanges / Questions.
+Place maintenant aux questions et aux échanges avec la salle : vos retours, vos désaccords et vos expériences de modélisation sur le terrain sont les bienvenus.
 --

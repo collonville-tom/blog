@@ -1,18 +1,118 @@
-=== Les métamodèles qui façonnent notre pensée
+=== Langages, outils et élargissement de la pensée
 
-// TODO: contenu du slide à consolider
+La notion de métamodèle (*M2*) dépasse largement le code : elle éclaire la cognition, nos relations et la co-évolution entre outil et pensée.
+
+* *Périmètre de représentativité* : nous ne concevons nos outils que dans ce que nos langages permettent de représenter.
+* *Changer de langage* : c'est ouvrir sa perception à de meilleures ou d'autres façons d'exprimer le réel.
+* *Outils porteurs de langages* : l'usage des outils diffuse des langages qui élargissent notre pensée.
+
+[IMPORTANT]
+====
+Ce n'est pas seulement l'intelligence qui crée l'outil : +
+c'est l'inverse — *c'est l'outil qui nous a rendus plus intelligents*.
+====
 
 [.notes]
 --
-*Groupe 6 (Slide candidat) — Les métamodèles qui façonnent notre pensée : Notional Machines, Schémas, CNV & Outils*
+En élargissant la notion de métamodèle (M2) hors de la seule ingénierie logicielle, on découvre un lien intime entre langages, outils et cognition. Nous ne concevons les outils que dans le périmètre de représentativité de nos langages : changer de langage ouvre donc notre perception à des manières différentes — et parfois meilleures — d'exprimer d'autres réalités.
 
-* _Intention_ : élargir la notion de métamodèle (M2) à la cognition, aux relations humaines et à la co-évolution outil/pensée.
-* _Concepts à évoquer_ :
-** *Langages, outils et élargissement de la pensée* :
-*** On ne conçoit les outils que dans le périmètre de représentativité de nos langages ; changer de langage ouvre sa perception à de meilleures ou différentes façons d'exprimer d'autres choses.
-*** L'usage des outils porte des langages qui nous permettent d'élargir notre pensée.
-*** *Lien causal outils / intelligence* : ce n'est pas seulement l'intelligence qui crée l'outil, c'est l'inverse — *c'est l'outil qui nous a rendus plus intelligents*.
-** *Notional Machines (Felienne Hermans, `The Programmer's Brain`)* : une *machine notionnelle* est le modèle conceptuel abstrait (« ordinateur mental » : pile d'appels, mémoire, références, GC…) qui explique comment un langage exécute réellement du code. C'est le *métamodèle mental (M2)* du langage : sans bonne _notional machine_, le développeur bâtit des modèles mentaux (M1) faux de l'exécution.
-** *Théorie des schémas (Jean Piaget / Frederic Bartlett / Jeffrey Young) comme métamodèles mentaux (M2)* : un *schéma cognitif* n'est pas une pensée ponctuelle (M1), mais une structure profonde et durable (M2) qui filtre la perception et génère nos pensées automatiques. Face au réel, nous tendons d'abord à *assimiler* les faits dans notre schéma existant plutôt qu'à *accommoder* (refactorer notre métamodèle !). En dev : nos schémas hérités (réflexes d'une stack, d'un paradigme ou d'une ancienne entreprise) conditionnent notre modélisation — patcher M1 sans questionner M2 ne règle pas le problème.
-** *Exemple hors informatique — la CNV (OSBD)* : le cadre `Observation · Sentiment · Besoin · Demande` agit comme un *métamodèle / grammaire relationnelle (M2)* permettant de reformuler un vécu réel (M0) en un message structuré (M1) — preuve concrète que changer de grammaire transforme notre façon de percevoir et de résoudre un conflit.
+De même, l'usage des outils porte des langages qui nous permettent d'élargir notre pensée. Le lien causal est souvent inversé par rapport à l'intuition : ce n'est pas seulement l'intelligence qui crée l'outil, c'est l'inverse — c'est l'outil qui nous a rendus plus intelligents.
+--
+
+=== Les Notional Machines : notre ordinateur mental (M2)
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+Une *machine notionnelle* _(notional machine)_ est le modèle conceptuel abstrait — l'« ordinateur mental » — qui explique comment un langage exécute réellement du code :
+
+* Pile d'appels
+* Mémoire et références
+* Ramasse-miettes (_GC_)…
+
+|
+....
+[ M2 ]  Notional Machine
+        (règles d'exécution du langage)
+                ↓  façonne
+[ M1 ]  Modèle mental
+        (trace d'exécution d'un code)
+....
+|===
+
+_Felienne Hermans, The Programmer's Brain._
+
+[WARNING]
+====
+Sans *notional machine* (M2) juste, le développeur bâtit des modèles mentaux (M1) faux de l'exécution.
+====
+
+[.notes]
+--
+Dans _The Programmer's Brain_, Felienne Hermans décrit les _notional machines_ (machines notionnelles). Une machine notionnelle est le modèle conceptuel abstrait — une sorte d'« ordinateur mental » comprenant la pile d'appels, la mémoire, les références ou encore le ramasse-miettes — qui explique comment un langage exécute réellement du code.
+
+Elle joue exactement le rôle de *métamodèle mental (M2)* du langage. Sans une bonne _notional machine_, le développeur construit inévitablement des modèles mentaux (M1) erronés de ce qui se passe à l'exécution.
+--
+
+=== La théorie des schémas : assimiler ou accommoder
+
+_Jean Piaget · Frederic Bartlett · Jeffrey Young_
+
+[cols="1,2,2", options="header"]
+|===
+| Dimension | Niveau M1 (ponctuel) | Niveau M2 (structurel)
+
+| *En cognition*
+| Une pensée ponctuelle
+| Un *schéma cognitif* profond et durable qui filtre la perception et génère nos pensées automatiques
+
+| *Face au réel*
+| *Assimiler* : faire entrer les faits dans le schéma existant
+| *Accommoder* : refactorer le métamodèle lui-même
+|===
+
+[TIP]
+====
+En développement, nos schémas hérités (réflexes d'une stack, d'un paradigme ou d'une ancienne entreprise) conditionnent notre modélisation. +
+*Patcher M1 sans questionner M2 ne règle pas le problème.*
+====
+
+[.notes]
+--
+La théorie des schémas, portée par Jean Piaget, Frederic Bartlett et Jeffrey Young, offre un parallèle saisissant avec la hiérarchie M1/M2. Un *schéma cognitif* n'est pas une simple pensée ponctuelle (M1), mais une structure profonde et durable (M2) qui filtre notre perception et génère nos pensées automatiques.
+
+Face au réel, notre réflexe spontané consiste d'abord à *assimiler* les faits dans notre schéma existant plutôt qu'à *accommoder*, c'est-à-dire à refactorer notre métamodèle. En développement logiciel, les réflexes hérités d'une stack, d'un paradigme ou d'une ancienne entreprise orientent silencieusement notre modélisation : corriger M1 par petites touches sans jamais questionner M2 ne résout pas la cause profonde.
+--
+
+=== Changer de grammaire hors du code : la CNV (OSBD)
+
+La Communication Non Violente (*OSBD*) fournit un *métamodèle relationnel* concret :
+
+[cols="1,2,2", options="header"]
+|===
+| Niveau | Dans la CNV (OSBD) | Rôle
+
+| *M0*
+| Vécu réel et brut
+| Situation traversée, tension ou conflit
+
+| *M2*
+| *Observation · Sentiment · Besoin · Demande*
+| Grammaire relationnelle (métamodèle)
+
+| *M1*
+| Message structuré et exprimé
+| Instance formulée grâce au cadre OSBD
+|===
+
+[NOTE]
+====
+Changer de grammaire transforme concrètement notre façon de *percevoir* et de *résoudre* un conflit.
+====
+
+[.notes]
+--
+Pour montrer que cette logique s'applique bien au-delà de l'informatique, prenons l'exemple de la Communication Non Violente (CNV) et de son cadre *OSBD* : `Observation · Sentiment · Besoin · Demande`.
+
+Ce cadre agit comme un véritable *métamodèle*, une grammaire relationnelle (M2), qui permet de reformuler un vécu réel (M0) en un message structuré (M1). C'est une preuve concrète que changer de grammaire transforme notre façon de percevoir et de résoudre un conflit.
 --

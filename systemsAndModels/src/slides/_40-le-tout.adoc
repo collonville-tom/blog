@@ -11,7 +11,6 @@
 * Felienne Hermans, _The Programmer's Brain_ (2021) ; travaux sur les tableurs ; Felienne Hermans & Marlies Aldewereld, _Programming is Writing is Programming_.
 * Donella Meadows, _Leverage Points_ (levier #1) ; _Systemic Design_.
 * Marshall Rosenberg (CNV / OSBD) ; TCC (SECCA) ; Jean Piaget / Jeffrey Young (théorie des schémas).
-* Blog _Models&Code_ (`collonvillethomas.wordpress.com`) : _L'usage des LLMs : l'intelligence et l'outil_ (déc. 2026), MIL-STD-498 / ingénierie des exigences / OpenSpec.
 --
 
 include::_40-le-tout/_10-everything-is-a-model/_10-everything-is-a-model.adoc[]

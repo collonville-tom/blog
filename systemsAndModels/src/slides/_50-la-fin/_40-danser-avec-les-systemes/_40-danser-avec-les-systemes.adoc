@@ -1,23 +1,137 @@
 === Posture : « Danser avec les systèmes »
 
-// TODO: contenu du slide à consolider
+[quote, Donella Meadows]
+____
+On ne contrôle pas un système complexe, on danse avec lui.
+____
+
+Face à des systèmes *non linéaires et imprévisibles*, l'illusion du contrôle mécanique échoue : place à une posture *systémique et itérative* (_systémique + Design Thinking_).
+
+[cols="2,3", options="header"]
+|===
+| Attitude | En pratique
+
+| *Observer le rythme*
+| Comprendre l'existant avant d'intervenir ou de prescrire
+
+| *Rester humble*
+| Traiter ses modèles mentaux comme des hypothèses révisables
+
+| *Protéger les flux d'information*
+| Observabilité · transparence des décisions et des trade-offs
+
+| *Viser l'important*
+| Ne pas privilégier le seul quantifiable (_Seeking the Wrong Goal_)
+
+| *Élargir l'horizon temporel*
+| Éviter les correctifs court-terme (_Shifting the Burden_) · penser cycle de vie
+|===
 
 [.notes]
 --
-*Groupe 4 (Slide candidat — Posture) — « Danser avec les systèmes » : dimension systémique, humaine et cognitive*
+La posture d'architecte à fort impact ne repose pas uniquement sur l'expertise technique : elle combine pensée systémique, alignement humain et hygiène cognitive. Pour ouvrir cette partie, appuyons-nous sur Donella Meadows, qui rappelle qu'on ne contrôle pas un système complexe, mais que l'on danse avec lui. Face à des systèmes non linéaires et imprévisibles, l'illusion du contrôle mécanique échoue. Il faut donc adopter une posture à la fois systémique et itérative, nourrie par le Design Thinking.
 
-* _Intention_ : montrer que la posture d'architecte à fort impact combine pensée systémique, alignement humain et hygiène cognitive.
-* _Concepts à évoquer (Donella Meadows, Felienne Hermans, CNV, TCC / Schémas)_ :
-** *On ne contrôle pas un système complexe, on danse avec lui (Donella Meadows)* : face à des systèmes non linéaires et imprévisibles, l'illusion du contrôle mécanique échoue — adopter une posture systémique et itérative (systémique + Design Thinking) :
-*** *Observer le rythme du système avant d'intervenir* (comprendre l'existant avant de prescrire).
-*** *Rester humble et traiter ses modèles mentaux comme des hypothèses* révisables face au réel.
-*** *Honorer et protéger les flux d'information* (observabilité, transparence des décisions et des trade-offs).
-*** *Se soucier de ce qui est important, pas uniquement de ce qui est facilement quantifiable* (éviter _Seeking the Wrong Goal_).
-*** *Élargir les horizons temporels et de pensée* (éviter les correctifs court-terme addictifs — _Shifting the Burden_ — et penser maintenabilité / cycle de vie).
-*** *Agir sur les bons points de levier* : dépasser les paramètres (#12) pour agir sur les *flux d'information* (#6), les *règles / contrats* (#5), les *objectifs* (#3) et les *paradigmes partagés* (#2).
-** *Dimension humaine, cognitive & pédagogique* :
-*** *Aligner des humains aux modèles mentaux divergents (CNV / OSBD)* : le métier d'architecte est autant relationnel que technique — séparer faits observables, besoins des parties prenantes et décisions négociables.
-*** *Méta-cognition & hygiène cognitive (TCC / théorie des schémas)* : identifier ses propres *schémas cognitifs* et biais de développement (pensée dichotomique, biais de confirmation, _sunk cost_) — accepter de refactorer ses propres schémas mentaux (*accommodation*) avant de vouloir refactorer le SI.
-*** *Réduire la charge cognitive extrinsèque (`The Programmer's Brain`, Felienne Hermans)* : une architecture lisible, un vocabulaire partagé et des abstractions bien découpées optimisent le *chunking* et protègent la mémoire de travail des équipes (onboarding, maintenabilité, qualité durable).
-*** *Échafaudage progressif & respect des modèles métier (Hedy / Tableurs / `Programming is Writing`)* : ne jamais mépriser les modèles « informels » du métier (comme un tableur critique) et adapter progressivement son niveau de formalisme et de langage à ses interlocuteurs.
+Concrètement, cette danse commence par l'observation : prendre le temps d'écouter le rythme du système et de comprendre l'existant avant de prescrire la moindre solution. Elle exige ensuite de rester humble, en considérant nos propres modèles mentaux non comme des certitudes, mais comme des hypothèses toujours révisables face au réel.
+
+Elle suppose aussi d'honorer et de protéger les flux d'information, grâce à l'observabilité et à la transparence sur les décisions comme sur les compromis (_trade-offs_). Deux pièges classiques guettent alors nos équipes : d'abord, se concentrer uniquement sur ce qui est facilement quantifiable au détriment de ce qui compte vraiment (_Seeking the Wrong Goal_) ; ensuite, céder aux correctifs court-terme addictifs (_Shifting the Burden_) au lieu d'élargir notre horizon temporel vers la maintenabilité et le cycle de vie complet.
+--
+
+=== Agir sur les bons points de levier
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+....
+#12  Paramètres           (faible)
+       ↓  levier croissant
+#6   Flux d'information
+#5   Règles / contrats
+#3   Objectifs
+#2   Paradigmes partagés  (fort)
+....
+
+_Sélection de points de levier — Donella Meadows._
+
+|
+* *Dépasser les paramètres (#12)* : régler une valeur ne change pas la structure.
+* *Flux d'information (#6)* : rendre visibles décisions et boucles de retour.
+* *Règles & contrats (#5)* : encadrer les interactions.
+* *Objectifs (#3)* : aligner la finalité réelle du système.
+* *Paradigmes partagés (#2)* : le levier le plus profond — et le plus humain.
+|===
+
+[NOTE]
+====
+Plus on remonte l'échelle de levier, moins l'enjeu est purement technique et plus il devient *collectif et cognitif*.
+====
+
+[.notes]
+--
+Danser avec un système signifie aussi choisir où intervenir. Donella Meadows a proposé une échelle de points de levier qui nous invite à dépasser les paramètres (#12) : ajuster une variable ou un réglage local produit rarement une transformation durable.
+
+Les leviers véritablement structurants se situent plus haut dans la hiérarchie : renforcer les flux d'information (#6) pour que chacun perçoive les effets de ses décisions, faire évoluer les règles et les contrats (#5) qui encadrent les interactions, clarifier les objectifs (#3) qui orientent réellement le système, et enfin travailler sur les paradigmes partagés (#2).
+
+À mesure que l'on remonte cette échelle, la nature du travail change : il ne s'agit plus seulement de manipuler du code ou des composants, mais d'accompagner des personnes, des croyances et des représentations communes.
+--
+
+=== Alignement humain & hygiène cognitive
+
+[cols="1a,1a", options="header"]
+|===
+| Aligner les équipes (CNV / OSBD) | S'aligner soi-même (TCC / Schémas)
+
+| Un métier autant *relationnel que technique*, face à des *modèles mentaux divergents*
+| Pratiquer la *méta-cognition* en repérant ses propres *schémas cognitifs*
+
+| Séparer *faits observables*, *besoins* des parties prenantes et *décisions négociables*
+| Déjouer ses *biais de développement* : pensée dichotomique · biais de confirmation · _sunk cost_
+|===
+
+[IMPORTANT]
+====
+Accepter de refactorer ses propres schémas mentaux (*accommodation*) avant de vouloir refactorer le SI.
+====
+
+[.notes]
+--
+Le métier d'architecte est tout autant relationnel que technique : son quotidien consiste à aligner des humains qui portent des modèles mentaux divergents. La Communication Non Violente (CNV) et sa démarche OSBD offrent ici un cadre précieux pour dépasser les débats de posture. En séparant clairement les faits observables, les besoins des différentes parties prenantes et les décisions négociables, la discussion redevient collaborative et constructive.
+
+Mais ce travail d'hygiène commence par soi-même. La méta-cognition, éclairée par les TCC et la théorie des schémas, nous aide à identifier nos propres schémas cognitifs ainsi que les biais de développement récurrents : pensée dichotomique, biais de confirmation ou encore coûts irrécupérables (_sunk cost_). Avant même de vouloir refactorer le système d'information, il faut accepter le travail d'__accommodation__, c'est-à-dire accepter de refactorer ses propres schémas mentaux.
+--
+
+=== Charge cognitive & respect des modèles métier
+
+[cols="1a,1a", options="header"]
+|===
+| Préserver la mémoire de travail | Échafaudage progressif
+
+|
+* Réduire la *charge cognitive extrinsèque*
+* Architecture lisible et vocabulaire partagé
+* Abstractions bien découpées → meilleur *chunking*
+* Onboarding · maintenabilité · qualité durable
+
+_Felienne Hermans — The Programmer's Brain_
+
+|
+* Ne jamais mépriser les modèles « informels » du métier
+* Respecter l'existant (ex. un *tableur critique*)
+* Adapter progressivement son niveau de *formalisme*
+* Ajuster son *langage* à chaque interlocuteur
+
+_Felienne Hermans — Hedy · Tableurs · Programming is Writing_
+|===
+
+[TIP]
+====
+La posture d'architecte à fort impact conjugue *pensée systémique*, *alignement humain* et *hygiène cognitive*.
+====
+
+[.notes]
+--
+La dimension cognitive et pédagogique complète cette posture, comme le montrent les travaux de Felienne Hermans. Dans _The Programmer's Brain_, elle souligne l'importance de réduire la charge cognitive extrinsèque : une architecture lisible, un vocabulaire partagé et des abstractions bien découpées optimisent le _chunking_ et protègent la mémoire de travail des équipes. Les bénéfices sont directs sur l'onboarding, la maintenabilité et la qualité durable du système.
+
+Cette même exigence vaut dans nos échanges avec le métier, dans l'esprit de Hedy, de ses travaux sur les tableurs et de sa conférence _Programming is Writing_. Il ne faut jamais mépriser les modèles « informels » créés par les équipes métier, comme un tableur devenu critique : ils portent une connaissance réelle du domaine. Adopter un échafaudage progressif consiste à respecter ces représentations et à adapter par étapes notre niveau de formalisme et de langage à nos interlocuteurs.
+
+En somme, danser avec les systèmes, c'est réunir dans une même posture la pensée systémique, l'alignement humain et l'hygiène cognitive.
 --

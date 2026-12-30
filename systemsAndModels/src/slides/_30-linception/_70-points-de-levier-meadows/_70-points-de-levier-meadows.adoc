@@ -1,19 +1,121 @@
 === Monter aux niveaux méta pour agir : les 12 points de levier
 
-// TODO: contenu du slide à consolider
+Monter dans la pyramide (*M0 → M3*) revient à augmenter notre puissance d'action sur un système :
+
+....
+^  [ M2–M3 ]  LEVIERS PUISSANTS
+|             #5 Règles · #4 Auto-org. · #3 Buts · #2 Paradigmes
+|
+|  [ Dyn.  ]  LEVIERS INTERMÉDIAIRES
+|             #9 Délais · #8/#7 Boucles · #6 Flux d'info.
+|
+|  [ M0–M1 ]  LEVIERS FAIBLES
+|             #12 Paramètres · #11 Tampons · #10 Stocks/flux
++--------------------------------------------------------------->
+                                             Durabilité / Impact
+....
+
+_Donella Meadows, Leverage Points: Places to Intervene in a System (1997/1999)._
+
+[NOTE]
+====
+Plus un levier est haut dans les niveaux méta, plus son effet est *durable* — et plus il rencontre de *résistance*.
+====
 
 [.notes]
 --
-*Groupe 7 (Slide candidat) — Monter aux niveaux méta pour agir : les 12 points de levier de Donella Meadows*
+Dans _Leverage Points: Places to Intervene in a System_ (1997/1999), Donella Meadows propose une échelle des lieux d'intervention sur un système. Relier cette échelle à la pyramide M0 → M3 met en lumière une loi forte : plus nous montons vers les niveaux méta, plus notre capacité à transformer durablement le système grandit — mais plus la résistance au changement augmente.
+--
 
-* _Intention_ : relier la montée dans la pyramide (M0 -> M3) à la puissance d'action sur un système, et expliquer pourquoi les changements de niveau méta sont à la fois les plus durables et les plus résistants.
-* _Concepts à évoquer (Donella Meadows, `Leverage Points: Places to Intervene in a System`, 1997/1999)_ :
-** *Leviers faibles (paramètres / M0–M1)* : #12 Constantes et paramètres (chiffres, seuils, quotas), #11 Tampons (_buffers_), #10 Structure matérielle des stocks et flux.
-** *Leviers intermédiaires (dynamique & information)* : #9 Délais, #8 Boucles de rétroaction négatives, #7 Boucles positives, #6 *Flux d'information* (qui a accès à quelle donnée et quand).
-** *Leviers puissants (niveaux méta — règles, structure, finalité, paradigmes)* :
-*** #5 *Règles du système* (contraintes, incitations, contrats — analogue d'un *métamodèle* / d'une grammaire).
-*** #4 *Pouvoir d'auto-organisation* (capacité à ajouter, modifier ou faire évoluer les règles et la structure elles-mêmes).
-*** #3 *Objectifs / Buts* du système (changer la finalité réoriente tout le reste).
-*** #2 *Paradigmes* : la vision du monde / le cadre mental partagé dont découlent les buts, les règles et la structure (analogue du *méta-métamodèle* / de l'ontologie culturelle).
-** *Le paradoxe de Meadows* : nous intervenons presque toujours sur les leviers faibles (#12 paramètres) parce qu'ils sont faciles à ajuster, alors que les leviers de niveau méta (règles, objectifs, paradigmes) produisent les transformations durables — mais suscitent la plus forte résistance.
+=== Leviers faibles et intermédiaires (#12 à #6)
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+*Leviers faibles — paramètres (M0–M1)*
+
+[cols="1,3", options="header"]
+!===
+! # ! Levier
+! *#12* ! Constantes et paramètres (chiffres, seuils, quotas)
+! *#11* ! Tampons (_buffers_)
+! *#10* ! Structure matérielle des stocks et flux
+!===
+
+|
+*Leviers intermédiaires — dynamique & information*
+
+[cols="1,3", options="header"]
+!===
+! # ! Levier
+! *#9* ! Délais
+! *#8* ! Boucles de rétroaction négatives
+! *#7* ! Boucles de rétroaction positives
+! *#6* ! *Flux d'information* (qui accède à quelle donnée, et quand)
+!===
+|===
+
+[TIP]
+====
+Ajuster un quota (#12) produit un effet immédiat et rassurant, mais ne modifie ni les boucles ni la circulation de l'information (#6).
+====
+
+[.notes]
+--
+Au bas de l'échelle se trouvent les leviers faibles, ancrés dans les paramètres et la matérialité (M0–M1) : le levier #12 regroupe les constantes et paramètres (chiffres, seuils, quotas), le #11 les tampons (_buffers_), et le #10 la structure matérielle des stocks et des flux.
+
+Au milieu se situent les leviers intermédiaires liés à la dynamique et à l'information : le #9 concerne les délais, le #8 les boucles de rétroaction négatives, le #7 les boucles positives, et le #6 les flux d'information — c'est-à-dire qui a accès à quelle donnée, et à quel moment.
+--
+
+=== Leviers puissants (#5 à #2) : agir aux niveaux méta
+
+[cols="1,2,3,2", options="header"]
+|===
+| # | Levier | Portée sur le système | Analogie méta
+
+| *#5*
+| *Règles du système*
+| Contraintes, incitations, contrats
+| *Métamodèle* / grammaire
+
+| *#4*
+| *Pouvoir d'auto-organisation*
+| Ajouter, modifier ou faire évoluer les règles et la structure elles-mêmes
+| Évolution du métamodèle
+
+| *#3*
+| *Objectifs / Buts*
+| Changer la finalité réoriente tout le reste
+| Finalité du système
+
+| *#2*
+| *Paradigmes*
+| Vision du monde et cadre mental partagé dont découlent buts, règles et structure
+| *Méta-métamodèle* / ontologie culturelle
+|===
+
+[.notes]
+--
+Tout en haut se trouvent les leviers puissants, directement ancrés dans les niveaux méta. Le levier #5 recouvre les règles du système (contraintes, incitations, contrats), véritable analogue d'un métamodèle ou d'une grammaire. Le levier #4 correspond au pouvoir d'auto-organisation : la capacité à ajouter, modifier ou faire évoluer les règles et la structure elles-mêmes.
+
+Le levier #3 touche aux objectifs et aux buts du système : changer la finalité réoriente l'ensemble. Enfin, le levier #2 porte sur les paradigmes, c'est-à-dire la vision du monde et le cadre mental partagé dont découlent les buts, les règles et la structure — l'analogue du méta-métamodèle ou d'une ontologie culturelle. (Pour être complet, Donella Meadows place en #1 la capacité à transcender les paradigmes eux-mêmes.)
+--
+
+=== Le paradoxe de Meadows — cap sur « Le Tout »
+
+[WARNING]
+====
+*Le paradoxe de Meadows* +
+Nous intervenons presque toujours sur les leviers faibles (*#12 paramètres*) parce qu'ils sont *faciles à ajuster*, alors que les leviers de niveau méta (*règles, objectifs, paradigmes*) produisent les transformations *durables* — mais suscitent la plus forte *résistance*.
+====
+
+[quote, Transition — Vers la section 4 : « Le Tout »]
+Comprendre les niveaux méta permet d'agir sur la structure profonde. +
+Reste maintenant à prendre du recul pour embrasser l'ensemble : *comment tenir ensemble le système, ses modèles et ses métamodèles dans « Le Tout » ?*
+
+[.notes]
+--
+Le paradoxe formulé par Donella Meadows résume toute la difficulté du changement : nous intervenons presque toujours sur les leviers faibles, comme le #12 (les paramètres), simplement parce qu'ils sont faciles à ajuster. À l'inverse, les leviers de niveau méta — les règles, les objectifs et les paradigmes — engendrent les transformations les plus durables, mais provoquent aussi la résistance la plus forte.
+
+Après avoir exploré le réel, la modélisation et cette plongée vertigineuse dans les niveaux méta, il est temps de refermer la parenthèse de l'inception pour passer à la quatrième section : *« Le Tout »*, où nous remettrons l'ensemble en perspective.
 --

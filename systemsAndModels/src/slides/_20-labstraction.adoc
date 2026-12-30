@@ -13,7 +13,6 @@
 * Philippe Kruchten (_4+1 Views_) ; John Zachman ; MIL-STD-498.
 * Jean Bézivin ; Jeff Rothenberg ; Jean-Marie Favre (_Towards a Basic Theory to Model MDE_, 2004 ; _Episode I: Stories of The Fidus Papyrus and of The Solarus_, Dagstuhl 2005 ; Horseshoe Model / Kazman / ADM).
 * Donella Meadows (_Thinking in Systems_) ; Peter Senge ; IDEO / Stanford d.school (Design Thinking) ; Design Council (Double Diamant).
-* Blog _Models&Code_ (`collonvillethomas.wordpress.com`) : dissonance cognitive, paradoxe de Simpson, UML/C4/Zachman, MIL-STD-498, ingénierie des exigences `[ie]`.
 * Captures de référence (anciennes notes) : `!Capture d’écran_2023-05-26_10-20-46.png`, `!Capture d’écran_2023-05-26_10-44-23.png`, `!Capture d’écran_2023-05-26_09-57-57.png`, `!Capture d’écran_2023-05-26_09-13-37.png`.
 --
 

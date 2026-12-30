@@ -1,14 +1,57 @@
-=== Levier suprême #1 & Design systémique : transcender les paradigmes
+=== Levier suprême #1 : transcender les paradigmes
 
-// TODO: contenu du slide à consolider
+[quote, Donella Meadows, Leverage Points]
+____
+Le point de levier le plus puissant consiste à ne rester attaché à aucun paradigme unique et à reconnaître qu'aucun paradigme n'est « vrai ».
+____
+
+* *Tout paradigme est un modèle* : partiel, situé, borné par une intention et un point de vue.
+* *Écho avec « Tout est modèle »* : nos méthodologies, nos cultures d'organisation et nos cadres de pensée sont eux-mêmes des *modèles* et des *métamodèles*.
+* *Liberté intellectuelle et d'ingénierie* : les comparer, les questionner et savoir en changer plutôt que les subir.
 
 [.notes]
 --
-*Groupe 5 (Slide candidat) — Levier suprême #1 de Meadows & Design systémique : transcender les paradigmes*
+Tout au sommet de l'échelle des 12 points de levier de Donella Meadows se trouve le levier suprême #1 : le pouvoir de transcender les paradigmes. Si le levier #2 consiste à changer de paradigme, le levier #1 va un cran plus loin : il consiste à ne rester prisonnier d'aucun paradigme unique, en reconnaissant qu'aucun n'est « vrai » dans l'absolu — tous ne sont que des modèles partiels et limités.
 
-* _Intention_ : conclure la montée en altitude en montrant que la plus grande liberté intellectuelle (et d'ingénierie) consiste à savoir sortir de ses propres paradigmes pour transformer des écosystèmes entiers.
-* _Concepts à évoquer_ :
-** *Levier suprême #1 — Transcender les paradigmes (Donella Meadows)* : la capacité à ne rester attaché à aucun paradigme unique et à reconnaître qu'*aucun paradigme n'est « vrai »* — tous ne sont que des modèles partiels et limités.
-** *Écho avec « Tout est modèle »* : nos paradigmes, nos méthodologies, nos cultures d'organisation et nos cadres de pensée sont eux-mêmes des modèles / métamodèles que l'on peut questionner, comparer et faire évoluer.
-** *Design systémique (Systemic Design)* : combiner la *pensée systémique* (vision globale, émergence, boucles de rétroaction, effets de second ordre) et le *Design Thinking* (empathie, prototypage itératif, co-conception) pour transformer des écosystèmes entiers plutôt que des artefacts isolés.
+C'est l'aboutissement logique de « Tout est modèle ». Nos paradigmes techniques, nos méthodologies (cycle en V, Agilité, DevOps, DDD, MDE), nos cultures d'entreprise et nos cadres de pensée ne sont pas des lois de la nature : ce sont des modèles et des métamodèles que l'on peut examiner, comparer, hybrider et faire évoluer lorsque le réel l'exige.
+--
+
+=== Design systémique & cap sur « La Fin »
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+[literal]
+....
+  Pensée systémique
+  (vision globale · émergence ·
+   boucles · effets de 2nd ordre)
+                +
+         Design Thinking
+  (empathie · prototypage itératif ·
+          co-conception)
+                ↓
+       DESIGN SYSTÉMIQUE
+   Transformer des écosystèmes
+   plutôt que des artefacts isolés
+....
+
+|
+* *Pensée systémique* : voir les interconnexions, l'émergence, les boucles de rétroaction et les effets de second ordre.
+* *Design Thinking* : ancrer l'action dans l'empathie, le prototypage itératif et la co-conception.
+* *Ambition* : transformer des *écosystèmes entiers*, pas seulement des composants isolés.
+|===
+
+[TIP]
+====
+Du *Réel* au *Tout*, nous avons parcouru toute l'échelle des modèles. Place à la section 5, « *La Fin* » : synthèse des concepts et ouverture sur le métier d'architecte.
+====
+
+[.notes]
+--
+Pour transformer concrètement des organisations ou des systèmes d'information complexes, le _Design systémique_ (_Systemic Design_) marie deux forces complémentaires : la pensée systémique — qui apporte la vision globale, la prise en compte de l'émergence, des boucles de rétroaction et des effets de second ordre — et le _Design Thinking_ — qui ancre la démarche dans l'empathie, le prototypage itératif et la co-conception avec les acteurs concernés.
+
+L'enjeu n'est plus d'optimiser un artefact isolé dans son coin, mais d'agir lucidement sur des écosystèmes entiers.
+
+Cette montée en altitude referme la section « Le Tout ». Dans la dernière section, « La Fin », nous allons condenser l'ensemble du parcours en une synthèse mémorable, puis ancrer toute cette théorie dans la pratique et la posture concrète de l'architecte.
 --

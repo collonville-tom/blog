@@ -1,22 +1,101 @@
 === Nos limites cognitives : l'abstraction comme nécessité biologique
 
-// TODO: contenu du slide à consolider
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+[literal]
+....
+  ┌───────────────────────────┐
+  │                           │
+  │          7 ± 2            │
+  │                           │
+  │    Loi de George Miller   │
+  │    (mémoire de travail)   │
+  └───────────────────────────┘
+....
+
+_Capacité limitée de traitement simultané._
+
+|
+* L'abstraction n'est pas un luxe théorique.
+* C'est un mécanisme *indispensable* pour compenser les limites dures du cerveau humain.
+* Face à un système complexe non filtré, le cerveau du développeur « bogue ».
+|===
+
+[IMPORTANT]
+====
+Modéliser et abstraire répondent à une contrainte biologique avant d'être un choix méthodologique.
+====
 
 [.notes]
 --
-*Groupe 1 (Slide candidat) — Nos limites cognitives : pourquoi l'abstraction est une nécessité biologique*
+L'abstraction n'est pas un luxe réservé aux théoriciens ni une coquetterie d'architecte : c'est un mécanisme indispensable pour compenser les limites dures du cerveau humain, et tout particulièrement du cerveau du développeur.
 
-* _Intention_ : montrer que l'abstraction n'est pas un luxe théorique, mais un mécanisme indispensable pour compenser les limites dures du cerveau humain (et du cerveau du développeur).
-* _Concepts à évoquer_ :
-** *Loi de George Miller (`7 ± 2`)* : capacité limitée de notre mémoire de travail ; face à un système complexe, le cerveau humain « bogue ».
-** *The Programmer's Brain (Felienne Hermans, 2021) — les 3 mémoires & les 3 types de confusion* face au code :
-*** _Manque de connaissances (Long-Term Memory — LTM)_ : syntaxe, mots-clés ou idiomes du langage inconnus.
-*** _Manque d'informations (Short-Term Memory — STM, ~4 à 7 éléments)_ : noms ambigus, contexte éparpillé (écho direct à Miller).
-*** _Manque de puissance de calcul (Working Memory)_ : logique trop dense ou imbriquée pour être simulée mentalement d'un seul bloc.
-** *Charge cognitive (Cognitive Load — Hermans)* : distinguer la *charge intrinsèque* (complexité réelle du problème) de la *charge extrinsèque* (friction inutile liée à du code confus ou mal nommé) — abstraire et modéliser sert à alléger la charge extrinsèque.
-** *Chunking (Hermans)* : regrouper plusieurs éléments bruts en une seule unité mentale (idiome, design pattern, concept métier) pour dépasser la limite de la STM — le mécanisme cognitif même de l'abstraction.
-* _Exemples_ :
-** _Décalé_ : un pilote de ligne dans un cockpit en pleine tempête ne regarde pas les nuages dehors — il pilote aux *instruments* (altimètre, horizon artificiel), qui filtrent le réel pour le rendre pilotable.
-** _Dev_ : un architecte cloud face à un cluster Kubernetes de 5 000 pods observe un *dashboard Grafana* (représentation filtrée et agrégée) plutôt que 5 000 terminaux de logs.
-* _Visuel envisagé_ : « 7 ± 2 » (loi de Miller) en grand + filtrage par les instruments / 3 mémoires du développeur.
+La loi de George Miller rappelle que notre mémoire de travail ne manipule confortablement que `7 ± 2` éléments à la fois. Dès qu'on lui soumet un système complexe sans filtrage, le cerveau humain sature et « bogue ».
+
+Le visuel initialement envisagé met en avant ce « 7 ± 2 » de la loi de Miller en grand format, associé au principe de filtrage par les instruments et aux trois mémoires du développeur détaillées dans la diapositive suivante.
+--
+
+=== Les 3 mémoires du développeur et la charge cognitive
+
+[cols="2,2,3", options="header"]
+|===
+| Mémoire _(Hermans, 2021)_ | Type de confusion | Manifestation face au code
+
+| *Long-Term Memory (LTM)*
+| Manque de connaissances
+| Syntaxe, mots-clés ou idiomes du langage inconnus
+
+| *Short-Term Memory (STM)* (~4 à 7 éléments)
+| Manque d'informations
+| Noms ambigus, contexte éparpillé _(écho direct à Miller)_
+
+| *Working Memory*
+| Manque de puissance de calcul
+| Logique trop dense ou imbriquée pour être simulée mentalement d'un seul bloc
+|===
+
+[TIP]
+====
+*Charge cognitive* : distinguer la charge *intrinsèque* (complexité réelle du problème) de la charge *extrinsèque* (friction inutile liée à un code confus ou mal nommé). +
+*Chunking* : regrouper plusieurs éléments bruts en une seule unité mentale (idiome, _design pattern_, concept métier) pour dépasser la limite de la STM.
+====
+
+[.notes]
+--
+Dans _The Programmer's Brain_ (2021), Felienne Hermans distingue trois mémoires sollicitées lors de la lecture de code, et trois types de confusion correspondants. Un manque de connaissances renvoie à la mémoire à long terme (_Long-Term Memory_, LTM) : on ne connaît pas encore la syntaxe, les mots-clés ou les idiomes du langage. Un manque d'informations surcharge la mémoire à court terme (_Short-Term Memory_, STM, limitée à environ 4 à 7 éléments, en écho direct à la loi de Miller) : les noms sont ambigus et le contexte est éparpillé. Enfin, un manque de puissance de calcul sature la mémoire de travail (_Working Memory_) lorsque la logique est trop dense ou imbriquée pour être simulée mentalement d'un seul bloc.
+
+Hermans prolonge ce modèle avec la notion de charge cognitive (_Cognitive Load_), en séparant la charge intrinsèque (la complexité réelle du problème métier) de la charge extrinsèque (la friction inutile due à un code confus ou mal nommé). Abstraire et modéliser vise précisément à alléger cette charge extrinsèque. Le _chunking_ constitue le mécanisme cognitif même de l'abstraction : en regroupant plusieurs éléments bruts en une seule unité mentale — idiome, _design pattern_ ou concept métier —, nous dépassons la limite étroite de la mémoire à court terme.
+--
+
+=== Piloter aux instruments : cockpit et Kubernetes
+
+[literal]
+....
+  Réel brut (saturant)  ──►  Instruments / Agrégation  ──►  Représentation pilotable
+....
+
+[cols="1a,1a", options="header"]
+|===
+| Exemple décalé · Pilote de ligne | Exemple dev · Architecte cloud
+
+| Cockpit en pleine tempête : impossible de se repérer en regardant les nuages dehors.
+| Cluster Kubernetes de *5 000 pods* : impossible de suivre 5 000 terminaux de logs.
+
+| Il pilote aux *instruments* (altimètre, horizon artificiel), qui filtrent le réel pour le rendre pilotable.
+| Il observe un *dashboard Grafana* : une représentation filtrée et agrégée qui rend le système observable.
+|===
+
+[NOTE]
+====
+Un bon modèle cache volontairement des détails pour ramener le réel à portée de notre mémoire de travail.
+====
+
+[.notes]
+--
+Deux exemples illustrent concrètement ce filtrage protecteur.
+
+Côté décalé : un pilote de ligne pris dans une tempête ne regarde pas les nuages à l'extérieur pour maintenir son avion à l'horizontale. Il pilote aux instruments — altimètre, horizon artificiel —, qui filtrent la complexité du réel afin de le rendre pilotable.
+
+Côté développement et exploitation : un architecte cloud face à un cluster Kubernetes de 5 000 pods ne peut pas ouvrir 5 000 terminaux de logs en parallèle. Il observe un tableau de bord Grafana, c'est-à-dire une représentation filtrée et agrégée qui ramène le système à l'échelle de nos limites cognitives.
 --

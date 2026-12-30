@@ -1,23 +1,93 @@
-=== « Ça fait quoi un Solution Architect ? » : Design, DDD & Clean Modeling
+=== « Ça fait quoi un Solution Architect ? »
 
-// TODO: contenu du slide à consolider
+[cols="1a,1a", options="header"]
+|===
+| Archi = boîtes et flèches : *oui !* | Archi = boîtes et flèches : *non !*
+
+| Tracer des frontières, nommer les éléments et rendre visibles les flux pour penser ensemble.
+| Produire des schémas décoratifs déconnectés du système réel ou de l'ingénierie.
+
+| Représenter une intention, un point de vue et des décisions structurantes.
+| Réduire le métier d'architecte à un simple exercice graphique sans ancrage concret.
+|===
+
+[IMPORTANT]
+====
+Pourquoi parler de toute cette théorie de la modélisation ? +
+Parce qu'elle est au *cœur du métier* de _Solution Architect_ — et essentielle dans toute démarche d'ingénierie.
+====
 
 [.notes]
 --
-*Groupe 2 (Slide candidat — Ouverture métier) — « Ça fait quoi un Solution Architect ? » : Design, DDD & Clean Modeling*
+Tout ce parcours théorique répond à une question très concrète, souvent posée de manière directe : « Ça fait quoi un Solution Architect ? ». Comprendre ce que l'on fait quand on modélise est essentiel dans la démarche d'un architecte, mais aussi dans toute démarche d'ingénierie, car la modélisation est le cœur de notre métier.
 
-* _Intention_ : relier toute la théorie de la modélisation au quotidien de l'architecte en dépassant le cliché des boîtes et des flèches.
-* _Concepts à évoquer_ :
-** *Question fil rouge* : pourquoi parler de tout ça ? Pour introduire « *Ça fait quoi un Solution Architect ?* » — en quoi c'est essentiel dans la démarche d'un architecte (et dans toute démarche d'ingénierie). La modélisation est le cœur de notre métier.
-** *Cliché de l'architecte* : « Archi = faire des boîtes et des flèches : oui ! » / « Archi = faire des boîtes et des flèches : non ! »
-** *Bon design vs mauvais design (DDD)* :
-*** L'alternative à un bon design est un mauvais design ; le « pas de design » n'est jamais vrai.
-*** _Page 111 DDD_ : « pas de temps alors pas de design » amène quand même à un design — un mauvais design qui coûte plus cher que le temps prétendument économisé (coût supplémentaire).
-*** *Syndrome des systèmes jetables* : surconsommation des systèmes et construction « vite fait et jetable ».
-*** _Questions ouvertes de conception_ : la conception est-elle un mapping de l'espace des décisions sur l'espace des évaluations de ces décisions ? Comment décrit-on et code-t-on quelque chose que l'on ne souhaite *pas* avoir ?
-** *DDD, MDE, Clean Modeling & référentiels* :
-*** _Page 95 DDD_ : process de modélisation des _aggregates_ par l'analyse du cycle de vie.
-*** *MDE vs DDD* : réflexion sur la responsabilité du modèle de domaine entre expert tech et expert domaine.
-*** *Générique vs Clean Modeling* : faire du générique quand et pourquoi ? Pour du tech (framework, support) oui ; pour du fonctionnel, non ! -> *Clean Modeling*, c'est quoi ?
-*** Référentiels / pistes complémentaires : parties concernant *TOGAF* ; livre sur la conception et l'analyse orientée objet.
+Cette posture permet de dépasser le cliché habituel. Dire que l'architecture consiste à « faire des boîtes et des flèches » est à la fois vrai et faux : *oui*, lorsqu'il s'agit de rendre visibles les éléments, les interconnexions et les frontières d'un système pour partager une compréhension commune ; *non*, dès lors que l'on réduit le rôle à des dessins figés, coupés du réel et des décisions techniques.
+--
+
+=== Bon design, mauvais design & systèmes jetables
+
+[quote, Eric Evans, Domain-Driven Design]
+L'alternative à un bon design est un mauvais design ; le « pas de design » n'est jamais vrai.
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+* *Le mythe du temps économisé* : « pas de temps, alors pas de design » produit quand même un design — un *mauvais design*.
+* *Coût supplémentaire* : ce mauvais design finit par coûter plus cher que le temps prétendument gagné.
+* *Syndrome des systèmes jetables* : surconsommation de systèmes construits « vite fait et jetable ».
+
+|
+[NOTE]
+====
+*Deux repères de conception*
+
+* *Évaluer les décisions* : concevoir consiste à relier l'espace des décisions techniques à celui de leurs évaluations et compromis observables.
+* *Formuler les interdits* : ce que l'on ne souhaite *pas* avoir s'exprime et se vérifie par des invariants explicites (contraintes d'architecture, tests automatisés, garde-fous).
+====
+|===
+
+[.notes]
+--
+Comme le rappelle Eric Evans dans _Domain-Driven Design_, l'alternative à un bon design n'est jamais l'absence de design, mais un mauvais design. Croire que « pas de temps, donc pas de design » permet d'aller plus vite est une illusion : un design émerge malgré tout, et son coût supplémentaire dépasse le temps que l'on pensait avoir économisé.
+
+Cette fuite en avant nourrit ce que l'on peut appeler le *syndrome des systèmes jetables* : une surconsommation des systèmes, bâtis dans l'urgence selon une logique « vite fait et jetable ».
+
+Pour sortir de ce piège, deux repères guident la conception : d'une part, concevoir revient à relier explicitement l'espace des décisions techniques à celui de leurs évaluations et compromis observables ; d'autre part, ce que l'on ne souhaite *pas* voir apparaître dans le système ne se devine pas — il se formalise par des invariants explicites, des contraintes d'architecture vérifiées et des tests automatisés jouant le rôle de garde-fous.
+--
+
+=== DDD, MDE & Clean Modeling
+
+[cols="2,3,3", options="header"]
+|===
+| Axe | Question clé | Principe ou piste
+
+| *Aggregates (Eric Evans, DDD)*
+| Comment délimiter des agrégats cohérents ?
+| Processus de modélisation guidé par *l'analyse du cycle de vie*
+
+| *MDE vs DDD*
+| Qui porte la responsabilité du modèle de domaine ?
+| Co-responsabilité : *expert domaine* (sens métier) et *expert technique* (formalisme & outillage)
+
+| *Générique vs spécifique*
+| Faire du générique : quand et pourquoi ?
+| *Oui* pour le technique (framework, support) · *Non* pour le fonctionnel
+
+| *Clean Modeling*
+| Quelle discipline pour des modèles durables ?
+| Modèles sobres, lisibles, alignés sur une intention explicite et maintenables dans la durée
+|===
+
+[TIP]
+====
+*S'appuyer sur des cadres éprouvés* : DDD (Eric Evans), TOGAF (gouvernance d'architecture) ou la conception orientée objet (Grady Booch) sont des boîtes à outils complémentaires — jamais des dogmes.
+====
+
+[.notes]
+--
+Au croisement de _Domain-Driven Design_ (DDD), de l'ingénierie dirigée par les modèles (MDE) et de la pratique d'architecture, plusieurs principes structurent le travail quotidien. Chez Eric Evans (_Domain-Driven Design_), la délimitation des _aggregates_ passe d'abord par l'analyse de leur cycle de vie afin de préserver leur cohérence transactionnelle et métier. La confrontation entre *MDE et DDD* rappelle que le modèle de domaine relève d'une co-responsabilité : l'expert domaine porte le sens métier et le vocabulaire, tandis que l'expert technique garantit le formalisme, l'outillage et la soutenabilité.
+
+De même, la question du générique doit être tranchée avec lucidité : faire du générique a du sens pour des briques techniques — un framework ou des fonctions de support — mais pas pour du fonctionnel. L'ensemble rejoint une discipline de *Clean Modeling* : produire des modèles sobres, lisibles, strictement alignés sur une intention explicite et faciles à faire évoluer dans la durée.
+
+Enfin, les référentiels classiques — _DDD_ d'Eric Evans, _TOGAF_ pour la gouvernance d'architecture ou l'analyse et conception orientée objet de Grady Booch — gagnent à être utilisés comme des boîtes à outils complémentaires, choisies selon le contexte et jamais appliquées comme des dogmes.
 --

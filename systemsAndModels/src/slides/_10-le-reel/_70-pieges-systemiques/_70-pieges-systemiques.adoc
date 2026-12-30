@@ -1,19 +1,85 @@
-=== Les pièges systémiques & transition vers l'abstraction
+=== Les pièges systémiques (1/2) : quand le système résiste
 
-// TODO: contenu du slide à consolider
+[cols="1a,1a", options="header"]
+|===
+| Piège _(Meadows, ch. 5)_ | Symptôme
+
+| *Résistance aux politiques* +
+_Policy Resistance_
+| Des acteurs tirent en sens opposés et neutralisent les efforts de chacun
+
+| *Tragédie des communs*
+| L'intérêt individuel rationnel ruine la ressource partagée
+
+| *Dérive vers la médiocrité* +
+_Drift to Low Performance_
+| Les objectifs sont normalisés à la baisse, petit à petit
+|===
+
+[NOTE]
+====
+Pathologies récurrentes des systèmes complexes : tout développeur ou architecte les a déjà rencontrées.
+====
 
 [.notes]
 --
-*Groupe 7 (Slide candidat) — Les pièges systémiques & transition vers l'abstraction*
+Pour finir cette première section sur le réel, regardons les pathologies récurrentes des systèmes complexes. Elles parlent immédiatement à tout développeur ou architecte. Donella Meadows les nomme les _System Traps_, au chapitre 5 de _Thinking in Systems_.
 
-* _Intention_ : illustrer les pathologies récurrentes des systèmes complexes (qui parlent immédiatement à tout dev/architecte) et amener la nécessité d'abstraire / cartographier.
-* _Concepts à évoquer (System Traps — Meadows, ch. 5)_ :
-** *Résistance aux politiques (Policy Resistance)* : acteurs tirant en sens opposés, neutralisant les efforts.
-** *Tragédie des communs* : intérêt individuel rationnel conduisant à la ruine d'une ressource partagée.
-** *Dérive vers la médiocrité (Drift to Low Performance)* : normalisation progressive d'objectifs à la baisse.
-** *Déplacement du fardeau / Addiction (Shifting the Burden)* : recourir à un correctif symptomatique court terme qui affaiblit la capacité du système à se réparer sur le fond.
-** *Poursuite du mauvais objectif (Seeking the Wrong Goal)* & *Contournement des règles (Rule Beating)*.
-** *Escalade* (course aux armements) & *Succès au gagnant* (monopole).
-* _Transition vers la section 2 (« L'Abstraction »)_ :
-** *Cartographie systémique (Systems Mapping — Acaroglu)* : face à un réel aussi complexe, dynamique et piégeux, impossible de tout appréhender d'un bloc — nous avons besoin d'abstraire et de choisir un point de vue.
+La résistance aux politiques : plusieurs acteurs tirent dans des directions opposées, et leurs efforts se neutralisent. Pensez à deux équipes qui imposent des règles contradictoires sur un même service.
+
+La tragédie des communs : chacun agit de façon rationnelle pour lui-même, et la ressource partagée finit ruinée. Un cluster ou une base de données mutualisés en sont de bons exemples.
+
+La dérive vers la médiocrité : on accepte une baisse de performance, puis on s'en sert comme nouvelle référence. Les objectifs s'abaissent progressivement.
+--
+
+=== Les pièges systémiques (2/2) : les mauvaises incitations
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+* *Déplacement du fardeau* / Addiction +
+_Shifting the Burden_
+* *Poursuite du mauvais objectif* +
+_Seeking the Wrong Goal_
+* *Contournement des règles* +
+_Rule Beating_
+
+|
+* *Escalade* +
+_course aux armements_
+* *Succès au gagnant* +
+_monopole_
+|===
+
+[IMPORTANT]
+====
+Un correctif symptomatique à court terme peut affaiblir la capacité du système à se réparer sur le fond.
+====
+
+[.notes]
+--
+Le déplacement du fardeau, ou addiction : on recourt à un correctif symptomatique à court terme, qui soulage vite mais affaiblit la capacité du système à se réparer sur le fond. Le contournement par des rustines successives en est l'illustration classique.
+
+La poursuite du mauvais objectif : on optimise une mesure qui ne reflète pas le but réel. Le contournement des règles, ou _Rule Beating_, en découle souvent : les acteurs respectent la lettre de la règle sans son esprit.
+
+Enfin, l'escalade, ou course aux armements, où chaque camp surenchérit en réponse à l'autre. Et le succès au gagnant, où l'avantage initial se renforce jusqu'au monopole. Tous ces pièges sont décrits par Donella Meadows.
+--
+
+=== Du réel piégeux à l'abstraction
+
+[NOTE]
+====
+*Cartographie systémique* _(Systems Mapping — Leyla Acaroglu)_ : impossible de tout appréhender d'un bloc, il faut choisir un point de vue.
+====
+
+[TIP]
+====
+Face à un réel complexe, dynamique et piégeux, nous devons *abstraire* : c'est l'objet de la section 2, « L'Abstraction ».
+====
+
+[.notes]
+--
+Face à un réel aussi complexe, dynamique et rempli de pièges, il est impossible de tout appréhender d'un seul bloc. Nous avons besoin d'abstraire et de choisir un point de vue.
+
+C'est ce que propose la cartographie systémique, ou _Systems Mapping_, popularisée par Leyla Acaroglu : dessiner une carte du système pour en comprendre les boucles et les pièges. Cela nous amène à la section 2, « L'Abstraction ».
 --

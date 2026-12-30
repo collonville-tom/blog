@@ -1,18 +1,84 @@
-=== Complexité, émergence et limites intrinsèques
+=== Émergence : le tout n'est pas la somme des parties
 
-// TODO: contenu du slide à consolider
+[cols="1a,1a", options="header"]
+|===
+| Propriétés locales | Propriétés globales
+
+|
+* Comportement de chaque composant
+* Analysable isolément
+* Testable unitairement
+
+|
+* Nées des *interactions*
+* Différentes de celles des parties
+* Souvent *imprévisibles*
+|===
+
+[IMPORTANT]
+====
+Comprendre chaque composant ne suffit pas à prédire le comportement du système.
+====
+
+_Donella Meadows (Thinking in Systems) · Leyla Acaroglu._
 
 [.notes]
 --
-*Groupe 6 (Slide candidat) — Complexité, émergence et limites intrinsèques*
+Un système complexe possède des propriétés globales différentes de ses propriétés locales. Donella Meadows, dans _Thinking in Systems_, et Leyla Acaroglu insistent sur ce point : les comportements imprévisibles naissent des interactions entre les composants, et non des composants pris isolément.
 
-* _Intention_ : montrer pourquoi le réel devient très vite indomptable — l'émergence, l'explosion combinatoire et les problèmes pernicieux dépassent l'analyse locale.
-* _Concepts à évoquer_ :
-** _Émergence & propriétés locales vs globales_ (Meadows, Acaroglu) : un système complexe possède des propriétés globales différentes de ses propriétés locales, avec des comportements imprévisibles nés des interactions.
-** _Explosion combinatoire en informatique_ : certains types de structures rendent très vite les problèmes insolubles à résoudre (réf. image `!27933.png`).
-** _Problèmes pernicieux (Wicked Problems — Rittel & Webber)_ : problèmes complexes et mouvants sans formulation unique ni réponse « vraie/fausse », seulement des solutions « meilleures ou pires » — typiques des SI complexes.
-** _3 propriétés des systèmes sains (Meadows)_ :
-*** *Résilience* : absorber les chocs et rebondir.
-*** *Auto-organisation* : faire émerger de nouvelles structures.
-*** *Hiérarchie* : sous-systèmes imbriqués permettant de réduire la charge d'information.
+Autrement dit, l'analyse locale, aussi rigoureuse soit-elle, ne suffit pas : c'est l'émergence qui rend le réel très vite indomptable.
+--
+
+=== Explosion combinatoire et problèmes pernicieux
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+*Explosion combinatoire*
+
+* Certaines structures rendent les problèmes très vite insolubles
+* Le nombre de cas croît plus vite que notre capacité d'analyse
+
+|
+*Problèmes pernicieux (_wicked problems_)*
+
+* Complexes et mouvants
+* Pas de formulation unique
+* Pas de réponse « vraie » ou « fausse »
+* Seulement des solutions « meilleures » ou « pires »
+|===
+
+[NOTE]
+====
+Typique des systèmes d'information complexes. _(Rittel & Webber, 1973)_
+====
+
+[.notes]
+--
+En informatique, l'explosion combinatoire montre que certains types de structures rendent très vite les problèmes insolubles à résoudre : chaque élément ajouté multiplie le nombre de cas possibles. Un visuel dédié (figure `!27933.png` dans les notes d'origine) illustrera cette croissance ; il n'est pas disponible à ce jour.
+
+Horst Rittel et Melvin Webber ont ensuite décrit les problèmes pernicieux, ou _wicked problems_ : des problèmes complexes et mouvants, sans formulation unique ni réponse vraie ou fausse, seulement des solutions meilleures ou pires. C'est exactement la situation de nombreux systèmes d'information complexes.
+--
+
+=== Trois propriétés des systèmes sains
+
+[cols="1,2", options="header"]
+|===
+| Propriété | Principe
+
+| *Résilience* | Absorber les chocs et rebondir
+| *Auto-organisation* | Faire émerger de nouvelles structures
+| *Hiérarchie* | Sous-systèmes imbriqués, qui réduisent la charge d'information
+|===
+
+[TIP]
+====
+Face à un réel indomptable, viser des systèmes *sains* plutôt que parfaitement prévisibles. _(Meadows)_
+====
+
+[.notes]
+--
+Donella Meadows identifie trois propriétés qui caractérisent les systèmes sains. La résilience : la capacité à absorber les chocs et à rebondir. L'auto-organisation : la capacité à faire émerger de nouvelles structures. La hiérarchie : des sous-systèmes imbriqués qui permettent de réduire la charge d'information à traiter.
+
+Face à l'émergence, à l'explosion combinatoire et aux problèmes pernicieux, on ne cherche donc pas à tout prévoir, mais à comprendre ce qui rend un système capable de durer et d'évoluer.
 --

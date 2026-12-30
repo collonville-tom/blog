@@ -1,18 +1,59 @@
 === Synthèse : Système · Limite · Intention
 
-// TODO: contenu du slide à consolider
+....
+      SYSTÈME     /     LIMITE     /     INTENTION
+....
+
+[cols="1a,1a,1a", options="header"]
+|===
+| *Système* | *Limite* | *Intention*
+
+| Le monde — et nos systèmes d'information — est trop complexe pour être saisi d'un bloc.
+| Nos cerveaux ont des limites cognitives : modéliser est notre mécanisme d'adaptation pour réduire le réel à échelle humaine.
+| Un modèle n'est jamais « vrai » ou « faux » dans l'absolu : il est *utile* ou *inutile* selon un point de vue et un but précis.
+|===
+
+[quote, George E. P. Box]
+« Tous les modèles sont faux, mais certains sont utiles. »
 
 [.notes]
 --
-*Groupe 1 (Slide candidat — Synthèse) — Système · Limite · Intention*
+Trois mots clés résument l'ensemble de ce parcours : *Système*, *Limite* et *Intention* — mis en avant visuellement comme un triptyque mémorable (`Système / Limite / Intention`).
 
-* _Intention_ : résumer tout le parcours en trois mots clés mémorables et refermer la boucle ouverte avec Magritte.
-* _Concepts à évoquer_ :
-** *Trois mots clés résumant l'ensemble du parcours* :
-*** *Système* : le monde — et nos systèmes d'information — est trop complexe pour être saisi/appréhendé d'un bloc.
-*** *Limite* : nos cerveaux ont des limites cognitives ; modéliser est notre mécanisme de survie / d'adaptation cognitive pour réduire le réel à échelle humaine.
-*** *Intention* : un modèle n'est jamais « vrai » ou « faux » dans l'absolu ; il est *utile* ou *inutile* au regard d'une intention et d'un point de vue précis.
-** *Bouclage (George E. P. Box)* : « Tous les modèles sont faux, mais certains sont utiles. »
-** *Message clé pour le quotidien* : « La prochaine fois que vous dessinez une architecture ou écrivez un schéma JSON, rappelez-vous que vous définissez une réalité (*M1*) contrainte par un langage (*M2*), destinée à un observateur spécifique. »
-* _Visuel envisagé_ : les trois mots clés en grand : `Système / Limite / Intention`.
+D'abord, le *Système* : le monde, et avec lui nos systèmes d'information, est trop complexe pour être saisi et appréhendé d'un bloc. Ensuite, la *Limite* : nos cerveaux ont des limites cognitives ; modéliser constitue notre mécanisme de survie et d'adaptation cognitive pour réduire le réel à échelle humaine. Enfin, *l'Intention* : un modèle n'est jamais « vrai » ou « faux » dans l'absolu ; il est utile ou inutile au regard d'une intention et d'un point de vue précis.
+
+C'est exactement ce que condense la formule célèbre de George E. P. Box : « Tous les modèles sont faux, mais certains sont utiles. »
+--
+
+=== Fermer la boucle : de Magritte au quotidien
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+....
+Réalité (SUS)
+    │   représentation contrainte
+    ▼
+Modèle (M1)  ◄── Langage (M2)
+    │   intention & point de vue
+    ▼
+Observateur spécifique
+....
+
+|
+image::magritte-pipe.jpg[La Trahison des images — René Magritte, width=75%, align=center]
+
+_René Magritte, La Trahison des images (1929)._
+|===
+
+[IMPORTANT]
+====
+La prochaine fois que vous dessinez une architecture ou écrivez un schéma JSON, rappelez-vous que vous définissez une réalité (*M1*) contrainte par un langage (*M2*), destinée à un observateur spécifique.
+====
+
+[.notes]
+--
+Nous refermons ainsi la boucle ouverte au début de cette présentation avec René Magritte et _La Trahison des images_. Aucune de nos représentations — pas plus un diagramme d'architecture qu'un schéma JSON ou un bloc de code — ne se confond avec le système réel qu'elle désigne.
+
+Au quotidien, retenir ce lien entre *M1*, *M2* et l'observateur change notre posture : chaque artefact modélise une réalité (*M1*), exprimée dans les contraintes d'un langage donné (*M2*), et façonnée pour un observateur spécifique et son intention.
 --

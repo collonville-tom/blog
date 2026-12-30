@@ -1,21 +1,119 @@
-=== Frontières arbitraires, parabole de l'éléphant et points de vue
+=== Tracer une frontière : un choix d'abstraction
 
-// TODO: contenu du slide à consolider
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+* *Donella Meadows* : dans le réel, il n'existe pas de frontières nettes.
+* C'est l'*observateur* qui trace la frontière selon son intention.
+* *Trop étroite* : elle masque les effets de bord.
+* *Trop large* : elle noie le problème dans la complexité.
+|
+[literal]
+....
+   ┌─────────────────────────────┐
+   │   Allégorie des aveugles    │
+   │       et de l'éléphant      │
+   │                             │
+   │  Trompe ──► « un serpent »  │
+   │  Patte  ──► « un arbre »    │
+   │                             │
+   │ Même réel, vues partielles  │
+   └─────────────────────────────┘
+....
+|===
+
+[IMPORTANT]
+====
+Une vue unique est toujours insuffisante — voire trompeuse si on la confond avec la vérité absolue.
+====
 
 [.notes]
 --
-*Groupe 4 (Slide candidat) — Frontières arbitraires, parabole de l'éléphant et multiplicité des points de vue*
+Puisque nos représentations filtrent et déforment le réel, une représentation unique est toujours partielle. Comme le rappelle Donella Meadows, il n'existe pas de frontières nettes gravées dans la réalité : les frontières d'un système sont des choix d'abstraction tracés par l'observateur selon son intention. Une frontière trop étroite masque les effets de bord importants ; une frontière trop large noie le problème dans une complexité ingérable.
 
-* _Intention_ : établir qu'une représentation unique est toujours partielle — il faut choisir des frontières pertinentes et multiplier les points de vue selon les parties prenantes.
-* _Concepts à évoquer_ :
-** *Les frontières d'un système sont des choix d'abstraction (Meadows)* : dans le réel, il n'existe pas de frontières nettes — c'est l'observateur qui trace la frontière selon son intention. Trop étroite, elle masque les effets de bord ; trop large, elle noie le problème dans la complexité.
-** *Allégorie des aveugles et de l'éléphant* : celui qui touche la trompe décrit un serpent, celui qui touche la patte décrit un arbre -> une vue unique est insuffisante, voire trompeuse si on la confond avec la vérité absolue.
-** *Inaccessibilité du réel & souplesse du modèle* : le système n'est jamais totalement accessible intellectuellement (même l'utilisateur ne sait pas exprimer ce qui lui convient vraiment) ; il est illusoire de croire qu'un modèle est « juste », même en DDD. Ce qui importe : la capacité du modèle à *absorber avec souplesse la myriade de points de vue* nécessaires au maintien en vie du système.
-** *Points de vue (Viewpoints) & visions multi-modèles* : chaque point de vue répond à une *préoccupation* précise d'une *partie prenante* donnée ; déclinaison *temporelle* (ex. cycle de vie d'une *commande* : devis, panier, commande, livraison, paiement) et prévoir un exemple avec composante *spatiale*.
-* _Exemples Dev (référentiels multi-vues)_ :
-** *Modèle « 4+1 vues » de Philippe Kruchten (IMPORTANT)* : un DBA, un développeur front-end et un expert réseau travaillent sur la même application, mais leurs préoccupations exigent des vues/schémas radicalement différents.
-** *UML (cas d'utilisation, classes, composants, déploiement) & modèle C4* (blog Models&Code) : passerelle métier/dev puis vues complémentaires logique, applicative et infrastructure (machines, VM, conteneurs).
-** *Framework de Zachman* (blog Models&Code) : matrice croisant types de modèles et niveaux de lecture / parties prenantes.
-** *Standard MIL-STD-498* (blog Models&Code) : référentiel documentaire structuré par niveau d'abstraction et partie prenante (processus, spécification des besoins, conception technique, tests, manuels) — exemple réel de vues multiples et de modèle prescriptif (_requirements-driven design_).
-* _Visuel envisagé_ : allégorie des aveugles et de l'éléphant (la trompe = un serpent, la patte = un arbre).
+L'allégorie des aveugles et de l'éléphant (visuel initialement envisagé pour cette diapositive) illustre ce piège : celui qui touche la trompe décrit un serpent, tandis que celui qui touche la patte décrit un arbre. Chaque observation est localement exacte, mais la confondre avec la vérité absolue conduit à l'erreur.
+--
+
+=== Aucun modèle n'est « juste » : accueillir plusieurs points de vue
+
+* Le système réel n'est *jamais totalement accessible* intellectuellement.
+* Même l'utilisateur ne sait pas toujours exprimer ce qui lui convient vraiment.
+* Il est illusoire de croire qu'un modèle est « juste », *même en DDD*.
+
+[quote, Critère essentiel]
+____
+Ce qui importe : la capacité du modèle à *absorber avec souplesse* la myriade de points de vue nécessaires au maintien en vie du système.
+____
+
+[.notes]
+--
+Face à la complexité d'un système vivant, il faut renoncer à l'illusion d'un modèle définitivement « juste » ou complet. Le réel n'est jamais totalement accessible à notre entendement — même l'utilisateur final ne sait pas toujours formuler ce qui lui convient véritablement avant d'y être confronté.
+
+Cette humilité vaut pour toutes les approches, y compris le Domain-Driven Design (DDD). La qualité décisive d'un modèle ne réside pas dans sa prétendue perfection absolue, mais dans sa souplesse à absorber la myriade de points de vue nécessaires pour faire vivre et évoluer le système.
+--
+
+=== Points de vue : préoccupations, temps et espace
+
+Chaque *point de vue (_viewpoint_)* répond à une *préoccupation* précise d'une *partie prenante* donnée.
+
+[cols="2,2,3", options="header"]
+|===
+| Axe de variation | Préoccupation | Illustration
+
+| *Parties prenantes*
+| Rôles distincts face à une même application
+| DBA, développeur front-end, expert réseau
+
+| *Composante temporelle*
+| Évolution au fil du cycle de vie
+| Cycle d'une *commande* : devis → panier → commande → livraison → paiement
+
+| *Composante spatiale*
+| Topologie, proximité et déploiement
+| Chaîne distribuée : navigateur (client) → CDN / API Gateway (edge) → services métier & base répliquée (multi-régions)
+|===
+
+[NOTE]
+====
+Un modèle multi-vues aligne chaque représentation sur la question exacte qu'elle doit éclairer.
+====
+
+[.notes]
+--
+Pour éviter d'empiler des informations incompatibles sur un même schéma, on s'appuie sur la notion de points de vue (_viewpoints_) et de visions multi-modèles. Chaque point de vue répond à une préoccupation précise d'une partie prenante donnée : sur une même application, un DBA, un développeur front-end et un expert réseau n'ont pas besoin des mêmes schémas.
+
+Ces vues se déclinent dans le temps — le cycle de vie d'une commande passe successivement par les états de devis, panier, commande, livraison et paiement — mais aussi dans l'espace : cartographier où vivent les composants et comment circulent les requêtes, du navigateur client jusqu'aux datacenters multi-régions en passant par la couche _edge_ (CDN / API Gateway), éclaire la latence, la résilience et le déploiement.
+--
+
+=== Référentiels multi-vues en ingénierie logicielle
+
+[cols="2,4", options="header"]
+|===
+| Référentiel | Rôle et organisation des vues
+
+| *« 4+1 vues »* _(Philippe Kruchten — clé)_
+| Même application, vues radicalement différentes selon les préoccupations (DBA, développeur front-end, expert réseau).
+
+| *UML & modèle C4*
+| Passerelle métier / dev (cas d'utilisation, classes, composants, déploiement), puis vues logique, applicative et infrastructure (machines, VM, conteneurs).
+
+| *Framework de Zachman*
+| Matrice croisant types de modèles et niveaux de lecture / parties prenantes.
+
+| *Standard MIL-STD-498*
+| Référentiel documentaire structuré par niveau d'abstraction et partie prenante (processus, spécification des besoins, conception technique, tests, manuels) — modèle prescriptif (_requirements-driven design_).
+|===
+
+[TIP]
+====
+Choisir des frontières pertinentes et multiplier les vues est la réponse structurée aux limites d'un modèle unique.
+====
+
+[.notes]
+--
+L'ingénierie logicielle propose plusieurs référentiels reconnus pour structurer cette multiplicité de points de vue.
+
+Le modèle « 4+1 vues » de Philippe Kruchten occupe une place particulièrement importante : il rappelle qu'un DBA, un développeur front-end et un expert réseau travaillent sur la même application, mais que leurs préoccupations exigent des vues et des schémas radicalement différents.
+
+UML (cas d'utilisation, classes, composants, déploiement) et le modèle C4 offrent une passerelle entre métier et développement avant de décliner des vues complémentaires logique, applicative et infrastructure (machines, VM, conteneurs). Le framework de Zachman organise quant à lui les modèles sous forme de matrice croisant types de modèles et niveaux de lecture selon les parties prenantes. Enfin, le standard MIL-STD-498 fournit un exemple réel de référentiel documentaire multi-vues structuré par niveau d'abstraction et par partie prenante — processus, spécification des besoins, conception technique, tests et manuels — illustrant une démarche de modèle prescriptif (_requirements-driven design_).
 --

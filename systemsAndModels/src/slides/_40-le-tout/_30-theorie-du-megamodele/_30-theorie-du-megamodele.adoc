@@ -1,19 +1,99 @@
-=== Théorie du Mégamodèle et espaces technologiques
+=== Le Mégamodèle : graphe universel de systèmes
 
-// TODO: contenu du slide à consolider
+Cartographie unifiée où *systèmes* (physiques, numériques, abstraits), *modèles*, *langages*, *métamodèles* et *outils* sont tous des *nœuds de première classe*.
+
+....
+  ┌───────────┐   « représente » (μ)    ┌────────────┐
+  │ Modèle M  │ ──────────────────────► │ Système S  │
+  └───────────┘                         └────────────┘
+    │   │   │
+    │   │   └─ « est transformé en » (τ) ─► Modèle M'
+    │   │      (ou « est généré par »)
+    │   └───── « élément de » (ε) ────────► Langage L
+    └───────── « se conforme à » (χ) ─────► Métamodèle MM
+                                              ▲
+                                              └─ représente (μ) Langage L
+....
+
+_Jean-Marie Favre : `Towards a Basic Theory to Model MDE` (WiSME 2004) · `Episodes I & II` (Dagstuhl 2005)._
 
 [.notes]
 --
-*Groupe 3 (Slide candidat) — Théorie du Mégamodèle et espaces technologiques (Jean-Marie Favre)*
+Pour donner une carte d'ensemble qui unifie tous les artefacts, langages et espaces techniques, Jean-Marie Favre propose dans _Towards a Basic Theory to Model MDE_ (WiSME 2004) et dans _Episodes I & II_ (Dagstuhl 2005) la notion de *Mégamodèle* : un graphe universel de systèmes.
 
-* _Intention_ : donner la carte d'ensemble qui unifie tous les artefacts, langages et espaces techniques dans un même graphe formel.
-* _Concepts à évoquer (JM Favre, `Towards a Basic Theory to Model MDE`, WiSME 2004 ; `Episodes I & II`, Dagstuhl 2005)_ :
-** *Le Mégamodèle — graphe universel de systèmes* : cartographie de l'écosystème où tous les systèmes (physiques, numériques, abstraits), modèles, langages, métamodèles et outils sont des nœuds de première classe reliés par un jeu minimal de relations formelles :
-*** `RepresentationOf` (μ) : un modèle représente un système.
-*** `ElementOf` (ε) : un modèle appartient à un langage.
-*** `ConformsTo` (χ) : conformité d'un modèle à un métamodèle (dérivée de ε et μ).
-*** `IsTransformedIn` (τ) : transformation d'un système/modèle en un autre (compilation, génération, migration, extraction — _est généré par_, _est transformé en_).
-** *Transcender les espaces technologiques (Technological Spaces)* : le mégamodèle relie de manière uniforme _Modelware_ (UML/EMF), _Grammarware_ (code/BNF), _Documentware_ (XML/XSD, JSON/Schema) et _Dataware_ (SQL).
-** *Symétrie Forward / Reverse Engineering* : dans cet espace unifié, le _forward engineering_ (abaissement d'abstraction vers le code) et le _reverse engineering_ (élévation d'abstraction depuis un artefact existant) ne sont que deux traversées symétriques du même graphe de modèles et de transformations.
-* _Visuel envisagé_ : galaxie / immense graphe de modèles reliés par des flèches étiquetées « se conforme à », « est généré par », « est transformé en ».
+Le visuel envisagé est une galaxie — un immense graphe de modèles reliés par des flèches étiquetées « se conforme à », « est généré par » ou « est transformé en ». Dans cette cartographie, les systèmes (physiques, numériques ou abstraits), les modèles, les langages, les métamodèles et les outils sont tous des nœuds de première classe, unis par un jeu minimal de relations formelles.
+--
+
+=== Les quatre relations formelles
+
+[cols="2,1,4", options="header"]
+|===
+| Relation | Symbole | Signification
+
+| `RepresentationOf`
+| *μ*
+| Un modèle représente un système.
+
+| `ElementOf`
+| *ε*
+| Un modèle appartient à un langage.
+
+| `ConformsTo`
+| *χ*
+| Conformité d'un modèle à un métamodèle _(dérivée de ε et μ)_.
+
+| `IsTransformedIn`
+| *τ*
+| Transformation d'un système ou d'un modèle en un autre : compilation, génération, migration, extraction _(`est généré par`, `est transformé en`)_.
+|===
+
+[NOTE]
+====
+Un jeu minimal de *4 relations* (`μ`, `ε`, `χ`, `τ`) suffit à décrire l'intégralité de notre écosystème logiciel — et `χ` se dérive de `ε` et `μ`.
+====
+
+[.notes]
+--
+Tout l'écosystème du mégamodèle repose sur quatre relations formelles proposées par Jean-Marie Favre. `RepresentationOf` (μ) exprime qu'un modèle représente un système. `ElementOf` (ε) exprime qu'un modèle appartient à un langage. `ConformsTo` (χ) formalise la conformité d'un modèle à un métamodèle — cette relation n'est d'ailleurs pas primitive, elle se dérive de ε et μ. Enfin, `IsTransformedIn` (τ) capture toute transformation d'un système ou d'un modèle en un autre : compilation, génération, migration ou extraction (ce que l'on lit aussi comme « est généré par » ou « est transformé en »).
+--
+
+=== Espaces technologiques et symétrie d'ingénierie
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+*Technological Spaces* transcendés :
+
+[cols="2,2", options="header"]
+!===
+! Espace ! Exemples
+! *Modelware* ! UML · EMF
+! *Grammarware* ! Code · BNF
+! *Documentware* ! XML/XSD · JSON/Schema
+! *Dataware* ! SQL
+!===
+
+|
+*Symétrie Forward / Reverse Engineering* :
+
+....
+  Modèle abstrait
+    │          ▲
+    │ Forward  │ Reverse
+    │ (abais.) │ (élév.)
+    ▼          │
+  Code / artefact
+....
+
+[TIP]
+====
+Deux traversées *symétriques* du même graphe de modèles et de transformations.
+====
+|===
+
+[.notes]
+--
+La force du mégamodèle est de transcender les espaces technologiques (_Technological Spaces_) : il relie de manière uniforme le _Modelware_ (UML, EMF), le _Grammarware_ (code, BNF), le _Documentware_ (XML/XSD, JSON/Schema) et le _Dataware_ (SQL) à l'intérieur d'un même graphe.
+
+Dans cet espace unifié, le _forward engineering_ — l'abaissement d'abstraction vers le code — et le _reverse engineering_ — l'élévation d'abstraction depuis un artefact existant — ne sont plus deux mondes opposés : ce sont simplement deux traversées symétriques du même graphe de modèles et de transformations.
 --

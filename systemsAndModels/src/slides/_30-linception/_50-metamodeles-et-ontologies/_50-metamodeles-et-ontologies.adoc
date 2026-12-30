@@ -1,17 +1,57 @@
 === Structure vs Sens : Métamodèles et Ontologies
 
-// TODO: contenu du slide à consolider
+La grammaire seule ne garantit jamais la compréhension : il faut distinguer *syntaxe* et *sémantique partagée*.
+
+[cols="1,2,2", options="header"]
+|===
+| Niveau | Métamodèle | Ontologie
+
+| *Nature*
+| La *structure* (la grammaire)
+| Le *sens* (la sémantique partagée)
+
+| *Rôle*
+| Définir les formes et règles syntaxiques autorisées
+| Formaliser un domaine comme un graphe de concepts et de relations
+
+| *Objectif*
+| Valider la conformité structurelle d'un artefact
+| Partager la connaissance métier *sans ambiguïté*
+|===
+
+[IMPORTANT]
+====
+Un modèle peut être parfaitement conforme à son *métamodèle* (bien formé) tout en restant incompréhensible ou ambigu faute d'*ontologie* partagée.
+====
 
 [.notes]
 --
-*Groupe 5 (Slide candidat) — Structure vs Sens : Métamodèles et Ontologies*
+Avec le métamodèle, nous disposons d'une grammaire qui encadre la forme de nos modèles. Pourtant, la structure ne suffit pas à garantir la compréhension : deux équipes peuvent respecter exactement la même syntaxe sans mettre le même sens derrière les mots qu'elles manipulent.
 
-* _Intention_ : montrer que la grammaire (structure) ne suffit pas à garantir la compréhension — il faut distinguer syntaxe et sémantique partagée.
-* _Concepts à évoquer_ :
-** *Distinction clé* :
-*** *Métamodèle* = la *structure* (la grammaire).
-*** *Ontologie* = le *sens* (la sémantique partagée d'un domaine, formalisée comme un graphe de concepts et de relations pour partager la connaissance métier sans ambiguïté).
-** *Exemple de graphe* : `Personne` -> `Travaille dans` -> `Entreprise`.
-** _Illustration (NOTE)_ : déclarer « voici une chaîne de caractères de 15 chiffres » relève du *métamodèle* (structure) ; déclarer « cette chaîne est un _Numéro de Sécurité Sociale_ qui identifie de façon unique un citoyen » relève de l'*ontologie* (sens).
-* _Visuel envisagé_ : graphe de nœuds interconnectés (`Personne` -> `Travaille dans` -> `Entreprise`).
+C'est tout l'enjeu de la distinction entre *métamodèle* et *ontologie*. Le métamodèle définit la *structure*, c'est-à-dire la grammaire. L'ontologie porte le *sens* : il s'agit de la sémantique partagée d'un domaine, formalisée comme un graphe de concepts et de relations afin de partager la connaissance métier sans ambiguïté.
+--
+
+=== Du graphe de concepts au sens métier
+
+Un graphe d'ontologie relie explicitement des concepts par des relations nommées :
+
+....
++------------+    Travaille dans    +--------------+
+|  Personne  | -------------------> |  Entreprise  |
++------------+                      +--------------+
+....
+
+[NOTE]
+====
+*Même donnée, deux lectures :*
+
+* *Métamodèle (structure)* : « Voici une chaîne de caractères de 15 chiffres. »
+* *Ontologie (sens)* : « Cette chaîne est un _Numéro de Sécurité Sociale_ qui identifie de façon unique un citoyen. »
+====
+
+[.notes]
+--
+Dans une ontologie, la connaissance d'un domaine s'exprime concrètement comme un graphe de nœuds interconnectés. Ici, le visuel envisagé — un graphe reliant des concepts — est représenté sous forme schématique : le nœud `Personne` est lié au nœud `Entreprise` par la relation explicite `Travaille dans`.
+
+L'illustration du numéro à quinze chiffres rend cette différence immédiatement palpable. Déclarer « voici une chaîne de caractères de 15 chiffres » relève du *métamodèle* : on ne décrit que la structure. Déclarer « cette chaîne est un _Numéro de Sécurité Sociale_ qui identifie de façon unique un citoyen » relève de l'*ontologie* : on fixe le sens métier et les propriétés sémantiques de la donnée.
 --

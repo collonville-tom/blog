@@ -1,22 +1,94 @@
 === Dynamique des systèmes : stocks, flux, boucles et délais
 
-// TODO: contenu du slide à consolider
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+* *Stocks* : la mémoire du système (ce qui s'accumule ou se vide)
+* *Flux* : rythmes d'entrée et de sortie qui font varier les stocks
+* *Boucles de rétroaction* : le système agit sur lui-même
+* *Délais* : décalage entre l'action et son effet
+
+|
+[source,text]
+----
+ robinet ──► [ STOCK : eau ] ──► bonde
+ (flux entrant)             (flux sortant)
+----
+
+_La baignoire de Meadows : le niveau varie selon l'écart entre les deux flux._
+|===
+
+[IMPORTANT]
+====
+Un système n'est pas figé : il vit, accumule, s'auto-régule ou s'emballe *dans le temps*.
+====
 
 [.notes]
 --
-*Groupe 4 (Slide candidat) — Dynamique des systèmes : stocks, flux, boucles et délais*
+Après avoir défini le système, passons d'une vue statique à une vue dynamique : un système vit, accumule, s'autorégule ou s'emballe au fil du temps.
 
-* _Intention_ : passer d'une vue statique à une vue dynamique — un système vit, accumule, s'auto-régule ou s'emballe dans le temps.
-* _Concepts à évoquer_ :
-** _Anatomie dynamique (Donella Meadows)_ :
-*** *Stocks* : mémoire du système (ce qui s'accumule ou se vide).
-*** *Flux (Flows)* : rythmes entrants et sortants qui font varier les stocks.
-*** *Boucles de rétroaction (Feedback Loops)* : *équilibrantes / négatives* (stabilisent vers une cible, ex. thermostat) vs *renforçantes / positives* (amplifient de façon exponentielle, effet boule de neige).
-*** *Délais (Delays)* : décalages temporels entre action et effet — source majeure d'oscillations et de sur-corrections.
-** _Causalité non linéaire (Leyla Acaroglu)_ : cause et effet sont souvent séparés dans le temps et l'espace.
-** _Écho comportemental humain — Modèle TCC (analyse fonctionnelle, grille SECCA)_ : le comportement humain fonctionne lui-même comme un système dynamique à boucles de rétroaction (`Situation -> Émotions -> Cognitions -> Comportements -> Conséquences`), où les conséquences renforcent ou maintiennent les réactions.
-* _Exemples_ :
-** La célèbre *baignoire de Meadows* (un stock d'eau régulé par un flux entrant au robinet et un flux sortant par la bonde).
-** Le *robinet politique* (à construire sur la base de la modélisation de Meadows).
-** Le thermostat (boucle équilibrante).
+Donella Meadows, dans _Thinking in Systems_, décrit son anatomie dynamique. Les stocks sont la mémoire du système, ce qui s'accumule ou se vide. Les flux sont les rythmes d'entrée et de sortie qui font varier ces stocks. Les boucles de rétroaction relient les stocks aux flux. Enfin, les délais introduisent un décalage entre l'action et l'effet.
+
+L'image canonique est la baignoire de Meadows : un stock d'eau, alimenté par un flux entrant au robinet et vidé par un flux sortant à la bonde. Le niveau monte ou descend selon l'écart entre les deux.
+--
+
+=== Deux types de boucles de rétroaction
+
+[cols="1a,1a", options="header"]
+|===
+| Boucle équilibrante (négative) | Boucle renforçante (positive)
+
+|
+* Stabilise le système vers une cible
+* Exemple : le *thermostat*
+* Corrige l'écart constaté
+
+|
+* Amplifie le changement
+* Croissance exponentielle
+* Effet « boule de neige »
+|===
+
+[TIP]
+====
+Les *délais* entre action et effet sont une source majeure d'oscillations et de sur-corrections.
+====
+
+[.notes]
+--
+Il existe deux grandes familles de boucles. La boucle équilibrante, ou négative, stabilise le système vers une cible : le thermostat compare la température réelle à la consigne et chauffe ou coupe en conséquence. La boucle renforçante, ou positive, amplifie le changement de façon exponentielle : c'est l'effet boule de neige.
+
+Les délais compliquent tout. Quand l'effet d'une action arrive tardivement, on corrige trop, puis trop dans l'autre sens : ce sont les oscillations et les sur-corrections, que Meadows place parmi les sources majeures de comportements surprenants.
+
+Pour le robinet politique, exemple à construire sur la base de la modélisation de Meadows, on reprendra le même schéma de stock, de flux et de boucle.
+--
+
+=== Causalité non linéaire et comportement humain
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+*Causalité non linéaire* _(Leyla Acaroglu)_
+
+* Cause et effet sont souvent séparés dans le temps et dans l'espace
+* Exemple : l'*effet cobra*, où une mesure produit l'inverse de l'effet voulu
+
+|
+*Écho humain : modèle TCC* _(grille SECCA)_
+
+`Situation → Émotions → Cognitions → Comportements → Conséquences`
+
+* Les conséquences renforcent ou maintiennent les réactions
+|===
+
+[NOTE]
+====
+Le comportement humain est lui-même un système dynamique à boucles de rétroaction.
+====
+
+[.notes]
+--
+Leyla Acaroglu souligne que la causalité est rarement linéaire : cause et effet sont souvent séparés dans le temps et dans l'espace, ce qui rend les conséquences difficiles à relier à leurs origines. L'effet cobra en est l'illustration : une mesure destinée à résoudre un problème finit par l'aggraver.
+
+Cette logique se retrouve dans le comportement humain. En thérapie cognitivo-comportementale, l'analyse fonctionnelle, avec la grille SECCA, enchaîne Situation, Émotions, Cognitions, Comportements et Conséquences. Les conséquences renforcent ou maintiennent les réactions : c'est une boucle de rétroaction, donc un système dynamique.
 --

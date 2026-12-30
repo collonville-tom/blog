@@ -15,8 +15,7 @@
 ** https://medium.com/disruptive-design/tools-for-systems-thinkers-systems-mapping-2db5cf30ab3a
 * Horst Rittel & Melvin Webber, _Wicked Problems_.
 * Felienne Hermans, thèse TU Delft sur les tableurs comme systèmes logiciels.
-* Blog _Models&Code_ (`collonvillethomas.wordpress.com`) : UML activité/états, loi de Conway.
-* Travaux de Jean-Marc (systèmes dynamiques / automatique) ; image combinatoire `!27933.png`.
+* Image combinatoire `!27933.png`.
 --
 
 include::_10-le-reel/_10-accroche-du-code-au-reel/_10-accroche-du-code-au-reel.adoc[]

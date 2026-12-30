@@ -1,19 +1,90 @@
-=== Descriptif vs Prescriptif & le cycle de réingénierie
+=== Descriptif vs Prescriptif : qui fait autorité ?
 
-// TODO: contenu du slide à consolider
+[cols="2,3,3", options="header"]
+|===
+| Critère | Modèle descriptif (`model of`) | Modèle prescriptif (`model for`)
+
+| *Moment*
+| _A posteriori_, abstrait d'un système existant
+| _A priori_, plan (_blueprint_) d'un futur système
+
+| *Objectif*
+| Décrire et comprendre (_reverse engineering_)
+| Guider la construction (_forward engineering_)
+
+| *Autorité*
+| Le *système réel* fait autorité
+| Le *modèle* fait autorité
+
+| *Exemple*
+| Architecture extraite d'un existant
+| Spécification *MIL-STD-498* (qui fait contrat)
+|===
+
+[TIP]
+====
+Un même formalisme peut servir les deux rôles : c'est la *direction de la vérité* entre modèle et système qui les distingue _(Jean-Marie Favre)_.
+====
 
 [.notes]
 --
-*Groupe 6 (Slide candidat) — Descriptif vs Prescriptif & le cycle de réingénierie (le Fer à cheval)*
+Une fois posé ce qu'est un modèle, Jean-Marie Favre invite à clarifier la direction de la vérité entre le modèle et le système. Un modèle descriptif (`model of`) est abstrait _a posteriori_ à partir d'un système existant, afin de le décrire et de le comprendre : c'est la logique du _reverse engineering_. Dans ce cas, si le modèle et la réalité divergent, c'est le système réel qui fait autorité.
 
-* _Intention_ : clarifier la direction de la vérité entre modèle et système, et montrer que la modélisation est un aller-retour permanent entre abstrait et concret.
-* _Concepts à évoquer (JM Favre)_ :
-** *Modèle descriptif (`model of`)* : abstrait _a posteriori_ à partir d'un système existant pour le décrire et le comprendre (_reverse engineering_). C'est le *système réel* qui fait autorité.
-** *Modèle prescriptif (`model for`)* : spécification ou plan (_blueprint_) élaboré _a priori_ pour guider la construction d'un futur système (_forward engineering_, ex. MIL-STD-498 où la spécification fait contrat). C'est le *modèle* qui fait autorité.
-** *La modélisation comme processus de réingénierie (MDRE & Horseshoe Model de Kazman / ADM)* :
-*** *Forward engineering* (ingénierie directe) : descente en abstraction d'un modèle prescriptif vers une réalisation numérique concrète (génération de code, déploiement).
-*** *Reverse engineering* (_Model-Driven Reverse Engineering_) : montée en abstraction — extraire un modèle descriptif depuis un existant (code legacy, schémas BDD, bytecode) pour l'analyser, l'interroger ou le comprendre.
-*** *Réingénierie (Reengineering)* : combinaison symétrique en fer à cheval — _reverse engineering_ (extraction de modèles) -> restructuration / transformation au niveau modèle -> _forward engineering_ (reconcrétisation / modernisation).
-* _Exemple concret_ :
-** *Rétro-ingénierie & visualisation de tableurs (Felienne Hermans)* : extraire automatiquement des *diagrammes de classes* et des *graphes de flux de données (dataflow)* à partir de grilles Excel plates pour reconstruire une abstraction lisible d'un système opaque (pont direct avec la rétro-ingénierie de Favre).
+À l'inverse, un modèle prescriptif (`model for`) est une spécification ou un plan (_blueprint_) élaboré _a priori_ pour guider la construction d'un système à venir — par exemple dans le standard MIL-STD-498, où la spécification fait contrat. C'est la logique du _forward engineering_, et cette fois, c'est le modèle qui fait autorité.
+--
+
+=== Le cycle de réingénierie : le Fer à cheval
+
+....
+Abstrait  [Modèle descriptif] --> restructuration --> [Modèle prescriptif]
+                   ^              / transformation             |
+                   |                                           |
+            Reverse (MDRE)                                  Forward
+              (montée)                                    (descente)
+                   |                                           v
+Concret   [Système existant]                          [Système modernisé]
+....
+
+* *Reverse engineering (MDRE)* : montée en abstraction depuis un existant (_code legacy, schémas BDD, bytecode_) pour l'analyser et le comprendre.
+* *Restructuration / transformation* : faire évoluer l'abstraction au niveau modèle.
+* *Forward engineering* : descente en abstraction vers une réalisation concrète (_génération de code, déploiement_).
+
+_Horseshoe Model (Kazman) · Architecture-Driven Modernization (ADM)._
+
+[.notes]
+--
+La modélisation n'est pas un geste figé : c'est un aller-retour permanent entre abstrait et concret. Le modèle du fer à cheval (_Horseshoe Model_ de Kazman, repris dans l'approche _Architecture-Driven Modernization_ — ADM) décrit ce cycle symétrique en trois temps.
+
+D'abord, le _reverse engineering_ — ici le _Model-Driven Reverse Engineering_ (MDRE) — consiste à remonter en abstraction en extrayant un modèle descriptif depuis un existant (code legacy, schémas de base de données, bytecode) pour l'analyser, l'interroger ou le comprendre. Ensuite vient la phase de restructuration ou de transformation au niveau du modèle. Enfin, le _forward engineering_ (ingénierie directe) redescend en abstraction depuis le modèle prescriptif vers une réalisation numérique concrète, par exemple via la génération de code et le déploiement. La combinaison symétrique de ces mouvements définit la réingénierie (_reengineering_).
+--
+
+=== Exemple concret : rétro-ingénierie de tableurs
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+....
+Grilles Excel plates
+  (système opaque)
+         ↓  extraction automatique
+Diagrammes de classes
+Graphes de flux (dataflow)
+....
+
+|
+* *Réel opaque* : logique métier enfouie dans des formules de tableur.
+* *Abstraction lisible* : reconstruction automatique d'un modèle descriptif (`model of`).
+* *Pont avec Favre* : cas d'école de rétro-ingénierie dirigée par les modèles (MDRE).
+|===
+
+[NOTE]
+====
+Travaux de *Felienne Hermans* sur la rétro-ingénierie et la visualisation de tableurs.
+====
+
+[.notes]
+--
+Un exemple concret rend cette mécanique immédiatement tangible : les travaux de Felienne Hermans sur la rétro-ingénierie et la visualisation de tableurs. À partir de grilles Excel plates où la logique métier devient vite opaque, il est possible d'extraire automatiquement des diagrammes de classes et des graphes de flux de données (_dataflow_) pour reconstruire une abstraction lisible du système.
+
+Cette démarche offre un pont direct avec la rétro-ingénierie décrite par Jean-Marie Favre : partir d'un système réel existant pour en produire un modèle descriptif compréhensible et interrogeable.
 --

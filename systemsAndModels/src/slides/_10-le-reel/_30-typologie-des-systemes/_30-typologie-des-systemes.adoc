@@ -1,19 +1,73 @@
-=== Un réel varié : typologie des systèmes
+=== Un réel varié : trois types de systèmes
 
-// TODO: contenu du slide à consolider
+[quote, Jean-Marie Favre — Towards a Basic Theory to Model MDE (2004)]
+Le *Système* est un concept primitif universel : tout objet d'étude est un _System Under Study (SUS)_.
+
+[cols="1a,1a,1a", options="header"]
+|===
+| Systèmes physiques | Systèmes numériques | Systèmes abstraits
+
+|
+Entités tangibles du monde réel :
+
+* le système solaire _Solarus_
+* un chien _Fido_
+* du matériel, un bâtiment
+|
+Artefacts informatiques dans un espace technologique :
+
+* programmes, code source
+* bases de données
+* documents numériques
+* environnements d'exécution
+|
+Existent dans l'esprit humain :
+
+* concepts, schémas mentaux
+* structures mathématiques
+* spécifications conceptuelles
+* ontologies
+|===
+
+[NOTE]
+====
+Le « réel » à observer ne se limite pas au physique : nos systèmes informatiques, mentaux et organisationnels en font pleinement partie.
+====
 
 [.notes]
 --
-*Groupe 3 (Slide candidat) — Un réel varié : typologie des systèmes (JM Favre & systèmes socio-techniques)*
+Le « réel » que nous cherchons à modéliser ne se réduit pas à ce que l'on peut toucher. Pour Jean-Marie Favre (_Towards a Basic Theory to Model MDE_, 2004), le Système est un concept primitif universel : tout objet d'étude est un _System Under Study_.
 
-* _Intention_ : montrer que le « réel » à observer ne se limite pas au physique — nos systèmes informatiques, mentaux et organisationnels en font pleinement partie.
-* _Concepts à évoquer_ :
-** _Le « Système » comme concept primitif universel (JM Favre, Towards a Basic Theory to Model MDE, 2004)_ : tout objet d'étude est un _System Under Study (SUS)_.
-** _Décomposition en 3 types de systèmes (JM Favre)_ :
-*** *Systèmes physiques* : entités tangibles du monde réel (ex. le système solaire _Solarus_, un chien _Fido_, du matériel, un bâtiment).
-*** *Systèmes numériques (digital systems)* : artefacts logiciels/informatiques vivant dans un espace technologique (programmes, code source, bases de données, documents numériques, environnements d'exécution).
-*** *Systèmes abstraits* : concepts, schémas mentaux, structures mathématiques, spécifications conceptuelles ou ontologies existant dans l'esprit humain.
-** _Systèmes socio-techniques & « invisibles »_ :
-*** *Loi de Conway & complexité organisationnelle* (blog Models&Code) : la structure d'un SI reflète les interconnexions humaines et organisationnelles qui le produisent.
-*** *Tableurs comme systèmes logiciels complexes* (Felienne Hermans, thèse TU Delft) : souvent méprisés par les devs, les classeurs Excel sont de vrais systèmes critiques — complexes, durables, truffés de dépendances cachées et de _code smells_.
+Il distingue trois grands types. Les systèmes physiques sont des entités tangibles : le système solaire _Solarus_, le chien _Fido_, du matériel, un bâtiment. Les systèmes numériques sont des artefacts logiciels qui vivent dans un espace technologique : programmes, code source, bases de données, documents numériques, environnements d'exécution. Enfin, les systèmes abstraits sont des concepts, des schémas mentaux, des structures mathématiques, des spécifications conceptuelles ou des ontologies, qui existent dans l'esprit humain.
+
+L'intention : montrer que nos systèmes informatiques, mentaux et organisationnels font pleinement partie du réel à observer.
+--
+
+=== Des systèmes socio-techniques, parfois invisibles
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+*Loi de Conway & complexité organisationnelle*
+
+* La structure d'un SI reflète les interconnexions humaines et organisationnelles qui le produisent.
+|
+*Les tableurs, vrais systèmes logiciels*
+
+* Méprisés par les développeurs, pourtant critiques.
+* Complexes et durables.
+* Dépendances cachées et _code smells_.
+* Source : Felienne Hermans, thèse (TU Delft).
+|===
+
+[IMPORTANT]
+====
+Le réel inclut aussi l'organisation humaine et les outils « invisibles » : ce sont des systèmes à part entière.
+====
+
+[.notes]
+--
+Certains systèmes sont moins visibles car ils sont socio-techniques. La loi de Conway rappelle que la structure d'un système d'information reflète les interconnexions humaines et organisationnelles de ceux qui le produisent. L'organisation fait donc partie du système à observer.
+
+Autre exemple : les tableurs. Felienne Hermans, dans sa thèse à la TU Delft, montre que les classeurs Excel, souvent méprisés par les développeurs, sont de véritables systèmes logiciels critiques : complexes, durables, truffés de dépendances cachées et de _code smells_.
 --

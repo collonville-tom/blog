@@ -1,19 +1,106 @@
-=== Validation, limites d'observation & boucles de modélisation
+=== Validité provisoire & limites d'observation
 
-// TODO: contenu du slide à consolider
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+*Démarche scientifique*
+
+* Partir d'*observations* pour poser des hypothèses
+* *Restituer* les faits observés
+* *Prédire* de nouveaux faits
+* Accepter une validité *toujours provisoire*
+
+|
+*Effet d'aliasing (limite de mesure)*
+
+....
+Signal réel  (50 Hz) : /\/\/\/\/\/\/\
+Outil mesure (25 Hz) : o   o   o   o
+Modèle perçu (25 Hz) : --- --- --- ---
+....
+|===
+
+[WARNING]
+====
+Un modèle reste valide *tant que les observations le confirment* : si un signal idéal de *50 Hz* est échantillonné à *25 Hz*, comment imaginer qu'il vaut en réalité 50 Hz et non 25 Hz ?
+====
 
 [.notes]
 --
-*Groupe 7 (Slide candidat) — Validation, limites d'observation & boucles de modélisation (Exigences & Design Thinking)*
+Un modèle se construit et se met à l'épreuve du réel de façon itérative. Dans la démarche scientifique, un modèle théorique part d'observations pour formuler des hypothèses : il doit restituer les faits déjà observés et permettre d'en prédire de nouveaux. Mais sa validité demeure toujours provisoire — il ne tient que tant que les observations le confirment, et de nouvelles mesures peuvent à tout moment le contredire.
 
-* _Intention_ : montrer comment un modèle se construit et se met à l'épreuve du réel de façon itérative — de la démarche scientifique à l'ingénierie des exigences et au Design Thinking.
-* _Concepts à évoquer_ :
-** *Construction scientifique & validité provisoire* : un modèle théorique part d'observations pour poser des hypothèses, restitue les faits observés et prédit de nouveaux faits ; il n'est valide que tant que les observations le confirment — de nouvelles observations peuvent toujours le contredire.
-** *Limites d'observation (aliasing)* : si l'on mesure un *signal idéal de 50 Hz* avec un outil qui n'échantillonne qu'à *25 Hz*, comment imaginer que le signal est en réalité à 50 Hz et non à 25 Hz ?
-** *Ingénierie des exigences (`[ie]`) & élicitation du besoin* (blog Models&Code) : formaliser exigences fonctionnelles et non fonctionnelles (_SRS_, _SSS_) en séparant le *quoi / pourquoi* (intention) du *comment* (solution technique), notamment via les *diagrammes de cas d'utilisation UML* comme passerelle métier/dev.
-** *Design Thinking (IDEO / Stanford d.school)* — 5 étapes itératives comme boucle de modélisation centrée humain : *Empathie* (points de vue des parties prenantes) -> *Définition* (cadrer le vrai problème) -> *Idéation* -> *Prototypage* (modèle rapide à faible coût pour tester une hypothèse) -> *Test* (confronter le modèle au réel).
-** *Double Diamant (Design Council — Divergence / Convergence)* :
-*** *Diamant 1 (Discover / Define)* : explorer puis converger vers le *bon problème* (appuyé sur _Systems Mapping_ et _Synthèse_ pour cibler les causes structurelles).
-*** *Diamant 2 (Develop / Deliver)* : explorer puis converger vers la *bonne solution* (en tenant compte de l'_Émergence_ et des _Feedback Loops_ pour anticiper les effets secondaires).
-** *Pont Design Thinking / Modélisation* : persona, _user journey_, maquette, prototype et _system map_ sont autant de *modèles* (`Abstraction + Intention`) qui rendent la complexité manipulable et partageable.
+Les limites d'observation renforcent cette humilité. C'est le phénomène d'_aliasing_ : si l'on mesure un signal idéal de 50 Hz avec un outil qui n'échantillonne qu'à 25 Hz, nos points de mesure ne permettent pas d'imaginer que le signal oscille en réalité à 50 Hz plutôt qu'à 25 Hz. Notre modèle est prisonnier de la résolution de nos instruments.
+--
+
+=== Ingénierie des exigences : éliciter le besoin
+
+[cols="2,4", options="header"]
+|===
+| Levier | Rôle dans la modélisation du besoin
+
+| *Exigences fonctionnelles & non fonctionnelles*
+| Formaliser le besoin (_SRS_, _SSS_) en amont de la réalisation
+
+| *Quoi / Pourquoi vs Comment*
+| Séparer strictement l'intention métier de la solution technique
+
+| *Diagrammes de cas d'utilisation UML*
+| Jouer le rôle de passerelle partagée entre métier et développeurs
+|===
+
+[TIP]
+====
+Éliciter le besoin, c'est déjà construire un *modèle prescriptif* au service d'une intention _(`[ie]`)_.
+====
+
+[.notes]
+--
+En génie logiciel, cette mise en forme itérative commence dès l'ingénierie des exigences (`[ie]`) et l'élicitation du besoin. Formaliser les exigences fonctionnelles et non fonctionnelles — par exemple dans des documents _SRS_ ou _SSS_ — impose de séparer nettement le *quoi* et le *pourquoi* (l'intention) du *comment* (la solution technique). Les diagrammes de cas d'utilisation UML offrent ici une passerelle efficace entre les parties prenantes métier et les équipes de développement.
+--
+
+=== Design Thinking & Double Diamant : boucles de modélisation
+
+....
+        /\                         /\
+      /    \                     /    \
+    < Discover · Define >-----< Develop · Deliver >
+      \    /                     \    /
+        \/                         \/
+  Diamant 1 : bon problème     Diamant 2 : bonne solution
+  Systems Mapping · Synthèse   Émergence · Feedback Loops
+....
+
+*Design Thinking (IDEO / Stanford d.school)* — 5 étapes itératives : +
+*Empathie* → *Définition* → *Idéation* → *Prototypage* → *Test*
+
+[NOTE]
+====
+*Persona*, _user journey_, maquette, prototype et _system map_ sont autant de *modèles* (`Abstraction + Intention`) qui rendent la complexité manipulable et partageable.
+====
+
+[.notes]
+--
+Le Design Thinking, popularisé par IDEO et la Stanford d.school, prolonge cette logique en boucle de modélisation centrée humain à travers cinq étapes itératives. L'_Empathie_ recueille les points de vue des parties prenantes ; la _Définition_ cadre le vrai problème ; l'_Idéation_ ouvre les pistes ; le _Prototypage_ fabrique un modèle rapide à faible coût pour tester une hypothèse ; enfin le _Test_ confronte directement ce modèle au réel.
+
+Le Double Diamant du Design Council structure ces phases en alternant divergence et convergence. Le premier diamant (_Discover / Define_) explore puis converge vers le *bon problème*, en s'appuyant sur le _Systems Mapping_ et la _Synthèse_ pour cibler les causes structurelles. Le second diamant (_Develop / Deliver_) explore puis converge vers la *bonne solution*, en tenant compte de l'_Émergence_ et des _Feedback Loops_ pour anticiper les effets secondaires.
+
+Le pont avec la modélisation est complet : persona, _user journey_, maquette, prototype et _system map_ sont tous des modèles (`Abstraction + Intention`) conçus pour rendre la complexité manipulable et partageable.
+--
+
+=== De « L'Abstraction » à « L'Inception »
+
+* Ce que nous avons établi : un modèle est une *abstraction* guidée par une *intention* (`model of` ou `model for`), mise à l'épreuve du réel par des *boucles itératives*.
+* Ce qui manque encore : dans le langage courant, le mot « modèle » est *polysémique* — et un modèle exploitable doit suivre des *règles explicites*.
+
+[IMPORTANT]
+====
+*Cap sur la section 3 — L'Inception* +
+Pour qu'un modèle soit compris sans ambiguïté — par un humain *ou une machine* —, nous allons retourner la modélisation sur elle-même : le paradigme *méta* et les *métamodèles*.
+====
+
+[.notes]
+--
+Au terme de cette section sur _L'Abstraction_, nous disposons d'un socle complet : nous savons ce qu'est un modèle — une abstraction guidée par une intention, en relation relative avec un système réel —, nous distinguons modèle descriptif (`model of`), modèle prescriptif (`model for`) et cycle de réingénierie, et nous avons vu comment un modèle se valide de façon itérative face aux limites d'observation, dans les exigences comme dans le Design Thinking.
+
+Une question décisive s'ouvre maintenant pour entrer dans la section 3, *L'Inception* : que signifie vraiment « modèle » face à sa polysémie dans la langue courante, et quelles règles explicites faut-il se donner pour que nos modèles soient compris sans ambiguïté par les humains comme par les machines ? Il est temps d'appliquer la modélisation aux modèles eux-mêmes et de découvrir le paradigme *méta* et les *métamodèles*.
 --

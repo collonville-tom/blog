@@ -1,17 +1,105 @@
 === Perception, cerveau prédictif et modèles mentaux
 
-// TODO: contenu du slide à consolider
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+* *Modéliser est une démarche humaine naturelle* : nous ne percevons jamais le réel brut.
+* *Illusions d'optique (ex. le canard-lapin)* : la perception dépend de notre angle d'interprétation.
+* Nous filtrons en permanence l'information pour construire une représentation exploitable.
+|
+[literal]
+....
+   ┌────────────────┐
+   │  Modèle mental │◄──────────┐
+   └───────┬────────┘           │
+           │ prédit             │ corrige
+           ▼                    │
+   ┌────────────────┐    ┌──────┴─────────┐
+   │  Perception /  ├───►│  Écart avec le │
+   │     Action     │    │  réel observé  │
+   └────────────────┘    └────────────────┘
+....
+
+_Boucle du cerveau prédictif (Andy Clark)._
+|===
+
+[NOTE]
+====
+Apprendre, c'est construire et ajuster un modèle _(Stanislas Dehaene)_. +
+Percevoir et agir servent à corriger ce modèle _(Andy Clark)_.
+====
 
 [.notes]
 --
-*Groupe 2 (Slide candidat) — Perception, cerveau prédictif et modèles mentaux*
+Modéliser est d'abord une démarche humaine naturelle, bien avant d'être une discipline technique. Pour partager ce dont nous parlons, il est utile de garder en tête les questions fondamentales autour de la représentation : qu'est-ce que la modélisation ? À quoi sert-elle ? Qui modélise ? Qu'est-ce qu'on modélise ? Pourquoi modéliser ? En quoi cela consiste-t-il ? Revenir à ces fondamentaux permet d'éviter les malentendus dès que nous utilisons le mot « modèle ».
 
-* _Intention_ : montrer que modéliser est une démarche humaine naturelle — nous ne percevons jamais le réel brut, nous construisons et ajustons en permanence des modèles mentaux, qu'il faut savoir rendre explicites.
-* _Concepts à évoquer_ :
-** *Modéliser est une démarche naturelle* (questions fondamentales à adresser : c'est quoi la modélisation ? à quoi sert-elle ? qui modélise ? qu'est-ce qu'on modélise ? pourquoi modéliser ? en quoi cela consiste ? — ne pas oublier les fondamentaux sur la représentation des choses pour pouvoir partager de quoi on parle).
-** *Illusions d'optique (ex. le canard-lapin)* : notre perception dépend fortement de notre angle d'interprétation ; nous filtrons en permanence l'information pour construire une représentation exploitable.
-** *Cerveau prédictif & apprentissage* : le cerveau apprend en construisant un modèle (réf. audio sur l'apprentissage, livre de *Stanislas Dehaene*) ; selon le *modèle prédictif du cerveau (Andy Clark)*, on a un modèle en tête et la perception ou l'action sert à corriger ce modèle.
-** *Modèles mentaux au grand air (Meadows, Peter Senge, Hermans)* : représentations internes que le développeur construit et affine en lisant un code ou en découvrant un SI ; tout ce que nous croyons savoir du monde est un modèle mental qu'il faut rendre explicite et confronter.
-** *Des modèles mentaux implicites aux modèles concrets du vécu — Exemple de la CNV (Marshall Rosenberg)* : nos jugements reposent sur des modèles mentaux implicites (interprétations, croyances, projections). La *CNV (modèle OSBD : Observation · Sentiment · Besoin · Demande)* propose une abstraction explicite et partageable : fait observable (_Observation_), ressenti (_Sentiment_), intention profonde (_Besoin_) et action négociable (_Demande_) — un parallèle saisissant avec l'élicitation des besoins en ingénierie (séparer faits, besoins et solutions).
-* _Visuel envisagé_ : illusion d'optique canard-lapin + boucle perception / modèle mental.
+Les illusions d'optique, comme le célèbre canard-lapin (visuel envisagé en complément de ce schéma), montrent que notre perception dépend étroitement de notre angle d'interprétation : face à un même tracé, nous basculons d'une lecture à l'autre. Nous ne percevons jamais le réel brut ; nous filtrons l'information en permanence pour bâtir une représentation exploitable.
+
+En sciences cognitives, les travaux de Stanislas Dehaene (notamment son livre et sa référence audio sur l'apprentissage) rappellent que le cerveau apprend en construisant un modèle interne. Selon la théorie du cerveau prédictif d'Andy Clark, nous avons déjà un modèle en tête, et la perception comme l'action servent avant tout à confronter ce modèle au réel et à le corriger lorsqu'un écart apparaît.
+--
+
+=== Mettre ses modèles mentaux au grand air
+
+[cols="1a,1a", options="header"]
+|===
+| Modèle mental implicite | Modèle explicite et partagé
+
+| Représentation interne, silencieuse et individuelle
+| Représentation formulée, visible et discutable
+
+| Construit tacitement en lisant du code ou en découvrant un SI
+| Confronté collectivement pour lever les ambiguïtés
+
+| Source de quiproquos et de certitudes non vérifiées
+| Base commune pour décider, concevoir et apprendre
+|===
+
+[quote, Donella Meadows · Peter Senge · Felienne Hermans]
+____
+Tout ce que nous croyons savoir du monde est un modèle mental : l'enjeu est de le rendre explicite et de le confronter.
+____
+
+[.notes]
+--
+En croisant les apports de Donella Meadows, de Peter Senge et de Felienne Hermans, un point central ressort : tout ce que nous croyons savoir du monde est un modèle mental. En développement logiciel, chaque personne construit et affine silencieusement ses propres représentations internes en lisant du code source ou en découvrant un système d'information.
+
+Tant que ces modèles restent implicites, deux membres d'une même équipe peuvent parler du même mot en désignant deux réalités distinctes. Mettre ses modèles mentaux « au grand air », c'est-à-dire les rendre explicites et les confronter, devient alors une condition indispensable pour travailler ensemble avec lucidité.
+--
+
+=== Du jugement implicite au modèle explicite : la CNV (OSBD)
+
+Nos jugements reposent sur des *modèles mentaux implicites* (interprétations, croyances, projections). +
+La *Communication Non Violente* _(Marshall Rosenberg)_ propose une abstraction explicite et partageable :
+
+[cols="1,2,3", options="header"]
+|===
+| OSBD | Signification (CNV) | Parallèle ingénierie / élicitation
+
+| *O*
+| *Observation* — fait observable
+| Faits objectifs, traces, comportements mesurables
+
+| *S*
+| *Sentiment* — ressenti
+| Impact vécu par les utilisateurs ou l'équipe
+
+| *B*
+| *Besoin* — intention profonde
+| Besoin métier réel derrière la formulation
+
+| *D*
+| *Demande* — action négociable
+| Solution ou proposition évolutive à discuter
+|===
+
+[TIP]
+====
+Un parallèle saisissant avec l'élicitation des besoins : *séparer faits, besoins et solutions*.
+====
+
+[.notes]
+--
+Le passage d'un modèle mental implicite à un modèle concret du vécu s'illustre particulièrement bien avec la Communication Non Violente (CNV) formalisée par Marshall Rosenberg. Nos jugements quotidiens reposent sur des modèles mentaux implicites faits d'interprétations, de croyances et de projections.
+
+Le modèle OSBD — Observation · Sentiment · Besoin · Demande — offre une abstraction explicite et partageable de ce vécu : distinguer le fait observable (_Observation_), le ressenti (_Sentiment_), l'intention profonde (_Besoin_) et l'action négociable (_Demande_). Le parallèle avec l'élicitation des besoins en ingénierie logicielle est saisissant : il s'agit, dans les deux cas, de séparer rigoureusement les faits, les besoins et les solutions proposées.
 --

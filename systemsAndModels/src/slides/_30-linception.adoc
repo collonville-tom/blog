@@ -12,7 +12,6 @@
 * Felienne Hermans, _The Programmer's Brain_ (Notional Machines) & *Hedy* (`hedy.org`).
 * Jean Piaget, Frederic Bartlett, Jeffrey Young (théorie des schémas) ; Marshall Rosenberg (CNV / OSBD).
 * Donella Meadows, _Leverage Points: Places to Intervene in a System_ (1997/1999).
-* Blog _Models&Code_ (`collonvillethomas.wordpress.com`) : MDA->MDE & cycle en Y, EMF/Ecore, OpenSpec / Context Engineering / méta-prompting (RGPD), MIL-STD-498.
 --
 
 include::_30-linception/_10-polysemie-et-paradigme-meta/_10-polysemie-et-paradigme-meta.adoc[]

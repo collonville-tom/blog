@@ -1,21 +1,88 @@
 === Penser en « Système » : anatomie d'un système
 
-// TODO: contenu du slide à consolider
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+Un système n'est pas une somme de parties indépendantes. C'est un ensemble cohérent, organisé en *3 dimensions* :
+
+* *Éléments* : les composants identifiables (les « boîtes »)
+* *Interconnexions* : relations, flux d'information, règles
+* *Fonction / But* : la finalité qui oriente l'ensemble
+
+|
+[cols="1,2", options="header"]
+!===
+! Dimension ! Représentation
+! Éléments ! Boîtes
+! Interconnexions ! Flèches / flux
+! Fonction / But ! Étoile vers laquelle tout pointe
+!===
+|===
+
+_Donella Meadows, Thinking in Systems._
+
+[TIP]
+====
+Changer les *éléments* : le système survit (les cellules de notre corps se renouvellent). +
+Changer les *interconnexions* ou le *but* : sa nature change profondément.
+====
 
 [.notes]
 --
-*Groupe 2 (Slide candidat) — Penser en « Système » : anatomie d'un système (Donella Meadows)*
+Pour définir rigoureusement ce qu'est un système, nous nous appuyons sur Donella Meadows et son ouvrage _Thinking in Systems_. Un système n'est pas une simple somme de parties indépendantes : c'est un ensemble cohérent organisé selon trois dimensions. Les éléments sont les composants identifiables, les « boîtes ». Les interconnexions sont les relations, les flux d'information ou les règles qui relient ces éléments. Enfin, la fonction, ou le but, est la finalité qui oriente l'ensemble.
 
-* _Intention_ : définir rigoureusement ce qu'est un système et basculer de la pensée analytique (réductionniste) vers la pensée systémique.
-* _Concepts à évoquer_ :
-** _Définition (Donella Meadows, Thinking in Systems)_ : un système n'est pas une somme de parties indépendantes, mais un ensemble cohérent organisé en 3 dimensions :
-*** *Éléments* : les composants identifiables (les « boîtes »).
-*** *Interconnexions* : les relations, flux d'information ou règles qui relient les éléments.
-*** *Fonction / But* : la finalité qui oriente l'ensemble.
-** _Propriété clé (TIP)_ : changer les éléments laisse le système survivre (ex. les cellules de notre corps qui se renouvellent). Changer les *interconnexions* ou le *but* change profondément sa nature.
-** _Pensée systémique vs réductionnisme (Leyla Acaroglu — Disruptive Design)_ : *Interconnexion* (sortir de la pensée linéaire) et *Synthèse* (regarder le tout plutôt que découper isolément).
-* _Exemples_ :
-** _Décalé_ : une équipe de football (les joueurs changent, le jeu collectif et le but restent).
-** _Dev_ : une architecture microservices — les services isolés (éléments) importent moins que les *API / Events* (interconnexions) et le *SLA / Business Value* (but).
-* _Visuel envisagé_ : schéma simple à la Meadows — Éléments (boîtes) reliés par des Interconnexions (flèches/flux), pointant vers une Fonction / un But (étoile).
+Le visuel envisagé est un schéma simple à la Meadows : des boîtes reliées par des flèches, qui pointent vers une étoile figurant le but.
+
+Propriété clé : changer les éléments laisse le système survivre, comme les cellules de notre corps qui se renouvellent en permanence. En revanche, changer les interconnexions ou le but modifie profondément sa nature.
+--
+
+=== Du réductionnisme à la pensée systémique
+
+[cols="1a,1a", options="header"]
+|===
+| Pensée analytique (réductionniste) | Pensée systémique
+
+| Découper et étudier chaque partie isolément
+| *Synthèse* : regarder le tout
+
+| Pensée linéaire (cause → effet)
+| *Interconnexion* : relations et boucles
+|===
+
+[quote, Leyla Acaroglu, Disruptive Design]
+____
+Interconnexion et synthèse : sortir de la pensée linéaire pour regarder le tout.
+____
+
+[.notes]
+--
+Il s'agit ici de basculer de la pensée analytique, dite réductionniste, vers la pensée systémique. Leyla Acaroglu, dans _Disruptive Design_, la résume par deux principes : l'interconnexion, qui nous fait sortir de la pensée linéaire, et la synthèse, qui consiste à regarder le tout plutôt que de le découper de manière isolée.
+--
+
+=== Deux exemples : le football et les microservices
+
+[cols="1a,1a", options="header"]
+|===
+| Équipe de football | Architecture microservices
+
+| *Éléments* : les joueurs (ils changent)
+| *Éléments* : les services isolés
+
+| *Interconnexions* : le jeu collectif
+| *Interconnexions* : API / Events
+
+| *But* : gagner (il reste)
+| *But* : SLA / Business Value
+|===
+
+[NOTE]
+====
+Les éléments comptent moins que leurs interconnexions et leur but.
+====
+
+[.notes]
+--
+Un exemple décalé : une équipe de football. Les joueurs changent au fil des saisons, mais le jeu collectif et le but demeurent, et l'équipe reste la même équipe.
+
+Un exemple de développeur : une architecture microservices. Les services isolés, c'est-à-dire les éléments, importent moins que les API et les événements qui les relient, et moins que le SLA et la valeur métier qui constituent le but du système.
 --

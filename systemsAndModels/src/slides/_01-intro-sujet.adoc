@@ -26,6 +26,9 @@ ifdef::article[]
 :!sectnums:
 == Introduction
 
-_Introduction globale du sujet : pourquoi partir du réel et des systèmes pour comprendre ce qu'est un modèle (à compléter)._
+Nous manipulons des modèles chaque jour — diagrammes d'architecture, schémas de bases de données, contrats d'API ou code source — souvent sans nommer ni questionner ce geste. Pour comprendre ce qu'est réellement un modèle, il faut d'abord revenir à ce qu'il tente de représenter : un réel fait de systèmes complexes, dynamiques et interconnectés.
+
+Ce parcours suit cinq étapes progressives : *Le Réel* (la pensée systémique), *L'Abstraction* (nos limites cognitives et la définition d'un modèle), *L'Inception* (les métamodèles et niveaux méta), *Le Tout* (le mégamodèle et l'idée que tout est modèle) et *La Fin* (synthèse et ouverture sur le métier d'architecte).
+
 :sectnums:
 endif::[]

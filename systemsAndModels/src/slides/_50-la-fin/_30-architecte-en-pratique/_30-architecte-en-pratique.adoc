@@ -1,19 +1,121 @@
-=== L'architecte en pratique : réingénierie continue & juste formalisme
+=== Réingénierie continue : le cycle du SI existant
 
-// TODO: contenu du slide à consolider
+....
+    [ Modèle descriptif ] ───► Restructuration ───► [ Modèle prescriptif ]
+              ▲                                               │
+     Reverse  │                                               │  Forward
+  engineering │                                               ▼  engineering
+    [ Legacy / Existant ] ──────────────────────────► [ Système cible ]
+....
+
+* L'architecte part *rarement d'une feuille blanche*.
+* *Reverse engineering* : produire des modèles *descriptifs* du legacy pour comprendre l'existant.
+* *Restructuration* : faire évoluer l'organisation directement au niveau modèle.
+* *Forward engineering* : utiliser des modèles *prescriptifs* pour guider l'évolution vers la cible.
+
+_Jean-Marie Favre._
 
 [.notes]
 --
-*Groupe 3 (Slide candidat — L'architecte en pratique) — Réingénierie continue, autorité du modèle & juste formalisme*
+Dans la pratique, l'architecte travaille rarement à partir d'une feuille blanche : modéliser un système d'information existant revient à faire de la réingénierie en continu, selon la perspective décrite par Jean-Marie Favre.
 
-* _Intention_ : ancrer le rôle de l'architecte dans la réalité des SI existants — alterner compréhension du legacy et prescription de la cible, avec le bon dosage de formalisme.
-* _Concepts à évoquer (JM Favre & blog Models&Code)_ :
-** *Modéliser un SI, c'est faire de la réingénierie en continu (JM Favre)* : l'architecte part rarement d'une feuille blanche ; il alterne constamment *reverse engineering* (modèles descriptifs du legacy/existant pour comprendre), *restructuration* au niveau modèle, et *forward engineering* (modèles prescriptifs pour guider l'évolution).
-** *Clarifier qui fait autorité — descriptif vs prescriptif (JM Favre)* : savoir explicitement si un schéma d'architecture est *descriptif* (la production fait foi) ou *prescriptif* (le schéma guide la cible) évite la dérive entre architecture « papier » et réalité opérationnelle.
-** *Ingénierie des exigences & lutte contre le Spec Drift* (blog Models&Code) : quel que soit le cycle de vie (V, Processus Unifié, Agilité, _Spec-Driven_ avec LLM), maintenir vivant l'alignement entre exigences (fonctionnelles / non fonctionnelles), modèle prescriptif et système en production.
-** *Pratiques & arbitrages concrets (blog Models&Code)* :
-*** *Bottom-up vs Top-down* : complémentarité entre *top-down* (vision systémique, DDD, UML/C4, réfléchir avant de coder) et *bottom-up* (agilité, TDD, PoC), avec mise en garde contre l'émergence architecturale pure sans vision globale de la qualité.
-*** *Pattern Strangler (L'étrangleur)* : illustration concrète de la réingénierie progressive d'un legacy (façade / proxy routant peu à peu les flux de l'ancien vers le nouveau système).
-*** *ADR & Qualité (`Nomika c'est fini…`)* : documenter et différer au bon moment les décisions structurantes via les *ADR* (_Architecture Decision Records_) et tenir ensemble stratégie d'architecture et qualité logicielle.
-*** *Calibrer le formalisme (contrepoint MIL-STD-498)* : ajuster le niveau de formalisme et de documentation à la criticité et à l'intention du système (vital sur un système critique, contre-productif si surdimensionné ailleurs).
+Le travail alterne constamment trois temps complémentaires : le _reverse engineering_, qui construit des modèles descriptifs du legacy ou de l'existant pour comprendre comment le système fonctionne réellement ; la restructuration, qui permet de repenser la structure au niveau modèle ; et le _forward engineering_, qui s'appuie sur des modèles prescriptifs pour guider l'évolution vers le système cible.
+--
+
+=== Autorité du modèle & lutte contre le Spec Drift
+
+[cols="1,2,2", options="header"]
+|===
+| Posture | Qui fait foi ? | Risque si non explicité
+
+| *Modèle descriptif*
+| La *production* fait foi (relevé de l'existant)
+| Confondre un état des lieux avec une cible à suivre
+
+| *Modèle prescriptif*
+| Le *schéma* guide la cible à construire
+| Dérive silencieuse vers une architecture « papier »
+|===
+
+[IMPORTANT]
+====
+*Ingénierie des exigences & _Spec Drift_* +
+Quel que soit le cycle de vie — cycle en V, Processus Unifié, Agilité ou _Spec-Driven_ avec LLM — maintenir vivant l'alignement entre *exigences* (fonctionnelles / non fonctionnelles), *modèle prescriptif* et *système en production*.
+====
+
+[.notes]
+--
+Pour éviter les malentendus, Jean-Marie Favre insiste sur la nécessité de clarifier explicitement qui fait autorité. Un schéma est-il *descriptif*, auquel cas la production fait foi, ou *prescriptif*, auquel cas il guide la cible ? Sans cette clarification, le fossé se creuse rapidement entre l'architecture « papier » et la réalité opérationnelle.
+
+Cette vigilance prolonge la réflexion sur l'ingénierie des exigences et la lutte contre le _Spec Drift_. Quel que soit le cycle de vie adopté — cycle en V, Processus Unifié, Agilité ou approche _Spec-Driven_ assistée par LLM — le défi reste identique : garder alignés en continu les exigences fonctionnelles et non fonctionnelles, le modèle prescriptif et le système réellement en production.
+--
+
+=== Articuler Top-down, Bottom-up & Strangler
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+[cols="1,2", options="header"]
+!===
+! Approche ! Outils & intention
+
+! *Top-down*
+! Vision systémique, DDD, UML / C4 — réfléchir avant de coder
+
+! *Bottom-up*
+! Agilité, TDD, PoC — expérimenter par le code
+!===
+
+|
+*Pattern Strangler (L'étrangleur)*
+
+....
+Flux ──► [ Façade / Proxy ] ──► Ancien SI
+                 └────────────► Nouveau SI
+....
+
+_Router progressivement les flux de l'ancien vers le nouveau système._
+|===
+
+[WARNING]
+====
+*Top-down* et *bottom-up* sont complémentaires : attention à *l'émergence architecturale pure* sans vision globale de la qualité.
+====
+
+[.notes]
+--
+Parmi les pratiques et arbitrages concrets, l'articulation entre *top-down* et *bottom-up* est centrale. L'approche _top-down_ apporte la vision systémique, le DDD, UML ou C4 — l'effort de réfléchir avant de coder — tandis que le _bottom-up_ s'appuie sur l'agilité, le TDD et les PoC pour apprendre au contact du code. Elles doivent se compléter : s'en remettre à une émergence architecturale pure expose à perdre toute vision globale de la qualité.
+
+Pour réingénier progressivement un legacy sans rupture brutale, le *pattern Strangler* (l'étrangleur) fournit une illustration concrète : une façade ou un proxy s'interpose devant l'existant et route peu à peu les flux de l'ancien vers le nouveau système.
+--
+
+=== ADR, qualité logicielle & juste formalisme
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+*ADR & Qualité*
+
+* Documenter les décisions structurantes via des *ADR* (_Architecture Decision Records_).
+* Les différer *au bon moment*, sans figer prématurément.
+* Tenir ensemble *stratégie d'architecture* et *qualité logicielle*.
+
+|
+*Calibrer le formalisme* _(contrepoint MIL-STD-498)_
+
+* Ajuster formalisme et documentation à la *criticité* et à *l'intention* du système.
+* *Vital* sur un système critique.
+* *Contre-productif* s'il est surdimensionné ailleurs.
+|===
+
+[TIP]
+====
+Doser le formalisme avec lucidité : assez rigoureux pour guider les décisions, assez souple pour rester utile au système réel.
+====
+
+[.notes]
+--
+Deux derniers garde-fous ancrent ce rôle dans la durée. D'une part, les *ADR* (_Architecture Decision Records_) permettent de documenter et de différer au bon moment les décisions structurantes, afin de tenir ensemble stratégie d'architecture et qualité logicielle.
+
+D'autre part, le contrepoint historique de la norme *MIL-STD-498* rappelle qu'il faut calibrer le niveau de formalisme et de documentation à la criticité et à l'intention du système : indispensable sur un système critique, il devient contre-productif dès qu'il est surdimensionné ailleurs. On retrouve ainsi le fil rouge : un modèle, comme un processus d'architecture, ne vaut que par son utilité au service d'un système, d'une limite cognitive et d'une intention claire.
 --

@@ -1,20 +1,95 @@
-=== Syntaxe abstraite vs concrète, DSL et industrialisation
+=== Syntaxe abstraite, syntaxe concrète et DSL
 
-// TODO: contenu du slide à consolider
+[cols="1a,1a", options="header"]
+|===
+| Syntaxe abstraite (concepts) | Syntaxe concrète (représentation)
+
+| Parallèle avec les *grammaires BNF* : la structure conceptuelle
+| La notation visible, lue et écrite au quotidien
+
+| Ce qu'exprime un *DSL* (modèle de concepts métier ou technique)
+| Une vue via *adapter* : langage propre mappé sur la syntaxe abstraite initiale
+|===
+
+* *Le langage dans le langage* : il y a *Java*, ce que l'on fait de Java et la pratique que l'on en a.
+
+[TIP]
+====
+*Hedy — langage graduel* _(Felienne Hermans, `hedy.org`)_ : une grammaire évolutive par paliers (du quasi-langage naturel jusqu'à un sous-ensemble de Python). La syntaxe concrète (M2) n'est pas neutre cognitivement : elle peut s'échafauder progressivement pour accompagner le modèle mental.
+====
 
 [.notes]
 --
-*Groupe 4 (Slide candidat) — Syntaxe abstraite vs concrète, DSL et industrialisation (MDE, EMF, OpenSpec)*
+Passer de la théorie à la pratique des développeurs commence par une distinction familière aux praticiens des grammaires *BNF* : celle entre *syntaxe abstraite* (les concepts et leurs relations) et *syntaxe concrète* (la représentation écrite ou graphique).
 
-* _Intention_ : ancrer la métamodélisation dans la pratique concrète des développeurs — des grammaires BNF et DSL jusqu'au MDE, à EMF et à l'ingénierie du contexte pour les LLM.
-* _Concepts à évoquer_ :
-** *Grammaires BNF, syntaxe abstraite vs syntaxe concrète & DSL* :
-*** Parallèle avec les grammaires BNF : distinguer *syntaxe abstraite* (concepts) et *syntaxe concrète* (représentation).
-*** Un *DSL* exprime la syntaxe abstraite ; la vision via _adapter_ relève de la syntaxe concrète, avec un langage propre de représentation mappé sur les concepts de la syntaxe abstraite initiale.
-*** *Le langage dans le langage* : il y a Java, ce que l'on fait de Java et la pratique que l'on en a.
-*** *Hedy — langage graduel (Felienne Hermans, `hedy.org`)* : langage à *grammaire évolutive par paliers* (du quasi-langage naturel jusqu'à un sous-ensemble de Python) — montre que la syntaxe concrète (M2) n'est pas neutre cognitivement et peut s'échafauder progressivement pour accompagner le modèle mental.
-** *Du MDA au MDE (IDM), cycle en Y & outillage (blog Models&Code)* :
-*** Limites d'un MDA strict (souvent réduit à « singer » des diagrammes de classes sans génération fluide) et apport du *cycle en Y* séparant branche fonctionnelle (métier / PIM) et branche technique (technologie / PSM) avant transformation.
-*** Outils : *EMF (Eclipse Modeling Framework) & Ecore* (cœur / métalangage de modélisation d'Eclipse pour structurer des DSL et industrialiser l'outillage), *Fidus* / *Papyrus*.
-** *OpenSpec, ingénierie du contexte & méta-prompting (blog Models&Code — série RGPD)* : à l'ère des LLM, passage du prompt ad hoc à l'*ingénierie du contexte (Context Engineering)* où des spécifications structurées et des générateurs de prompts jouent le rôle de métamodèles/langages faisant office de source unique de vérité face à la dérive documentaire (_spec drift_).
+Un *DSL* (_Domain-Specific Language_) exprime d'abord une syntaxe abstraite. La manière dont on l'édite ou l'expose au travers d'un _adapter_ relève quant à elle de la syntaxe concrète : c'est un langage de représentation propre, mappé sur les concepts de la syntaxe abstraite initiale. De façon plus générale, il faut reconnaître le phénomène du _langage dans le langage_ : il y a Java, ce que l'on fait de Java, et la pratique que l'on en a au sein d'une équipe.
+
+Le projet *Hedy* de Felienne Hermans (`hedy.org`) illustre remarquablement ce rôle cognitif de la syntaxe concrète. Conçu comme un langage graduel à grammaire évolutive par paliers — du quasi-langage naturel jusqu'à un sous-ensemble de Python —, il démontre que la syntaxe concrète (M2) n'est jamais neutre : elle peut être échafaudée progressivement pour accompagner la construction du modèle mental.
+--
+
+=== Du MDA au MDE : le cycle en Y et l'outillage
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+....
+Branche        Branche
+fonctionnelle  technique
+(Métier·PIM)   (Tech·PSM)
+      \               /
+       \             /
+        \           /
+         ▼         ▼
+     ┌────────────────┐
+     │ Transformation │
+     │  & Génération  │
+     └────────┬───────┘
+              ▼
+     ┌────────────────┐
+     │ Système cible  │
+     └────────────────┘
+....
+
+|
+* *Limites du MDA strict* : souvent réduit à « singer » des diagrammes de classes sans génération fluide.
+* *Apport du cycle en Y* : sépare branche fonctionnelle (métier / *PIM*) et branche technique (technologie / *PSM*) avant transformation.
+* *Outillage industriel* :
+** *EMF & Ecore* : cœur / métalangage Eclipse pour structurer des DSL et industrialiser l'outillage.
+** *Fidus* / *Papyrus*.
+|===
+
+[.notes]
+--
+Sur le terrain de l'ingénierie logicielle, le passage du *MDA* strict au *MDE* (ou IDM, Ingénierie Dirigée par les Modèles) répond à un constat concret : un MDA dogmatique finit souvent réduit à « singer » des diagrammes de classes sans génération fluide ni valeur opérationnelle durable.
+
+Le *cycle en Y* apporte une structuration beaucoup plus pragmatique en séparant explicitement deux branches avant la phase de transformation : d'un côté la branche fonctionnelle, portée par le métier (modèle indépendant de la plateforme, *PIM*), et de l'autre la branche technique, dédiée aux choix de plateforme et d'infrastructure (modèle spécifique à la plateforme, *PSM*).
+
+Côté outillage, *EMF* (_Eclipse Modeling Framework_) et *Ecore* constituent le cœur et le métalangage de modélisation de l'écosystème Eclipse, conçus pour structurer des DSL et industrialiser l'outillage. On retrouve également dans cet univers des outils et approches comme *Fidus* ou *Papyrus*.
+--
+
+=== À l'ère des LLM : OpenSpec et ingénierie du contexte
+
+[cols="1a,1a", options="header"]
+|===
+| Prompt ad hoc | Ingénierie du contexte (_Context Engineering_)
+
+| Instructions ponctuelles et dispersées
+| *Spécifications structurées* et générateurs de prompts (*méta-prompting*)
+
+| Dérive documentaire rapide (_spec drift_)
+| *Source unique de vérité* jouant le rôle de métamodèle / langage
+|===
+
+[IMPORTANT]
+====
+Des grammaires BNF jusqu'à *OpenSpec*, le geste reste identique : expliciter les règles pour outiller durablement la collaboration humains–machines.
+====
+
+[.notes]
+--
+À l'ère des grands modèles de langage (LLM), le paradigme « méta » retrouve une actualité brûlante — notamment à travers *OpenSpec*.
+
+On assiste au passage du prompt ad hoc — fragile, non reproductible et vite périmé — vers une véritable *ingénierie du contexte* (_Context Engineering_) associée au *méta-prompting*. Les spécifications structurées et les générateurs de prompts y jouent exactement le rôle de métamodèles et de langages : ils deviennent la source unique de vérité qui protège les équipes contre la dérive documentaire (_spec drift_).
+
+Ainsi, des grammaires BNF et du standard Ecore jusqu'à OpenSpec, l'intention fondatrice n'a pas changé : rendre nos règles explicites et manipulables pour bâtir un outillage fiable entre humains et machines.
 --

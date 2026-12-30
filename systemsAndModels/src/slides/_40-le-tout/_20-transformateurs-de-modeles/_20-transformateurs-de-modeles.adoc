@@ -1,14 +1,80 @@
-=== Le déclic Dev : compilateurs, CI/CD, traçabilité et LLMs
+=== Le déclic Dev : compilateurs et CI/CD
 
-// TODO: contenu du slide à consolider
+[IMPORTANT]
+====
+Un *compilateur* ou un *pipeline CI/CD* n'est rien d'autre qu'un *transformateur de modèles*. +
+Nous pratiquons tous l'Ingénierie Dirigée par les Modèles (*MDE*) au quotidien sans le savoir !
+====
+
+....
+  Code source (M1)  ── règles ──►  Binaire · Image Docker
+         │                               (modèle cible)
+         ▼  écrit selon
+  Grammaire / langage (M2)
+....
+
+* Abolir le mur entre « développement classique » et « MDE ».
+* Nos chaînes d'outillage modernes enchaînent des *pipelines de transformations de modèles*.
+* Du compilateur jusqu'aux *LLM*, le principe reste identique : transformer un modèle en un autre selon des règles.
 
 [.notes]
 --
-*Groupe 2 (Slide candidat) — Le déclic Dev : compilateurs, CI/CD, traçabilité et LLMs comme transformateurs de modèles*
+Il est temps d'abolir le mur entre « développement classique » et « MDE » : nos chaînes d'outillage modernes, de la compilation jusqu'aux LLM, sont toutes des pipelines de transformations de modèles.
 
-* _Intention_ : abolir le mur entre « développement classique » et « MDE » — nos chaînes d'outillage modernes, de la compilation aux LLM, sont des pipelines de transformations de modèles.
-* _Concepts à évoquer_ :
-** *Le déclic Dev (IMPORTANT)* : un *compilateur* ou un *pipeline CI/CD* n'est rien d'autre qu'un *transformateur de modèles*. Il prend un modèle lisible par l'humain (code source M1, écrit selon une grammaire/langage M2) et le transforme, par une série de règles, en un autre modèle (binaire, image Docker). Nous pratiquons tous l'Ingénierie Dirigée par les Modèles (MDE) au quotidien sans le savoir !
-** *Traçabilité & standard MIL-STD-498 (blog Models&Code)* : la chaîne de traçabilité exigée entre spécifications d'exigences (_SRS_ / _SSS_), conception technique, code, plans de tests (_STP_) et manuels matérialise concrètement un graphe d'artefacts reliés par des relations explicites — jusqu'aux specs structurées (*OpenSpec*) directement transformables par LLM.
-** *« L'usage des LLMs : l'intelligence et l'outil » (blog Models&Code, déc. 2026)* : rapport critique aux IA génératives, illusion de vitesse, et co-évolution entre l'outil, le langage et l'intelligence humaine — prolongement naturel de « tout est modèle » à l'ère des LLMs.
+Un compilateur ou un pipeline CI/CD prend un modèle lisible par l'humain — un code source de niveau M1, écrit selon une grammaire ou un langage de niveau M2 — et le transforme, par une série de règles, en un autre modèle, comme un binaire ou une image Docker. Autrement dit, nous pratiquons tous l'Ingénierie Dirigée par les Modèles au quotidien sans nécessairement utiliser le sigle.
+--
+
+=== Traçabilité : de MIL-STD-498 à OpenSpec
+
+....
+  SRS / SSS ──► Conception ──► Code ──► STP (plans de tests)
+                                │
+                                └──► Manuels
+
+  OpenSpec (specs) ── LLM ──► Code · Tests · Docs
+....
+
+[cols="2,3,2", options="header"]
+|===
+| Approche | Chaîne d'artefacts reliés | Relations explicites
+
+| *Standard MIL-STD-498*
+| Exigences (_SRS_ / _SSS_), conception, code, plans de tests (_STP_), manuels
+| Graphe de traçabilité exigé entre chaque artefact
+
+| *OpenSpec & LLM*
+| Spécifications structurées transformables par LLM
+| Continuité directe du besoin vers l'implémentation
+|===
+
+[.notes]
+--
+La chaîne de traçabilité exigée par le standard MIL-STD-498 matérialise concrètement cette vision sous la forme d'un graphe d'artefacts reliés par des relations explicites : spécifications d'exigences (_SRS_ / _SSS_), conception technique, code, plans de tests (_STP_) et manuels.
+
+Aujourd'hui, cette même logique de traçabilité se prolonge naturellement dans les spécifications structurées comme OpenSpec, pensées pour être directement transformables par un LLM.
+--
+
+=== Les LLMs : l'intelligence et l'outil
+
+_L'usage des LLMs : l'intelligence et l'outil._
+
+[cols="1a,1a", frame=none, grid=none]
+|===
+|
+* *Rapport critique* face aux IA génératives
+* *Illusion de vitesse* : générer vite ne remplace pas comprendre
+* *Co-évolution* entre l'outil, le langage et l'intelligence humaine
+
+|
+[TIP]
+====
+Prolongement naturel de « tout est modèle » : à l'ère des LLMs, la question centrale reste le couple entre notre *modèle mental* et l'*outil* de transformation.
+====
+|===
+
+[.notes]
+--
+Cette réflexion s'étend naturellement aux IA génératives : conserver un rapport critique vis-à-vis de ces outils, se méfier de l'illusion de vitesse qu'ils procurent, et observer la co-évolution permanente entre l'outil, le langage et l'intelligence humaine.
+
+Les LLMs ne renversent pas le paradigme « tout est modèle » : ils en constituent le prolongement naturel.
 --
