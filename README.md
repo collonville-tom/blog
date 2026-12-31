@@ -35,6 +35,10 @@ Versions articles (sous-sites HTML — `docs/sites/`) :
 * https://collonville-tom.github.io/blog/sites/tc-Network-VM-IaC-article-0.1.0/Network-VM-IaC.html
 * https://collonville-tom.github.io/blog/sites/M27-0.1.0/M27.html
 
+Micro-applications interactives (`docs/sites/`) :
+
+* https://collonville-tom.github.io/blog/sites/offres-llm/interactive_visual.html
+
 ---
 
 ## Cartographie du dépôt
@@ -58,7 +62,7 @@ Sources Asciidoctor construites via Maven (`org.tc.parent:tc-asciidoctor-html-pa
 | [raid](./raid) | Article et présentation sur le montage RAID (`v0.1.0`) | Asciidoctor, Reveal.js, Maven |
 | [samhain](./samhain) | Article et présentation sur Samhain (HIDS / intégrité système) (`v0.1.0`) | Asciidoctor, Reveal.js, Maven |
 | [systemsAndModels](./systemsAndModels) | Présentation et article en cours *« Qu'est-ce qu'un modèle ? »* (systémique, abstraction, métamodèle, ontologie, mégamodèle) avec 3 thèmes (`architect-light`, `blueprint-dark`, `zen`) | Asciidoctor (Slides, Site HTML, PDF), Maven |
-| [docs](./docs) | Artefacts statiques générés et servis par GitHub Pages (`docs/slides/` et `docs/sites/`) | HTML, Reveal.js, CSS |
+| [docs](./docs) | Artefacts statiques générés et micro-applications servis par GitHub Pages (`docs/slides/` et `docs/sites/`) | HTML, Reveal.js, CSS, JavaScript |
 
 ### 2. Intelligence Artificielle, Machine Learning & Mathématiques
 
@@ -80,7 +84,7 @@ Notebooks Jupyter, expérimentations et outils interactifs illustrant les fondam
 | [Decision Tree](./Decision%20Tree) | Arbres de décision, calcul d'indice de Gini et surfaces de décision sur Iris | Jupyter, Scikit-Learn, Seaborn |
 | [random-forest](./random-forest) | Loi des grands nombres, Bagging et Random Forest sur Iris | Jupyter, Scikit-Learn |
 | [Mnist](./Mnist) | Classification multi-classes des chiffres manuscrits MNIST (`SGDClassifier`) | Jupyter, Scikit-Learn, SciPy |
-| [offres-llm](./offres-llm) | Micro-application interactive de comparaison et de simulation d'offres LLM et harnais (`interactive_visual.html` — 12 forfaits, capacité hebdomadaire T1/T2/T3, coût mensuel TTC, marge de sécurité et limite 5 h) | HTML, CSS, JavaScript, Chart.js |
+| [docs/sites/offres-llm](./docs/sites/offres-llm) | Micro-application interactive de comparaison et de simulation d'offres LLM et harnais (`interactive_visual.html` — 12 forfaits, capacité hebdomadaire T1/T2/T3, coût mensuel TTC, marge de sécurité et limite 5 h) | HTML, CSS, JavaScript, Chart.js |
 
 ### 3. Java, Spring, Écosystème JVM & Design Patterns
 
@@ -155,4 +159,4 @@ Chaque dossier étant indépendant, les prérequis dépendent du projet exploré
 * **Projets conteneurisés (`index-spark`, `spring-batch-clustering`, `spring-boot-rabbitmq`, `ReSTAndDocker`, `IpTables`, `ldap`, `tc-meta-py`)** : se placer dans le dossier correspondant et lancer `docker compose up` (ou consulter les scripts `.sh` et manifestes `k8s/` fournis).
 * **Projets Java / Maven (`Java16`, `Java17`, `faut-il-adopter-lombok`, `SGBD-Liquibase`, `tc-project-info-extractor-maven-plugin`)** : compilation et tests via `mvn test` / `mvn package`.
 * **Diagrammes (`OAuth2-C4`, `datadog`)** : fichiers `.puml` à rendre avec PlantUML (avec support des includes C4-PlantUML).
-* **Micro-application HTML autonome (`offres-llm`)** : ouvrir `offres-llm/interactive_visual.html` dans un navigateur web (requiert un accès Internet pour charger Chart.js et `chartjs-plugin-datalabels` via CDN).
+* **Micro-application HTML autonome (`docs/sites/offres-llm`)** : accessible en ligne via GitHub Pages ou localement en ouvrant `docs/sites/offres-llm/interactive_visual.html` dans un navigateur web (requiert un accès Internet pour charger Chart.js et `chartjs-plugin-datalabels` via CDN).
