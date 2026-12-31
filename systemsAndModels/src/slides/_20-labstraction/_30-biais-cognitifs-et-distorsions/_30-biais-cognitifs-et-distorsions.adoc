@@ -4,7 +4,7 @@
 ....
   ┌───────────────────┐     ┌──────────────────────────────────┐     ┌──────────────┐
   │  Situation brute  │────►│  Modèle mental / interprétation  │────►│   Réaction   │
-  │       (M0)        │     │  (pensées automatiques, filtres) │     │              │
+  │     (le réel)     │     │  (pensées automatiques, filtres) │     │              │
   └───────────────────┘     └──────────────────────────────────┘     └──────────────┘
 ....
 
@@ -12,7 +12,7 @@ _Modèle des Thérapies Cognitivo-Comportementales (Aaron Beck · Albert Ellis).
 
 [IMPORTANT]
 ====
-Ce n'est pas la situation brute *(M0)* qui déclenche la réaction, mais *l'interprétation* produite par notre modèle mental.
+Ce n'est pas la situation brute qui déclenche la réaction, mais *l'interprétation* produite par notre modèle mental.
 ====
 
 * *Dissonance cognitive* : face à des faits contradictoires, nos modèles mentaux *résistent* ou *se réajustent* difficilement.
@@ -21,7 +21,7 @@ Ce n'est pas la situation brute *(M0)* qui déclenche la réaction, mais *l'inte
 --
 Nos modèles mentaux ne se contentent pas de filtrer le réel pour le simplifier : ils le déforment également. Ce slide introduit ce glissement, des distorsions psychologiques aux paradoxes statistiques et aux biais du développeur.
 
-Dans le modèle des thérapies cognitivo-comportementales (TCC) porté par Aaron Beck et Albert Ellis, ce n'est pas la situation brute (notée M0) qui déclenche directement notre réaction émotionnelle ou comportementale, mais l'interprétation qu'en fait notre modèle mental, à travers des pensées automatiques et des filtres.
+Dans le modèle des thérapies cognitivo-comportementales (TCC) porté par Aaron Beck et Albert Ellis, ce n'est pas la situation brute (le réel) qui déclenche directement notre réaction émotionnelle ou comportementale, mais l'interprétation qu'en fait notre modèle mental, à travers des pensées automatiques et des filtres.
 
 À cette dynamique s'ajoute la dissonance cognitive : lorsque des faits viennent contredire un modèle solidement ancré, notre esprit cherche souvent à défendre le modèle existant plutôt qu'à le réajuster immédiatement.
 --

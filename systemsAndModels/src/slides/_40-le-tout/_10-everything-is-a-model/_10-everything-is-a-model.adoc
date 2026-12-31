@@ -27,12 +27,12 @@
 
 [IMPORTANT]
 ====
-Si un modèle est une représentation d'un système pour une intention donnée, tout ce que nous manipulons au quotidien est déjà un modèle — et tout est métamodèle.
+Si un modèle est une représentation d'un système pour une intention donnée, tout ce que nous manipulons au quotidien est déjà un modèle — et tout modèle peut, selon le point de vue, servir de métamodèle à un autre.
 ====
 
 [.notes]
 --
-L'objectif ici est de provoquer un déclic simple : à partir du moment où l'on définit un modèle comme la représentation d'un système pour une intention donnée — dans la lignée de Jean-Marie Favre —, tout ce que nous manipulons au quotidien est déjà un modèle, et tout peut jouer le rôle de métamodèle.
+L'objectif ici est de provoquer un déclic simple : à partir du moment où l'on définit un modèle comme la représentation d'un système pour une intention donnée — dans la lignée de Jean-Marie Favre —, tout ce que nous manipulons au quotidien est déjà un modèle, et tout modèle peut, selon le point de vue, jouer le rôle de métamodèle pour un autre.
 
 Le code source s'adresse à la fois aux humains et au compilateur. L'exécutable binaire est un modèle du comportement attendu de la machine. Les logs constituent un modèle rétrospectif de l'exécution passée. Définir des tests revient à modéliser le comportement attendu sans préjuger du « comment ». Quant aux patterns de développement, ce sont des modèles réutilisables que nous appliquons d'un projet à l'autre.
 --

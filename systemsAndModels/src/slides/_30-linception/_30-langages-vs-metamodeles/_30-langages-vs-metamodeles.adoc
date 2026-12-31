@@ -61,9 +61,9 @@ Pour en sortir, Favre revient à la théorie des ensembles et à la théorie des
 | _Modelware_ | _Grammarware_ | _Documentware_ | _Dataware_
 
 | UML / MOF
-| BNF
-| XML / JSON Schema
-| SQL
+| Code / BNF
+| XML-JSON / XSD-Schema
+| Tables / DDL SQL
 |===
 
 [.notes]
@@ -72,5 +72,5 @@ Cette clarification permet à Jean-Marie Favre de décomposer formellement la re
 
 La conséquence est fondamentale : `ConformsTo` (`χ`) *n'est pas une relation primitive*. C'est un raccourci dérivé qui combine `ElementOf` (`ε`) et `RepresentationOf` (`μ`). Dire qu'un modèle _se conforme à_ un métamodèle signifie exactement qu'il appartient à un langage représenté par ce métamodèle.
 
-L'intérêt majeur de ce cadre tient à sa portée universelle. Là où la pyramide OMG s'enferme dans le paradigme objet, la triade `μ` / `ε` / `χ` s'applique à l'identique à tous les espaces technologiques : le *Modelware* (UML, MOF), le *Grammarware* (BNF), le *Documentware* (XML, JSON Schema) et le *Dataware* (SQL).
+L'intérêt majeur de ce cadre tient à sa portée universelle. Là où la pyramide OMG s'enferme dans le paradigme objet, la triade `μ` / `ε` / `χ` s'applique à l'identique à tous les espaces technologiques : le *Modelware* (UML / MOF), le *Grammarware* (Code / BNF), le *Documentware* (XML-JSON / XSD-Schema) et le *Dataware* (Tables / DDL SQL).
 --

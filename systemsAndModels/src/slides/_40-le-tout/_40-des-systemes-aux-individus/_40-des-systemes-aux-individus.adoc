@@ -24,7 +24,7 @@ _Jean Piaget · Jeffrey Young_
 
 [TIP]
 ====
-Ces cadres ne sont pas des *vérités absolues* : ce sont des *modèles utiles* au service d'une intention précise — en écho direct à Box et au levier #1 de Meadows.
+Ces cadres ne sont pas des *vérités absolues* : ce sont des *modèles utiles* au service d'une intention précise — en écho direct à George Box (« tous les modèles sont faux, certains sont utiles »).
 ====
 
 [.notes]

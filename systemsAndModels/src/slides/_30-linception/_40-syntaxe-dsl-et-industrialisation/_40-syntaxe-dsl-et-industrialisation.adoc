@@ -15,7 +15,7 @@
 
 [TIP]
 ====
-*Hedy — langage graduel* _(Felienne Hermans, `hedy.org`)_ : une grammaire évolutive par paliers (du quasi-langage naturel jusqu'à un sous-ensemble de Python). La syntaxe concrète (M2) n'est pas neutre cognitivement : elle peut s'échafauder progressivement pour accompagner le modèle mental.
+*Hedy — langage graduel* _(Felienne Hermans, `hedy.org`)_ : une grammaire évolutive par paliers (du quasi-langage naturel jusqu'à un sous-ensemble de Python). La syntaxe concrète (la grammaire visible) n'est pas neutre cognitivement : elle peut s'échafauder progressivement pour accompagner le modèle mental.
 ====
 
 [.notes]
@@ -24,7 +24,7 @@ Passer de la théorie à la pratique des développeurs commence par une distinct
 
 Un *DSL* (_Domain-Specific Language_) exprime d'abord une syntaxe abstraite. La manière dont on l'édite ou l'expose au travers d'un _adapter_ relève quant à elle de la syntaxe concrète : c'est un langage de représentation propre, mappé sur les concepts de la syntaxe abstraite initiale. De façon plus générale, il faut reconnaître le phénomène du _langage dans le langage_ : il y a Java, ce que l'on fait de Java, et la pratique que l'on en a au sein d'une équipe.
 
-Le projet *Hedy* de Felienne Hermans (`hedy.org`) illustre remarquablement ce rôle cognitif de la syntaxe concrète. Conçu comme un langage graduel à grammaire évolutive par paliers — du quasi-langage naturel jusqu'à un sous-ensemble de Python —, il démontre que la syntaxe concrète (M2) n'est jamais neutre : elle peut être échafaudée progressivement pour accompagner la construction du modèle mental.
+Le projet *Hedy* de Felienne Hermans (`hedy.org`) illustre remarquablement ce rôle cognitif de la syntaxe concrète. Conçu comme un langage graduel à grammaire évolutive par paliers — du quasi-langage naturel jusqu'à un sous-ensemble de Python —, il démontre que la syntaxe concrète (la grammaire visible) n'est jamais neutre : elle peut être échafaudée progressivement pour accompagner la construction du modèle mental.
 --
 
 === Du MDA au MDE : le cycle en Y et l'outillage

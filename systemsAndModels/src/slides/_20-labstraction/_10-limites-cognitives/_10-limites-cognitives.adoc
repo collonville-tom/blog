@@ -10,7 +10,7 @@
   │          7 ± 2            │
   │                           │
   │    Loi de George Miller   │
-  │    (mémoire de travail)   │
+  │  (mémoire à court terme)  │
   └───────────────────────────┘
 ....
 
@@ -31,7 +31,7 @@ Modéliser et abstraire répondent à une contrainte biologique avant d'être un
 --
 L'abstraction n'est pas un luxe réservé aux théoriciens ni une coquetterie d'architecte : c'est un mécanisme indispensable pour compenser les limites dures du cerveau humain, et tout particulièrement du cerveau du développeur.
 
-La loi de George Miller rappelle que notre mémoire de travail ne manipule confortablement que `7 ± 2` éléments à la fois. Dès qu'on lui soumet un système complexe sans filtrage, le cerveau humain sature et « bogue ».
+La loi de George Miller rappelle que notre mémoire à court terme ne manipule confortablement que `7 ± 2` éléments à la fois. Dès qu'on lui soumet un système complexe sans filtrage, le cerveau humain sature et « bogue ».
 
 Le visuel initialement envisagé met en avant ce « 7 ± 2 » de la loi de Miller en grand format, associé au principe de filtrage par les instruments et aux trois mémoires du développeur détaillées dans la diapositive suivante.
 --

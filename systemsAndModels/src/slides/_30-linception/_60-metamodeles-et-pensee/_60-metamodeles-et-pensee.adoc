@@ -92,10 +92,6 @@ La Communication Non Violente (*OSBD*) fournit un *métamodèle relationnel* con
 |===
 | Niveau | Dans la CNV (OSBD) | Rôle
 
-| *M0*
-| Vécu réel et brut
-| Situation traversée, tension ou conflit
-
 | *M2*
 | *Observation · Sentiment · Besoin · Demande*
 | Grammaire relationnelle (métamodèle)
@@ -103,6 +99,10 @@ La Communication Non Violente (*OSBD*) fournit un *métamodèle relationnel* con
 | *M1*
 | Message structuré et exprimé
 | Instance formulée grâce au cadre OSBD
+
+| *M0*
+| Vécu réel et brut
+| Situation traversée, tension ou conflit
 |===
 
 [NOTE]
